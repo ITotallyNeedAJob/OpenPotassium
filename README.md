@@ -187,18 +187,12 @@ The DLL links and loads. It is not the original, and the gaps are written down r
 [`docs/verification.md`](docs/verification.md) spells out exactly what the build proves and what it
 doesn't.
 
+MADE BY IQEA : https://discord.gg/TQeYuCP6F
+ALL REPOSTER WITHOUT CRED GET THEIR BALL SNATCH
+
 ## FAQ
 
-**Is this the cheat?**
-No. It's a reconstruction of the DLL, for reading. It doesn't hook anything, and it won't run in Roblox.
 
-**Does it work?**
-It compiles, links, and loads. Whether the reconstruction behaves like the original is a different
-question, and the answer is documented per-unit rather than claimed.
-
-**Why bother?**
-Because "it's obfuscated" is not a security model, and the fastest way to show that is to rebuild the
-thing in readable C++ with comments.
 
 **Is it detected?**
 It's source code, mate. It can't be detected. It also can't be injected.
