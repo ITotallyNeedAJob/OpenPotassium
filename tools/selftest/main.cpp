@@ -1,0 +1,318 @@
+// potassium-src/tools/selftest/main.cpp
+// Links the reconstructed sources against real Luau and exercises the paths the
+// module relies on at load time. Built by build_check.bat; prints PASS/FAIL per
+// check and returns non-zero on the first failure.
+
+#include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <string>
+
+#include <luacode.h>
+#include <lua.h>
+#include <lualib.h>
+
+#include "Guard.h"
+#include "Hardware.h"
+#include "Input.h"
+#include "Platform.h"
+#include "Registry.h"
+#include "Renderer.h"
+#include "Session.h"
+#include "ThreadBootstrap.h"
+
+namespace {
+
+int g_failures = 0;
+
+void check(bool condition, const char* what) {
+    std::printf("%s  %s\n", condition ? "PASS" : "FAIL", what);
+    if (!condition) ++g_failures;
+}
+
+// For checks that depend on a resource the CI box may not grant (the clipboard
+// needs a window station). A skip is not a pass, so it prints differently.
+void skip(const char* what, const char* why) {
+    std::printf("SKIP  %s  (%s)\n", what, why);
+}
+
+// Runs a chunk in the environment and reports the first message it produced.
+// Luau only loads bytecode, so every source string goes through the compiler
+// first -- exactly the path the module's script loader takes.
+bool run(lua_State* L, const char* source, std::string& error) {
+    std::size_t bytecode_size = 0;
+    char* bytecode = luau_compile(source, std::char_traits<char>::length(source), nullptr,
+                                  &bytecode_size);
+    if (bytecode == nullptr) {
+        error = "luau_compile failed";
+        return false;
+    }
+    struct Free {
+        char* p;
+        ~Free() { std::free(p); }
+    } guard{bytecode};
+
+    if (luau_load(L, "selftest", bytecode, bytecode_size, 0) != 0) {
+        error.assign(lua_tostring(L, -1), lua_objlen(L, -1));
+        lua_pop(L, 1);
+        return false;
+    }
+    if (lua_pcall(L, 0, 0, 0) != 0) {
+        error.assign(lua_tostring(L, -1), lua_objlen(L, -1));
+        lua_pop(L, 1);
+        return false;
+    }
+    return true;
+}
+
+}  // namespace
+
+int main() {
+    using potassium::executor::Registry;
+
+    Registry& registry = Registry::instance();
+    registry.set_console_sink([](const std::string& line) { std::printf("  [console] %s", line.c_str()); });
+
+    lua_State* L = registry.create("selftest", potassium::executor::kIdentityCoreScript)->state;
+    check(L != nullptr, "environment created");
+    if (L == nullptr) return 1;
+
+    std::string error;
+    if (!run(L, "assert(type(getgenv) == 'function')", error)) std::printf("  error: %s\n", error.c_str());
+    check(run(L, "assert(type(getgenv) == 'function')", error), "getgenv installed");
+    check(run(L, "assert(type(getfenv) == 'function')", error), "getfenv installed");
+    check(run(L, "assert(getthreadidentity() == 7)", error), "identity starts at the requested level");
+    check(run(L, "setthreadidentity(8); assert(getthreadidentity() == 8)", error),
+          "identity can be raised");
+    check(run(L, "setthreadidentity(2); assert(getthreadidentity() == 8)", error),
+          "identity cannot be lowered");
+    check(run(L, "assert(select('#', identifyexecutor()) == 2)", error), "identifyexecutor returns a pair");
+    check(run(L, "local a, b = identifyexecutor(); assert(a == 'v2.7.1' and b == 'Potassium')", error),
+          "identifyexecutor values");
+    check(run(L, "getgenv().Shared = 41", error), "shared table is writable");
+    check(run(L, "assert(Shared == 41)", error), "shared table reads back through _G");
+    check(run(L, "assert(type(newcclosure(print)) == 'function')", error), "newcclosure wraps a function");
+    check(run(L, "assert(getrawmetatable({}) == nil)", error), "getrawmetatable on a plain table");
+
+    // A second environment must see the same shared table but its own identity.
+    lua_State* L2 = registry.create("selftest2", 2)->state;
+    check(L2 != nullptr, "second environment created");
+    check(run(L2, "assert(Shared == 41)", error), "shared table is visible across environments");
+    check(run(L2, "assert(getthreadidentity() == 2)", error), "second environment keeps its identity");
+    registry.destroy(L2);
+
+    registry.destroy(L);
+    check(registry.find(L) == nullptr, "environment unregistered on destroy");
+
+    check(!registry.flag("LuauFastpcall").empty(), "FFlag store is populated");
+    check(registry.identify() == "v2.7.1 Potassium", "identity string");
+
+    // ---- session key -------------------------------------------------------
+    //
+    // The transpose is the only part of 0x1803669F0 that can be checked without a
+    // crypto provider, and it is the part most likely to be mistranscribed, so it
+    // gets an exact vector rather than a round-trip.
+    {
+        using namespace potassium::crypto;
+
+        const Seed seed{0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+        const Block key = expand_key(seed);
+        const Block expected{0x80, 0x81, 0x80, 0x60, 0x40, 0x28, 0x18, 0x0E};
+        check(key == expected, "expand_key matches the shift sequence");
+
+        // Every seed byte above 0x0F loses its top bits to the transpose, so a
+        // second vector pins the low-bit path.
+        const Seed low{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01};
+        const Block low_key = expand_key(low);
+        check(low_key[7] == 0x02 && low_key[6] == 0x00, "expand_key carries a lone low bit");
+
+        const std::string signed_request = sign(seed);
+        // 8 bytes base64 is 12 characters with one pad.
+        check(signed_request.size() == 12, "sign produces one base64 block");
+        check(signed_request != sign(low), "sign is seed-dependent");
+    }
+
+    // ---- purchase gate -----------------------------------------------------
+    //
+    // 0x18029E470 forwards only when the policy is off or the user confirms.
+    // Both branches are reachable here because the prompter is injectable.
+    {
+        using namespace potassium::executor;
+
+        static int calls = 0;
+        static bool user_says_ok = false;
+
+        auto handler = [](const CallContext*, const CallArgs&,
+                          InstanceHandle*) -> std::int32_t {
+            ++calls;
+            return 42;
+        };
+
+        PurchaseGate gate;
+        CallContext site{};
+        gate.install(&site, handler);
+
+        PurchaseGate::set_prompter([] { return user_says_ok; });
+
+        InstanceHandle instance;
+        const CallArgs args{};
+
+        // Policy off: no prompt, straight through.
+        calls = 0;
+        check(gate.dispatch(&site, args, &instance) == 42, "gate forwards when policy is off");
+        check(calls == 1, "gate called the handler exactly once");
+
+        // Policy on, user cancels: handler must not run.
+        gate.settings().set_bool(std::string{PurchaseGate::kPolicyKey}, true);
+        user_says_ok = false;
+        calls = 0;
+        check(gate.dispatch(&site, args, &instance) == 0, "gate blocks on cancel");
+        check(calls == 0, "gate did not call the handler when blocked");
+
+        // Policy on, user confirms: through.
+        user_says_ok = true;
+        calls = 0;
+        check(gate.dispatch(&site, args, &instance) == 42, "gate forwards on confirm");
+        check(calls == 1, "gate called the handler once on confirm");
+
+        // Unknown call site: no handler, no prompt, no call.
+        calls = 0;
+        CallContext other{};
+        check(gate.dispatch(&other, args, &instance) == 0, "unknown call site is inert");
+
+        gate.remove(&site);
+        calls = 0;
+        check(gate.dispatch(&site, args, &instance) == 0, "removed call site is inert");
+        check(calls == 0, "removed handler was not called");
+
+        PurchaseGate::set_prompter(nullptr);
+    }
+
+    // ---- keybind capture ---------------------------------------------------
+    //
+    // The arm is an event id, not a boolean. These four checks pin exactly that:
+    // a click arms against the newest event, and the very next event breaks the
+    // arm. A boolean implementation passes none of them.
+    {
+        using namespace potassium::win;
+
+        reset_keybind_capture();
+        std::uint32_t bind = 0;
+
+        check(std::string(keybind_label(5, 0)) == "None", "unarmed unbound label is None");
+        check(keybind_label(5, 7) == nullptr, "unarmed bound label defers to the key table");
+
+        // Frame 1: click at event 5. Arms, does not capture.
+        check(!capture_key(5, true, &bind), "arming click does not capture");
+        check(std::string(keybind_label(5, 0)) == "...", "armed label is the ellipsis");
+
+        // Frame 2: a new event arrives. The arm is pinned to event 5, so it no
+        // longer matches and the widget falls back to its normal label.
+        check(!capture_key(6, false, &bind), "a new event breaks the arm");
+        check(std::string(keybind_label(6, 0)) == "None", "arm did not survive a new event");
+
+        // Re-arm at 6; the label follows the new id.
+        capture_key(6, true, &bind);
+        check(std::string(keybind_label(6, 0)) == "...", "re-armed at the new event id");
+
+        reset_keybind_capture();
+        check(std::string(keybind_label(6, 0)) == "None", "reset clears the arm");
+    }
+
+    // ---- platform ----------------------------------------------------------
+    {
+        using namespace potassium::win;
+
+        // Module bounds: a function inside this image is in range, the null
+        // pointer and a wildly out-of-range address are not.
+        const auto inside = reinterpret_cast<std::uintptr_t>(&check);
+        check(is_in_main_module(inside), "is_in_main_module accepts a local function");
+        check(!is_in_main_module(0), "is_in_main_module rejects null");
+        check(!is_in_main_module(~static_cast<std::uintptr_t>(0)),
+              "is_in_main_module rejects an out-of-range address");
+
+        // Clipboard round-trip. Needs a window station, so it can legitimately
+        // fail on a headless runner.
+        const std::string probe = "potassium-selftest-clipboard";
+        if (set_clipboard_text(probe)) {
+            const std::string back = clipboard_text();
+            // The binary's read path keeps the terminator, so compare the prefix.
+            check(back.compare(0, probe.size(), probe) == 0, "clipboard round-trips");
+        } else {
+            skip("clipboard round-trips", "OpenClipboard refused");
+        }
+    }
+
+    // ---- hwid fold ---------------------------------------------------------
+    //
+    // The fold is the identity the licence check rides on, so the structural
+    // property matters more than the value: N volume roots plus five fixed
+    // fields, joined by a NUL that cannot be confused with field content.
+    {
+        using namespace potassium::hwid;
+
+        Collector collector;
+        const Identifier& id = collector.identifier();
+        check(!id.empty(), "hwid identifier is non-empty");
+        check(&collector.identifier() == &id, "hwid identifier is cached, not recomputed");
+
+        Collector second;
+        check(second.identifier() == id, "hwid fold is deterministic across instances");
+        check(!collector.computer_name().empty(), "hwid reads the computer name");
+
+        const auto volumes = collector.volumes();
+        const std::size_t volume_fields = volumes.empty() ? 1 : volumes.size();
+        const auto separators = static_cast<std::size_t>(
+            std::count(id.begin(), id.end(), '\0'));
+        check(separators == volume_fields + 4,
+              "fold joins every volume root plus five fixed fields");
+    }
+
+    // ---- object registry ---------------------------------------------------
+    //
+    // DrawingAPI::BaseType has no method bodies anywhere in this tree, so the
+    // registry is exercised with sentinel pointers: it stores them as opaque
+    // keys and never dereferences. That is the actual contract worth testing.
+    {
+        using namespace potassium::render;
+
+        ObjectRegistry& objects = ObjectRegistry::instance();
+        check(&objects == &ObjectRegistry::instance(), "object registry is a singleton");
+
+        const std::size_t before = objects.size();
+        auto* first = reinterpret_cast<DrawingAPI::BaseType*>(static_cast<std::uintptr_t>(0x1000));
+        auto* second = reinterpret_cast<DrawingAPI::BaseType*>(static_cast<std::uintptr_t>(0x2000));
+
+        objects.add(first);
+        objects.add(second);
+        check(objects.size() == before + 2, "registry tracks added objects");
+        check(objects.snapshot().size() == before + 2, "snapshot matches size");
+
+        objects.remove(first);
+        check(objects.size() == before + 1, "registry unlinks by pointer");
+        objects.remove(first);
+        check(objects.size() == before + 1, "removing twice is idempotent");
+
+        objects.remove(second);
+        check(objects.size() == before, "registry returns to its starting size");
+        objects.add(nullptr);
+        check(objects.size() == before, "null is never registered");
+    }
+
+    // ---- module bootstrap --------------------------------------------------
+    //
+    // attach() creates four directories under LocalAppData, so a selftest must
+    // not call it. What can be checked is that nothing happens before it does.
+    {
+        using namespace potassium;
+
+        ModuleBoot& boot = ModuleBoot::instance();
+        check(&boot == &ModuleBoot::instance(), "module boot is a singleton");
+        check(boot.worker() == nullptr, "no worker thread before attach");
+        check(boot.paths().app_data.empty(), "paths are empty before attach");
+    }
+
+    std::printf("%s\n", g_failures == 0 ? "ALL PASS" : "FAILURES PRESENT");
+    return g_failures == 0 ? 0 : 1;
+}

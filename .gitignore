@@ -1,0 +1,28 @@
+# Build output
+build/
+out/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.log
+
+# Vendored dependency trees -- these are git clones, fetched by build_deps.bat.
+# Committing them would add ~90 MB of upstream code with its own history.
+third_party/curl/
+third_party/ixwebsocket/
+third_party/luau/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini

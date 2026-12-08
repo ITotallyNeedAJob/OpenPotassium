@@ -1,0 +1,8681 @@
+{
+ "strings": [
+  {
+   "text": "LeftArro",
+   "lo": 2535,
+   "hi": 2646
+  },
+  {
+   "text": "RightArr",
+   "lo": 2708,
+   "hi": 2817
+  },
+  {
+   "text": "UpArrow",
+   "lo": 2879,
+   "hi": 2988
+  },
+  {
+   "text": "DownArro",
+   "lo": 3050,
+   "hi": 3160
+  },
+  {
+   "text": "PageUp",
+   "lo": 3222,
+   "hi": 3331
+  },
+  {
+   "text": "PageDown",
+   "lo": 3393,
+   "hi": 3486
+  },
+  {
+   "text": "Home",
+   "lo": 3548,
+   "hi": 3659
+  },
+  {
+   "text": "Insert",
+   "lo": 3892,
+   "hi": 3994
+  },
+  {
+   "text": "Delete",
+   "lo": 4056,
+   "hi": 4149
+  },
+  {
+   "text": "Backspac",
+   "lo": 4211,
+   "hi": 4304
+  },
+  {
+   "text": "Space",
+   "lo": 4366,
+   "hi": 4475
+  },
+  {
+   "text": "Enter",
+   "lo": 4533,
+   "hi": 4648
+  },
+  {
+   "text": "Escape",
+   "lo": 4706,
+   "hi": 4821
+  },
+  {
+   "text": "LeftCtrl",
+   "lo": 4883,
+   "hi": 4976
+  },
+  {
+   "text": "LeftShif",
+   "lo": 5038,
+   "hi": 5149
+  },
+  {
+   "text": "LeftAlt",
+   "lo": 5211,
+   "hi": 5320
+  },
+  {
+   "text": "LeftSupe",
+   "lo": 5382,
+   "hi": 5492
+  },
+  {
+   "text": "RightCtr",
+   "lo": 5554,
+   "hi": 5663
+  },
+  {
+   "text": "RightShi",
+   "lo": 5725,
+   "hi": 5834
+  },
+  {
+   "text": "RightAlt",
+   "lo": 5896,
+   "hi": 6005
+  },
+  {
+   "text": "RightSup",
+   "lo": 6067,
+   "hi": 6178
+  },
+  {
+   "text": "Menu",
+   "lo": 6240,
+   "hi": 6349
+  },
+  {
+   "text": "}enu",
+   "lo": 6349,
+   "hi": 6508
+  },
+  {
+   "text": "Apostrop",
+   "lo": 16702,
+   "hi": 16816
+  },
+  {
+   "text": "Comma",
+   "lo": 16878,
+   "hi": 16987
+  },
+  {
+   "text": "Minus",
+   "lo": 17045,
+   "hi": 17160
+  },
+  {
+   "text": "Period",
+   "lo": 17218,
+   "hi": 17333
+  },
+  {
+   "text": "Slash",
+   "lo": 17395,
+   "hi": 17488
+  },
+  {
+   "text": "Semicolo",
+   "lo": 17544,
+   "hi": 17654
+  },
+  {
+   "text": "Equal",
+   "lo": 17716,
+   "hi": 17825
+  },
+  {
+   "text": "LeftBrac",
+   "lo": 17881,
+   "hi": 17991
+  },
+  {
+   "text": "Backslas",
+   "lo": 18053,
+   "hi": 18172
+  },
+  {
+   "text": "RightBra",
+   "lo": 18234,
+   "hi": 18343
+  },
+  {
+   "text": "cket",
+   "lo": 18263,
+   "hi": 18374
+  },
+  {
+   "text": "GraveAcc",
+   "lo": 18405,
+   "hi": 18525
+  },
+  {
+   "text": "CapsLock",
+   "lo": 18587,
+   "hi": 18706
+  },
+  {
+   "text": "ScrollLo",
+   "lo": 18768,
+   "hi": 18879
+  },
+  {
+   "text": "NumLock",
+   "lo": 18941,
+   "hi": 19050
+  },
+  {
+   "text": "PrintScr",
+   "lo": 19112,
+   "hi": 19222
+  },
+  {
+   "text": "Pause",
+   "lo": 19284,
+   "hi": 19403
+  },
+  {
+   "text": "Keypad0",
+   "lo": 19459,
+   "hi": 19569
+  },
+  {
+   "text": "Keypad1",
+   "lo": 19631,
+   "hi": 19741
+  },
+  {
+   "text": "Keypad2",
+   "lo": 19803,
+   "hi": 19913
+  },
+  {
+   "text": "Keypad3",
+   "lo": 19975,
+   "hi": 20085
+  },
+  {
+   "text": "Keypad4",
+   "lo": 20147,
+   "hi": 20257
+  },
+  {
+   "text": "Keypad5",
+   "lo": 20319,
+   "hi": 20429
+  },
+  {
+   "text": "Keypad6",
+   "lo": 20491,
+   "hi": 20601
+  },
+  {
+   "text": "Keypad7",
+   "lo": 20663,
+   "hi": 20773
+  },
+  {
+   "text": "Keypad8",
+   "lo": 20835,
+   "hi": 20945
+  },
+  {
+   "text": "Keypad9",
+   "lo": 21007,
+   "hi": 21117
+  },
+  {
+   "text": "cimal",
+   "lo": 21148,
+   "hi": 21317
+  },
+  {
+   "text": "KeypadDe",
+   "lo": 21179,
+   "hi": 21289
+  },
+  {
+   "text": "KeypadDi",
+   "lo": 21345,
+   "hi": 21460
+  },
+  {
+   "text": "vide",
+   "lo": 21374,
+   "hi": 21491
+  },
+  {
+   "text": "KeypadMu",
+   "lo": 21522,
+   "hi": 21642
+  },
+  {
+   "text": "ltiply",
+   "lo": 21551,
+   "hi": 21673
+  },
+  {
+   "text": "KeypadSu",
+   "lo": 21704,
+   "hi": 21803
+  },
+  {
+   "text": "btract",
+   "lo": 21733,
+   "hi": 21834
+  },
+  {
+   "text": "KeypadAd",
+   "lo": 21865,
+   "hi": 21964
+  },
+  {
+   "text": "KeypadEn",
+   "lo": 22026,
+   "hi": 22135
+  },
+  {
+   "text": "KeypadEq",
+   "lo": 22197,
+   "hi": 22316
+  },
+  {
+   "text": "AppBack",
+   "lo": 22378,
+   "hi": 22497
+  },
+  {
+   "text": "AppForwa",
+   "lo": 22559,
+   "hi": 22669
+  },
+  {
+   "text": "GamepadS",
+   "lo": 22731,
+   "hi": 22840
+  },
+  {
+   "text": "tart",
+   "lo": 22760,
+   "hi": 22871
+  },
+  {
+   "text": "GamepadB",
+   "lo": 22902,
+   "hi": 23022
+  },
+  {
+   "text": "GamepadF",
+   "lo": 23084,
+   "hi": 23203
+  },
+  {
+   "text": "aceLeft",
+   "lo": 23113,
+   "hi": 23234
+  },
+  {
+   "text": "aceRight",
+   "lo": 23294,
+   "hi": 23405
+  },
+  {
+   "text": "aceUp",
+   "lo": 23527,
+   "hi": 23715
+  },
+  {
+   "text": "aceDown",
+   "lo": 23772,
+   "hi": 23889
+  },
+  {
+   "text": "GamepadD",
+   "lo": 23920,
+   "hi": 24029
+  },
+  {
+   "text": "padLeft",
+   "lo": 23949,
+   "hi": 24060
+  },
+  {
+   "text": "padRight",
+   "lo": 24120,
+   "hi": 24231
+  },
+  {
+   "text": "padUp",
+   "lo": 24353,
+   "hi": 24541
+  },
+  {
+   "text": "padDown",
+   "lo": 24598,
+   "hi": 24715
+  },
+  {
+   "text": "AadDown",
+   "lo": 24715,
+   "hi": 24886
+  },
+  {
+   "text": "GamepadL",
+   "lo": 24746,
+   "hi": 24855
+  },
+  {
+   "text": "GamepadR",
+   "lo": 24917,
+   "hi": 25026
+  },
+  {
+   "text": "`tickLef",
+   "lo": 25741,
+   "hi": 25912
+  },
+  {
+   "text": "StickLef",
+   "lo": 25801,
+   "hi": 25912
+  },
+  {
+   "text": "StickRig",
+   "lo": 26034,
+   "hi": 26223
+  },
+  {
+   "text": "StickUp",
+   "lo": 26345,
+   "hi": 26534
+  },
+  {
+   "text": "StickDow",
+   "lo": 26594,
+   "hi": 26705
+  },
+  {
+   "text": "MouseLef",
+   "lo": 27902,
+   "hi": 28089
+  },
+  {
+   "text": "MouseRig",
+   "lo": 28151,
+   "hi": 28260
+  },
+  {
+   "text": "MouseMid",
+   "lo": 28322,
+   "hi": 28431
+  },
+  {
+   "text": "MouseX1",
+   "lo": 28493,
+   "hi": 28612
+  },
+  {
+   "text": "MouseX2",
+   "lo": 28674,
+   "hi": 28784
+  },
+  {
+   "text": "MouseWhe",
+   "lo": 28846,
+   "hi": 28956
+  },
+  {
+   "text": "ModCtrl",
+   "lo": 29199,
+   "hi": 29318
+  },
+  {
+   "text": "ModShift",
+   "lo": 29380,
+   "hi": 29490
+  },
+  {
+   "text": "ModAlt",
+   "lo": 29552,
+   "hi": 29663
+  },
+  {
+   "text": "ModSuper",
+   "lo": 29719,
+   "hi": 29809
+  },
+  {
+   "text": "LuauRecu",
+   "lo": 44809,
+   "hi": 44933
+  },
+  {
+   "text": "rsionLim",
+   "lo": 44840,
+   "hi": 44964
+  },
+  {
+   "text": "LuauType",
+   "lo": 45177,
+   "hi": 45301
+  },
+  {
+   "text": "LengthLi",
+   "lo": 45208,
+   "hi": 45332
+  },
+  {
+   "text": "LuauPars",
+   "lo": 45561,
+   "hi": 45685
+  },
+  {
+   "text": "eErrorLi",
+   "lo": 45592,
+   "hi": 45716
+  },
+  {
+   "text": "LuauSolv",
+   "lo": 45945,
+   "hi": 45995
+  },
+  {
+   "text": "erV2",
+   "lo": 45970,
+   "hi": 46020
+  },
+  {
+   "text": "DebugLua",
+   "lo": 45995,
+   "hi": 46185
+  },
+  {
+   "text": "uReportR",
+   "lo": 46020,
+   "hi": 46215
+  },
+  {
+   "text": "LuauExpo",
+   "lo": 46713,
+   "hi": 46837
+  },
+  {
+   "text": "rtValueS",
+   "lo": 46744,
+   "hi": 46868
+  },
+  {
+   "text": "yntax",
+   "lo": 46775,
+   "hi": 46899
+  },
+  {
+   "text": "uNoInlin",
+   "lo": 47576,
+   "hi": 47700
+  },
+  {
+   "text": "uUserDef",
+   "lo": 47944,
+   "hi": 48068
+  },
+  {
+   "text": "inedClas",
+   "lo": 47975,
+   "hi": 48099
+  },
+  {
+   "text": "LuauExpe",
+   "lo": 49369,
+   "hi": 49493
+  },
+  {
+   "text": "rimental",
+   "lo": 49400,
+   "hi": 49524
+  },
+  {
+   "text": "IfLocalS",
+   "lo": 49431,
+   "hi": 49555
+  },
+  {
+   "text": "WhileLoc",
+   "lo": 50273,
+   "hi": 50455
+  },
+  {
+   "text": "alSyntax",
+   "lo": 50303,
+   "hi": 50486
+  },
+  {
+   "text": "LuauEmit",
+   "lo": 56073,
+   "hi": 56197
+  },
+  {
+   "text": "CallFeed",
+   "lo": 56104,
+   "hi": 56228
+  },
+  {
+   "text": "back",
+   "lo": 56135,
+   "hi": 56259
+  },
+  {
+   "text": "LuauInli",
+   "lo": 56468,
+   "hi": 56588
+  },
+  {
+   "text": "nerNamec",
+   "lo": 56498,
+   "hi": 56619
+  },
+  {
+   "text": "allSelfF",
+   "lo": 56528,
+   "hi": 56650
+  },
+  {
+   "text": "romMove",
+   "lo": 56558,
+   "hi": 56681
+  },
+  {
+   "text": "uTimeTra",
+   "lo": 56888,
+   "hi": 57012
+  },
+  {
+   "text": "cing",
+   "lo": 56919,
+   "hi": 57043
+  },
+  {
+   "text": "uBufferV",
+   "lo": 57280,
+   "hi": 57404
+  },
+  {
+   "text": "ectorFas",
+   "lo": 57311,
+   "hi": 57435
+  },
+  {
+   "text": "tcalls",
+   "lo": 57342,
+   "hi": 57466
+  },
+  {
+   "text": "LuauComp",
+   "lo": 57636,
+   "hi": 57817
+  },
+  {
+   "text": "ileTable",
+   "lo": 57667,
+   "hi": 57848
+  },
+  {
+   "text": "Builtins",
+   "lo": 57697,
+   "hi": 57879
+  },
+  {
+   "text": "CreateCl",
+   "lo": 57727,
+   "hi": 57910
+  },
+  {
+   "text": "ileLoopU",
+   "lo": 58192,
+   "hi": 58316
+  },
+  {
+   "text": "nrollThr",
+   "lo": 58223,
+   "hi": 58347
+  },
+  {
+   "text": "eshold",
+   "lo": 58254,
+   "hi": 58378
+  },
+  {
+   "text": "esholdMa",
+   "lo": 58646,
+   "hi": 58829
+  },
+  {
+   "text": "xBoost",
+   "lo": 58676,
+   "hi": 58860
+  },
+  {
+   "text": "ileInlin",
+   "lo": 59112,
+   "hi": 59236
+  },
+  {
+   "text": "eThresho",
+   "lo": 59143,
+   "hi": 59267
+  },
+  {
+   "text": "ldMaxBoo",
+   "lo": 59583,
+   "hi": 59766
+  },
+  {
+   "text": "eDepth",
+   "lo": 60079,
+   "hi": 60203
+  },
+  {
+   "text": "ileRemov",
+   "lo": 60432,
+   "hi": 60556
+  },
+  {
+   "text": "eStatLoc",
+   "lo": 60463,
+   "hi": 60587
+  },
+  {
+   "text": "alLoop",
+   "lo": 60494,
+   "hi": 60618
+  },
+  {
+   "text": "ileMoveE",
+   "lo": 60808,
+   "hi": 60932
+  },
+  {
+   "text": "lisionFi",
+   "lo": 60839,
+   "hi": 60963
+  },
+  {
+   "text": "ileNoDeb",
+   "lo": 61192,
+   "hi": 61316
+  },
+  {
+   "text": "ugConst",
+   "lo": 61223,
+   "hi": 61347
+  },
+  {
+   "text": "ileConca",
+   "lo": 61560,
+   "hi": 61684
+  },
+  {
+   "text": "tTargetT",
+   "lo": 61591,
+   "hi": 61715
+  },
+  {
+   "text": "ileReuse",
+   "lo": 61944,
+   "hi": 62068
+  },
+  {
+   "text": "LowersLi",
+   "lo": 61975,
+   "hi": 62099
+  },
+  {
+   "text": "LuauOpti",
+   "lo": 62297,
+   "hi": 62421
+  },
+  {
+   "text": "mizeExpo",
+   "lo": 62328,
+   "hi": 62452
+  },
+  {
+   "text": "rtTable",
+   "lo": 62359,
+   "hi": 62483
+  },
+  {
+   "text": "rtedType",
+   "lo": 62707,
+   "hi": 62888
+  },
+  {
+   "text": "sPartici",
+   "lo": 62737,
+   "hi": 62919
+  },
+  {
+   "text": "pateInSc",
+   "lo": 62767,
+   "hi": 62950
+  },
+  {
+   "text": "LocalReg",
+   "lo": 63847,
+   "hi": 63971
+  },
+  {
+   "text": "ileRequi",
+   "lo": 64200,
+   "hi": 64324
+  },
+  {
+   "text": "reNoInli",
+   "lo": 64231,
+   "hi": 64355
+  },
+  {
+   "text": "nrollNeg",
+   "lo": 64625,
+   "hi": 64807
+  },
+  {
+   "text": "ativeZer",
+   "lo": 64655,
+   "hi": 64838
+  },
+  {
+   "text": "FoldFix",
+   "lo": 65143,
+   "hi": 65267
+  },
+  {
+   "text": "LuauRbsC",
+   "lo": 65449,
+   "hi": 65573
+  },
+  {
+   "text": "onfigAli",
+   "lo": 65480,
+   "hi": 65604
+  },
+  {
+   "text": "asResolu",
+   "lo": 65511,
+   "hi": 65635
+  },
+  {
+   "text": "tion",
+   "lo": 65542,
+   "hi": 65666
+  },
+  {
+   "text": "LuauCoro",
+   "lo": 66697,
+   "hi": 66821
+  },
+  {
+   "text": "utineFin",
+   "lo": 66728,
+   "hi": 66852
+  },
+  {
+   "text": "ally",
+   "lo": 66759,
+   "hi": 66883
+  },
+  {
+   "text": "LuauSkip",
+   "lo": 71817,
+   "hi": 71941
+  },
+  {
+   "text": "DebugLoc",
+   "lo": 71848,
+   "hi": 71972
+  },
+  {
+   "text": "LuauFast",
+   "lo": 73049,
+   "hi": 73099
+  },
+  {
+   "text": "pcall",
+   "lo": 73074,
+   "hi": 73124
+  },
+  {
+   "text": "LuauPcal",
+   "lo": 73300,
+   "hi": 73481
+  },
+  {
+   "text": "lErrorCo",
+   "lo": 73331,
+   "hi": 73512
+  },
+  {
+   "text": "ntinuati",
+   "lo": 73361,
+   "hi": 73543
+  },
+  {
+   "text": "onReentr",
+   "lo": 73391,
+   "hi": 73574
+  },
+  {
+   "text": "LuauIsYi",
+   "lo": 73817,
+   "hi": 73941
+  },
+  {
+   "text": "eldableS",
+   "lo": 73848,
+   "hi": 73972
+  },
+  {
+   "text": "implify",
+   "lo": 73879,
+   "hi": 74003
+  },
+  {
+   "text": "neHitsTh",
+   "lo": 75048,
+   "hi": 75172
+  },
+  {
+   "text": "reshold",
+   "lo": 75079,
+   "hi": 75203
+  },
+  {
+   "text": "LuauGcTr",
+   "lo": 76233,
+   "hi": 76357
+  },
+  {
+   "text": "aceUdata",
+   "lo": 76264,
+   "hi": 76388
+  },
+  {
+   "text": "LuauGcHe",
+   "lo": 77017,
+   "hi": 77141
+  },
+  {
+   "text": "apShrink",
+   "lo": 77048,
+   "hi": 77172
+  },
+  {
+   "text": "LuauRunt",
+   "lo": 77401,
+   "hi": 77525
+  },
+  {
+   "text": "imeFeedb",
+   "lo": 77432,
+   "hi": 77556
+  },
+  {
+   "text": "LuauBuff",
+   "lo": 81609,
+   "hi": 81659
+  },
+  {
+   "text": "erCage",
+   "lo": 81634,
+   "hi": 81684
+  },
+  {
+   "text": "LuauSalt",
+   "lo": 82649,
+   "hi": 82773
+  },
+  {
+   "text": "edIntern",
+   "lo": 82680,
+   "hi": 82804
+  },
+  {
+   "text": "ingTable",
+   "lo": 82711,
+   "hi": 82835
+  },
+  {
+   "text": "LuauTabl",
+   "lo": 83881,
+   "hi": 84005
+  },
+  {
+   "text": "eFindImp",
+   "lo": 83912,
+   "hi": 84036
+  },
+  {
+   "text": "rovement",
+   "lo": 83943,
+   "hi": 84067
+  },
+  {
+   "text": "sesRunti",
+   "lo": 91279,
+   "hi": 91462
+  },
+  {
+   "text": "LuauProm",
+   "lo": 91705,
+   "hi": 91829
+  },
+  {
+   "text": "oteProto",
+   "lo": 91736,
+   "hi": 91860
+  },
+  {
+   "text": "LuauCost",
+   "lo": 92905,
+   "hi": 92955
+  },
+  {
+   "text": "Model",
+   "lo": 92930,
+   "hi": 92980
+  },
+  {
+   "text": "LuauLoad",
+   "lo": 92955,
+   "hi": 93145
+  },
+  {
+   "text": "RemapOpt",
+   "lo": 92980,
+   "hi": 93176
+  },
+  {
+   "text": "ionalUse",
+   "lo": 93207,
+   "hi": 93331
+  },
+  {
+   "text": "rdata",
+   "lo": 93238,
+   "hi": 93362
+  },
+  {
+   "text": "Explicit",
+   "lo": 93560,
+   "hi": 93684
+  },
+  {
+   "text": "GcDisabl",
+   "lo": 93591,
+   "hi": 93715
+  },
+  {
+   "text": "DataMode",
+   "lo": 101205,
+   "hi": 101337
+  },
+  {
+   "text": "Load",
+   "lo": 101841,
+   "hi": 101973
+  },
+  {
+   "text": "OpenLogs",
+   "lo": 104508,
+   "hi": 104640
+  },
+  {
+   "text": "Folder",
+   "lo": 104558,
+   "hi": 104690
+  },
+  {
+   "text": "BrowserS",
+   "lo": 147663,
+   "hi": 147795
+  },
+  {
+   "text": "ervice",
+   "lo": 147713,
+   "hi": 147845
+  },
+  {
+   "text": "EmitHybr",
+   "lo": 150780,
+   "hi": 150912
+  },
+  {
+   "text": "idEvent",
+   "lo": 150830,
+   "hi": 150962
+  },
+  {
+   "text": "SendComm",
+   "lo": 156597,
+   "hi": 156729
+  },
+  {
+   "text": "CoreGui",
+   "lo": 157366,
+   "hi": 157498
+  },
+  {
+   "text": "TakeScre",
+   "lo": 158014,
+   "hi": 158146
+  },
+  {
+   "text": "enshot",
+   "lo": 158064,
+   "hi": 158196
+  },
+  {
+   "text": "ToggleRe",
+   "lo": 158641,
+   "hi": 158773
+  },
+  {
+   "text": "cording",
+   "lo": 158691,
+   "hi": 158823
+  },
+  {
+   "text": "GuiServi",
+   "lo": 159410,
+   "hi": 159542
+  },
+  {
+   "text": "GetAsync",
+   "lo": 166449,
+   "hi": 166581
+  },
+  {
+   "text": "FullUrl",
+   "lo": 167126,
+   "hi": 167258
+  },
+  {
+   "text": "PostAsyn",
+   "lo": 167703,
+   "hi": 167835
+  },
+  {
+   "text": "RequestA",
+   "lo": 169368,
+   "hi": 169500
+  },
+  {
+   "text": "sync",
+   "lo": 169418,
+   "hi": 169550
+  },
+  {
+   "text": "HttpServ",
+   "lo": 171175,
+   "hi": 171307
+  },
+  {
+   "text": "RequestI",
+   "lo": 171823,
+   "hi": 171955
+  },
+  {
+   "text": "nternal",
+   "lo": 171873,
+   "hi": 172005
+  },
+  {
+   "text": "InsertSe",
+   "lo": 175511,
+   "hi": 175643
+  },
+  {
+   "text": "rvice",
+   "lo": 175561,
+   "hi": 175693
+  },
+  {
+   "text": "PlayerOw",
+   "lo": 179847,
+   "hi": 179979
+  },
+  {
+   "text": "nsAsset",
+   "lo": 179897,
+   "hi": 180029
+  },
+  {
+   "text": "GetRobux",
+   "lo": 192225,
+   "hi": 192357
+  },
+  {
+   "text": "Balance",
+   "lo": 192275,
+   "hi": 192407
+  },
+  {
+   "text": "PromptPu",
+   "lo": 193890,
+   "hi": 194022
+  },
+  {
+   "text": "rchase",
+   "lo": 193940,
+   "hi": 194072
+  },
+  {
+   "text": "PerformP",
+   "lo": 200529,
+   "hi": 200661
+  },
+  {
+   "text": "urchase",
+   "lo": 200579,
+   "hi": 200711
+  },
+  {
+   "text": "ReportAs",
+   "lo": 205308,
+   "hi": 205440
+  },
+  {
+   "text": "setSale",
+   "lo": 205358,
+   "hi": 205490
+  },
+  {
+   "text": "Call",
+   "lo": 222079,
+   "hi": 222211
+  },
+  {
+   "text": "GetLast",
+   "lo": 222706,
+   "hi": 222838
+  },
+  {
+   "text": "GetMessa",
+   "lo": 223333,
+   "hi": 223465
+  },
+  {
+   "text": "geId",
+   "lo": 223383,
+   "hi": 223515
+  },
+  {
+   "text": "Publish",
+   "lo": 226858,
+   "hi": 226990
+  },
+  {
+   "text": "Subscrib",
+   "lo": 229561,
+   "hi": 229693
+  },
+  {
+   "text": "MakeRequ",
+   "lo": 233086,
+   "hi": 233218
+  },
+  {
+   "text": "ClearSes",
+   "lo": 237153,
+   "hi": 237285
+  },
+  {
+   "text": "sionId",
+   "lo": 237203,
+   "hi": 237335
+  },
+  {
+   "text": "GetSessi",
+   "lo": 237780,
+   "hi": 237912
+  },
+  {
+   "text": "onId",
+   "lo": 237830,
+   "hi": 237962
+  },
+  {
+   "text": "Players",
+   "lo": 239176,
+   "hi": 239308
+  },
+  {
+   "text": "ReportAb",
+   "lo": 239824,
+   "hi": 239956
+  },
+  {
+   "text": "useV3",
+   "lo": 240501,
+   "hi": 240633
+  },
+  {
+   "text": "ReportCh",
+   "lo": 241078,
+   "hi": 241210
+  },
+  {
+   "text": "atAbuse",
+   "lo": 241128,
+   "hi": 241260
+  },
+  {
+   "text": "ScriptCo",
+   "lo": 242885,
+   "hi": 243017
+  },
+  {
+   "text": "ntext",
+   "lo": 242935,
+   "hi": 243067
+  },
+  {
+   "text": "Deserial",
+   "lo": 249924,
+   "hi": 250056
+  },
+  {
+   "text": "izeJSON",
+   "lo": 249974,
+   "hi": 250106
+  },
+  {
+   "text": "ClientSt",
+   "lo": 250551,
+   "hi": 250683
+  },
+  {
+   "text": "ServerSt",
+   "lo": 251805,
+   "hi": 251937
+  },
+  {
+   "text": "CreateJo",
+   "lo": 254671,
+   "hi": 254803
+  },
+  {
+   "text": "FullProc",
+   "lo": 256336,
+   "hi": 256468
+  },
+  {
+   "text": "GetJobSt",
+   "lo": 256963,
+   "hi": 257095
+  },
+  {
+   "text": "atus",
+   "lo": 257013,
+   "hi": 257145
+  },
+  {
+   "text": "GetApiV1",
+   "lo": 259829,
+   "hi": 259961
+  },
+  {
+   "text": "InvokeAs",
+   "lo": 260456,
+   "hi": 260588
+  },
+  {
+   "text": "LinkingS",
+   "lo": 262263,
+   "hi": 262395
+  },
+  {
+   "text": "DetectUr",
+   "lo": 262911,
+   "hi": 263043
+  },
+  {
+   "text": "GetLastL",
+   "lo": 264576,
+   "hi": 264708
+  },
+  {
+   "text": "uaUrl",
+   "lo": 264626,
+   "hi": 264758
+  },
+  {
+   "text": "IsUrlReg",
+   "lo": 265203,
+   "hi": 265335
+  },
+  {
+   "text": "istered",
+   "lo": 265253,
+   "hi": 265385
+  },
+  {
+   "text": "OpenUrl",
+   "lo": 265830,
+   "hi": 265962
+  },
+  {
+   "text": "Register",
+   "lo": 266457,
+   "hi": 266589
+  },
+  {
+   "text": "LuaUrl",
+   "lo": 266507,
+   "hi": 266639
+  },
+  {
+   "text": "TestServ",
+   "lo": 271378,
+   "hi": 271510
+  },
+  {
+   "text": "RunAsync",
+   "lo": 272653,
+   "hi": 272785
+  },
+  {
+   "text": "StopTest",
+   "lo": 279919,
+   "hi": 280051
+  },
+  {
+   "text": "Session",
+   "lo": 279969,
+   "hi": 280101
+  },
+  {
+   "text": "TakeSnap",
+   "lo": 280546,
+   "hi": 280678
+  },
+  {
+   "text": "shot",
+   "lo": 280596,
+   "hi": 280728
+  },
+  {
+   "text": "Test",
+   "lo": 281223,
+   "hi": 281355
+  },
+  {
+   "text": "WebViewS",
+   "lo": 282980,
+   "hi": 283112
+  },
+  {
+   "text": "CloseWin",
+   "lo": 283628,
+   "hi": 283760
+  },
+  {
+   "text": "IsAvaila",
+   "lo": 284255,
+   "hi": 284387
+  },
+  {
+   "text": "MutateWi",
+   "lo": 284882,
+   "hi": 285014
+  },
+  {
+   "text": "ndow",
+   "lo": 284932,
+   "hi": 285064
+  },
+  {
+   "text": "OpenWind",
+   "lo": 285509,
+   "hi": 285641
+  },
+  {
+   "text": "owV2",
+   "lo": 286186,
+   "hi": 286318
+  },
+  {
+   "text": "CaptureS",
+   "lo": 286905,
+   "hi": 287037
+  },
+  {
+   "text": "CreatePo",
+   "lo": 288591,
+   "hi": 288723
+  },
+  {
+   "text": "stAsync",
+   "lo": 288641,
+   "hi": 288773
+  },
+  {
+   "text": "DeleteCa",
+   "lo": 289218,
+   "hi": 289350
+  },
+  {
+   "text": "pture",
+   "lo": 289268,
+   "hi": 289400
+  },
+  {
+   "text": "GetDevic",
+   "lo": 292959,
+   "hi": 293091
+  },
+  {
+   "text": "eInfo",
+   "lo": 293009,
+   "hi": 293141
+  },
+  {
+   "text": "OnCaptur",
+   "lo": 299814,
+   "hi": 299946
+  },
+  {
+   "text": "eBegan",
+   "lo": 299864,
+   "hi": 299996
+  },
+  {
+   "text": "eEnded",
+   "lo": 300491,
+   "hi": 300623
+  },
+  {
+   "text": "eShared",
+   "lo": 301118,
+   "hi": 301250
+  },
+  {
+   "text": "GetPaste",
+   "lo": 320326,
+   "hi": 320458
+  },
+  {
+   "text": "Text",
+   "lo": 320376,
+   "hi": 320508
+  },
+  {
+   "text": "AccountS",
+   "lo": 321095,
+   "hi": 321227
+  },
+  {
+   "text": "MagicLog",
+   "lo": 321743,
+   "hi": 321875
+  },
+  {
+   "text": "OpenFold",
+   "lo": 330837,
+   "hi": 330969
+  },
+  {
+   "text": "SafetySe",
+   "lo": 335921,
+   "hi": 336053
+  },
+  {
+   "text": "Commerce",
+   "lo": 337338,
+   "hi": 337470
+  },
+  {
+   "text": "Service",
+   "lo": 337388,
+   "hi": 337520
+  },
+  {
+   "text": "DumpToFi",
+   "lo": 347190,
+   "hi": 347322
+  },
+  {
+   "text": "leAsync",
+   "lo": 347240,
+   "hi": 347372
+  },
+  {
+   "text": "ContentP",
+   "lo": 347959,
+   "hi": 348091
+  },
+  {
+   "text": "rovider",
+   "lo": 348009,
+   "hi": 348141
+  },
+  {
+   "text": "SetBaseU",
+   "lo": 348607,
+   "hi": 348739
+  },
+  {
+   "text": "newcclos",
+   "lo": 372057,
+   "hi": 372107
+  },
+  {
+   "text": "y7QXX0m",
+   "lo": 373092,
+   "hi": 373251
+  },
+  {
+   "text": "i>T;31m",
+   "lo": 373494,
+   "hi": 373618
+  },
+  {
+   "text": "|)U^]2m",
+   "lo": 373843,
+   "hi": 373982
+  },
+  {
+   "text": "b>\\W\\Dm",
+   "lo": 374207,
+   "hi": 374328
+  },
+  {
+   "text": "y7E^34m",
+   "lo": 374553,
+   "hi": 374678
+  },
+  {
+   "text": "x\"QU36m",
+   "lo": 375587,
+   "hi": 375712
+  },
+  {
+   "text": "l3YOV7m",
+   "lo": 375952,
+   "hi": 376091
+  },
+  {
+   "text": "n9XZP[m",
+   "lo": 376331,
+   "hi": 376452
+  },
+  {
+   "text": "n)Q_31m",
+   "lo": 376692,
+   "hi": 376817
+  },
+  {
+   "text": "n<F^V\\m",
+   "lo": 377057,
+   "hi": 377178
+  },
+  {
+   "text": "n9XNV4m",
+   "lo": 377796,
+   "hi": 377935
+  },
+  {
+   "text": "n8MZ]6m",
+   "lo": 378554,
+   "hi": 378693
+  },
+  {
+   "text": "n,\\RGRm",
+   "lo": 378933,
+   "hi": 379054
+  },
+  {
+   "text": "y9]ZP[m",
+   "lo": 379294,
+   "hi": 379415
+  },
+  {
+   "text": "y)T_31m",
+   "lo": 379655,
+   "hi": 379780
+  },
+  {
+   "text": "y<C^V\\m",
+   "lo": 380020,
+   "hi": 380141
+  },
+  {
+   "text": "y9]NV4m",
+   "lo": 380759,
+   "hi": 380891
+  },
+  {
+   "text": "y8HZ]6m",
+   "lo": 381510,
+   "hi": 381642
+  },
+  {
+   "text": "y,YRGRm",
+   "lo": 381882,
+   "hi": 382003
+  },
+  {
+   "text": "clear",
+   "lo": 384527,
+   "hi": 384719
+  },
+  {
+   "text": "reate",
+   "lo": 384675,
+   "hi": 384719
+  },
+  {
+   "text": "consoled",
+   "lo": 384697,
+   "hi": 384811
+  },
+  {
+   "text": "estroy",
+   "lo": 384719,
+   "hi": 384833
+  },
+  {
+   "text": "consolei",
+   "lo": 384855,
+   "hi": 384947
+  },
+  {
+   "text": "nput",
+   "lo": 384877,
+   "hi": 384969
+  },
+  {
+   "text": "consoles",
+   "lo": 384991,
+   "hi": 385091
+  },
+  {
+   "text": "ettitle",
+   "lo": 385013,
+   "hi": 385113
+  },
+  {
+   "text": "consolep",
+   "lo": 385135,
+   "hi": 385227
+  },
+  {
+   "text": "__index",
+   "lo": 401929,
+   "hi": 401979
+  },
+  {
+   "text": "__newind",
+   "lo": 401979,
+   "hi": 402089
+  },
+  {
+   "text": "get_name",
+   "lo": 429934,
+   "hi": 430012
+  },
+  {
+   "text": "setnamec",
+   "lo": 430012,
+   "hi": 430145
+  },
+  {
+   "text": "v2.7.1",
+   "lo": 432260,
+   "hi": 432310
+  },
+  {
+   "text": "identify",
+   "lo": 432310,
+   "hi": 432478
+  },
+  {
+   "text": "request",
+   "lo": 435721,
+   "hi": 435771
+  },
+  {
+   "text": "print",
+   "lo": 435771,
+   "hi": 435908
+  },
+  {
+   "text": "warn",
+   "lo": 435958,
+   "hi": 436068
+  },
+  {
+   "text": "get_thre",
+   "lo": 445684,
+   "hi": 445762
+  },
+  {
+   "text": "didentit",
+   "lo": 445961,
+   "hi": 446068
+  },
+  {
+   "text": "setident",
+   "lo": 446134,
+   "hi": 446280
+  },
+  {
+   "text": "set_thre",
+   "lo": 446481,
+   "hi": 446612
+  },
+  {
+   "text": "getfenv",
+   "lo": 450425,
+   "hi": 450475
+  },
+  {
+   "text": "Accessor",
+   "lo": 452488,
+   "hi": 452550
+  },
+  {
+   "text": "Actor",
+   "lo": 452550,
+   "hi": 452733
+  },
+  {
+   "text": "AdServic",
+   "lo": 452789,
+   "hi": 452967
+  },
+  {
+   "text": "Analytic",
+   "lo": 453029,
+   "hi": 453206
+  },
+  {
+   "text": "sService",
+   "lo": 453058,
+   "hi": 453237
+  },
+  {
+   "text": "Animatio",
+   "lo": 453587,
+   "hi": 453649
+  },
+  {
+   "text": "nControl",
+   "lo": 453678,
+   "hi": 453857
+  },
+  {
+   "text": "Animator",
+   "lo": 454209,
+   "hi": 454271
+  },
+  {
+   "text": "AssetSer",
+   "lo": 454271,
+   "hi": 454450
+  },
+  {
+   "text": "vice",
+   "lo": 454300,
+   "hi": 454481
+  },
+  {
+   "text": "Attachme",
+   "lo": 454512,
+   "hi": 454700
+  },
+  {
+   "text": "Backpack",
+   "lo": 454762,
+   "hi": 454939
+  },
+  {
+   "text": "BadgeSer",
+   "lo": 455001,
+   "hi": 455180
+  },
+  {
+   "text": "Billboar",
+   "lo": 455242,
+   "hi": 455430
+  },
+  {
+   "text": "dGui",
+   "lo": 455271,
+   "hi": 455461
+  },
+  {
+   "text": "Bindable",
+   "lo": 455492,
+   "hi": 455680
+  },
+  {
+   "text": "Event",
+   "lo": 455521,
+   "hi": 455709
+  },
+  {
+   "text": "Function",
+   "lo": 455767,
+   "hi": 455957
+  },
+  {
+   "text": "BoolValu",
+   "lo": 456307,
+   "hi": 456369
+  },
+  {
+   "text": "BubbleCh",
+   "lo": 456369,
+   "hi": 456546
+  },
+  {
+   "text": "atConfig",
+   "lo": 456398,
+   "hi": 456577
+  },
+  {
+   "text": "uration",
+   "lo": 456608,
+   "hi": 456728
+  },
+  {
+   "text": "Camera",
+   "lo": 456927,
+   "hi": 456989
+  },
+  {
+   "text": "ChannelT",
+   "lo": 456989,
+   "hi": 457150
+  },
+  {
+   "text": "absConfi",
+   "lo": 457018,
+   "hi": 457181
+  },
+  {
+   "text": "guration",
+   "lo": 457212,
+   "hi": 457332
+  },
+  {
+   "text": "Chat",
+   "lo": 457531,
+   "hi": 457593
+  },
+  {
+   "text": "ChatInpu",
+   "lo": 457593,
+   "hi": 457776
+  },
+  {
+   "text": "tBarConf",
+   "lo": 457622,
+   "hi": 457807
+  },
+  {
+   "text": "iguratio",
+   "lo": 457838,
+   "hi": 457958
+  },
+  {
+   "text": "ChatWind",
+   "lo": 458157,
+   "hi": 458281
+  },
+  {
+   "text": "owConfig",
+   "lo": 458188,
+   "hi": 458310
+  },
+  {
+   "text": "ClickDet",
+   "lo": 458538,
+   "hi": 458596
+  },
+  {
+   "text": "ector",
+   "lo": 458567,
+   "hi": 458625
+  },
+  {
+   "text": "Collecti",
+   "lo": 458596,
+   "hi": 458784
+  },
+  {
+   "text": "onServic",
+   "lo": 458625,
+   "hi": 458815
+  },
+  {
+   "text": "Configur",
+   "lo": 459163,
+   "hi": 459221
+  },
+  {
+   "text": "ation",
+   "lo": 459192,
+   "hi": 459250
+  },
+  {
+   "text": "ContextA",
+   "lo": 459471,
+   "hi": 459648
+  },
+  {
+   "text": "ctionSer",
+   "lo": 459500,
+   "hi": 459679
+  },
+  {
+   "text": "CorePack",
+   "lo": 460093,
+   "hi": 460271
+  },
+  {
+   "text": "ages",
+   "lo": 460122,
+   "hi": 460302
+  },
+  {
+   "text": "DataStor",
+   "lo": 460333,
+   "hi": 460521
+  },
+  {
+   "text": "eService",
+   "lo": 460362,
+   "hi": 460552
+  },
+  {
+   "text": "Debris",
+   "lo": 460902,
+   "hi": 460964
+  },
+  {
+   "text": "Decal",
+   "lo": 460964,
+   "hi": 461125
+  },
+  {
+   "text": "Default",
+   "lo": 461183,
+   "hi": 461366
+  },
+  {
+   "text": "Explosio",
+   "lo": 461428,
+   "hi": 461606
+  },
+  {
+   "text": "Fire",
+   "lo": 461668,
+   "hi": 461845
+  },
+  {
+   "text": "Frame",
+   "lo": 462152,
+   "hi": 462313
+  },
+  {
+   "text": "Highligh",
+   "lo": 462838,
+   "hi": 463015
+  },
+  {
+   "text": "Humanoid",
+   "lo": 463316,
+   "hi": 463503
+  },
+  {
+   "text": "ImageBut",
+   "lo": 463565,
+   "hi": 463744
+  },
+  {
+   "text": "ImageLab",
+   "lo": 463806,
+   "hi": 463993
+  },
+  {
+   "text": "IntValue",
+   "lo": 464288,
+   "hi": 464471
+  },
+  {
+   "text": "JointsSe",
+   "lo": 464533,
+   "hi": 464712
+  },
+  {
+   "text": "Lighting",
+   "lo": 464768,
+   "hi": 464951
+  },
+  {
+   "text": "LocalScr",
+   "lo": 465013,
+   "hi": 465192
+  },
+  {
+   "text": "Localiza",
+   "lo": 465254,
+   "hi": 465441
+  },
+  {
+   "text": "tionServ",
+   "lo": 465283,
+   "hi": 465472
+  },
+  {
+   "text": "LogServi",
+   "lo": 465824,
+   "hi": 465886
+  },
+  {
+   "text": "Marketpl",
+   "lo": 465886,
+   "hi": 466063
+  },
+  {
+   "text": "aceServi",
+   "lo": 465915,
+   "hi": 466094
+  },
+  {
+   "text": "Material",
+   "lo": 466442,
+   "hi": 466504
+  },
+  {
+   "text": "Variant",
+   "lo": 466533,
+   "hi": 466712
+  },
+  {
+   "text": "MeshPart",
+   "lo": 466743,
+   "hi": 466920
+  },
+  {
+   "text": "MessageB",
+   "lo": 466982,
+   "hi": 467161
+  },
+  {
+   "text": "usServic",
+   "lo": 467011,
+   "hi": 467192
+  },
+  {
+   "text": "ModuleSc",
+   "lo": 467596,
+   "hi": 467774
+  },
+  {
+   "text": "ript",
+   "lo": 467625,
+   "hi": 467805
+  },
+  {
+   "text": "Motor6D",
+   "lo": 467836,
+   "hi": 468024
+  },
+  {
+   "text": "NetworkC",
+   "lo": 468086,
+   "hi": 468264
+  },
+  {
+   "text": "lient",
+   "lo": 468115,
+   "hi": 468292
+  },
+  {
+   "text": "NetworkS",
+   "lo": 468320,
+   "hi": 468503
+  },
+  {
+   "text": "erver",
+   "lo": 468349,
+   "hi": 468531
+  },
+  {
+   "text": "Notifica",
+   "lo": 468559,
+   "hi": 468742
+  },
+  {
+   "text": "NumberVa",
+   "lo": 469125,
+   "hi": 469187
+  },
+  {
+   "text": "ObjectVa",
+   "lo": 469187,
+   "hi": 469374
+  },
+  {
+   "text": "Part",
+   "lo": 469436,
+   "hi": 469623
+  },
+  {
+   "text": "Particle",
+   "lo": 469685,
+   "hi": 469868
+  },
+  {
+   "text": "Emitter",
+   "lo": 469714,
+   "hi": 469899
+  },
+  {
+   "text": "Pathfind",
+   "lo": 469930,
+   "hi": 470107
+  },
+  {
+   "text": "ingServi",
+   "lo": 469959,
+   "hi": 470138
+  },
+  {
+   "text": "PhysicsS",
+   "lo": 470486,
+   "hi": 470548
+  },
+  {
+   "text": "Platform",
+   "lo": 470548,
+   "hi": 470715
+  },
+  {
+   "text": "Librarie",
+   "lo": 470577,
+   "hi": 470746
+  },
+  {
+   "text": "Player",
+   "lo": 471094,
+   "hi": 471156
+  },
+  {
+   "text": "PlayerGu",
+   "lo": 471156,
+   "hi": 471317
+  },
+  {
+   "text": "PlayerSc",
+   "lo": 471379,
+   "hi": 471556
+  },
+  {
+   "text": "ripts",
+   "lo": 471408,
+   "hi": 471584
+  },
+  {
+   "text": "PointLig",
+   "lo": 471857,
+   "hi": 472035
+  },
+  {
+   "text": "PointsSe",
+   "lo": 472097,
+   "hi": 472274
+  },
+  {
+   "text": "Proximit",
+   "lo": 472330,
+   "hi": 472513
+  },
+  {
+   "text": "yPrompt",
+   "lo": 472359,
+   "hi": 472544
+  },
+  {
+   "text": "yPromptS",
+   "lo": 472604,
+   "hi": 472783
+  },
+  {
+   "text": "RemoteEv",
+   "lo": 473127,
+   "hi": 473189
+  },
+  {
+   "text": "RemoteFu",
+   "lo": 473189,
+   "hi": 473376
+  },
+  {
+   "text": "nction",
+   "lo": 473218,
+   "hi": 473407
+  },
+  {
+   "text": "Replicat",
+   "lo": 473438,
+   "hi": 473605
+  },
+  {
+   "text": "edFirst",
+   "lo": 473467,
+   "hi": 473636
+  },
+  {
+   "text": "edStorag",
+   "lo": 473696,
+   "hi": 473875
+  },
+  {
+   "text": "RunServi",
+   "lo": 474223,
+   "hi": 474285
+  },
+  {
+   "text": "RunningS",
+   "lo": 474285,
+   "hi": 474462
+  },
+  {
+   "text": "ScreenGu",
+   "lo": 474524,
+   "hi": 474691
+  },
+  {
+   "text": "Script",
+   "lo": 474753,
+   "hi": 474930
+  },
+  {
+   "text": "Scrollin",
+   "lo": 475209,
+   "hi": 475392
+  },
+  {
+   "text": "gFrame",
+   "lo": 475238,
+   "hi": 475423
+  },
+  {
+   "text": "Selectio",
+   "lo": 475454,
+   "hi": 475621
+  },
+  {
+   "text": "ServerSc",
+   "lo": 475683,
+   "hi": 475860
+  },
+  {
+   "text": "riptServ",
+   "lo": 475712,
+   "hi": 475891
+  },
+  {
+   "text": "orage",
+   "lo": 476271,
+   "hi": 476328
+  },
+  {
+   "text": "Smoke",
+   "lo": 476299,
+   "hi": 476482
+  },
+  {
+   "text": "SocialSe",
+   "lo": 476538,
+   "hi": 476716
+  },
+  {
+   "text": "Sound",
+   "lo": 476772,
+   "hi": 476955
+  },
+  {
+   "text": "SoundSer",
+   "lo": 477011,
+   "hi": 477189
+  },
+  {
+   "text": "SpawnLoc",
+   "lo": 477251,
+   "hi": 477439
+  },
+  {
+   "text": "SpotLigh",
+   "lo": 477495,
+   "hi": 477678
+  },
+  {
+   "text": "StarterC",
+   "lo": 477740,
+   "hi": 477917
+  },
+  {
+   "text": "haracter",
+   "lo": 477769,
+   "hi": 477948
+  },
+  {
+   "text": "Scripts",
+   "lo": 477979,
+   "hi": 478099
+  },
+  {
+   "text": "StarterG",
+   "lo": 478298,
+   "hi": 478360
+  },
+  {
+   "text": "StarterP",
+   "lo": 478609,
+   "hi": 478786
+  },
+  {
+   "text": "layer",
+   "lo": 478877,
+   "hi": 479066
+  },
+  {
+   "text": "layerScr",
+   "lo": 479126,
+   "hi": 479326
+  },
+  {
+   "text": "ipts",
+   "lo": 479357,
+   "hi": 479477
+  },
+  {
+   "text": "Stats",
+   "lo": 479678,
+   "hi": 479734
+  },
+  {
+   "text": "StringVa",
+   "lo": 479734,
+   "hi": 479912
+  },
+  {
+   "text": "SurfaceG",
+   "lo": 479974,
+   "hi": 480161
+  },
+  {
+   "text": "SurfaceL",
+   "lo": 480223,
+   "hi": 480400
+  },
+  {
+   "text": "ight",
+   "lo": 480252,
+   "hi": 480431
+  },
+  {
+   "text": "Team",
+   "lo": 480462,
+   "hi": 480650
+  },
+  {
+   "text": "Teams",
+   "lo": 480712,
+   "hi": 480895
+  },
+  {
+   "text": "Teleport",
+   "lo": 480957,
+   "hi": 481150
+  },
+  {
+   "text": "Terrain",
+   "lo": 481212,
+   "hi": 481389
+  },
+  {
+   "text": "TextBox",
+   "lo": 481691,
+   "hi": 481878
+  },
+  {
+   "text": "TextButt",
+   "lo": 481940,
+   "hi": 482098
+  },
+  {
+   "text": "TextChan",
+   "lo": 482160,
+   "hi": 482296
+  },
+  {
+   "text": "TextChat",
+   "lo": 482358,
+   "hi": 482504
+  },
+  {
+   "text": "?ervice",
+   "lo": 482535,
+   "hi": 482733
+  },
+  {
+   "text": "TextLabe",
+   "lo": 482566,
+   "hi": 482702
+  },
+  {
+   "text": "TextServ",
+   "lo": 482764,
+   "hi": 482900
+  },
+  {
+   "text": "Texture",
+   "lo": 482962,
+   "hi": 483108
+  },
+  {
+   "text": "Tool",
+   "lo": 483170,
+   "hi": 483307
+  },
+  {
+   "text": "TrussPar",
+   "lo": 483369,
+   "hi": 483511
+  },
+  {
+   "text": "TweenSer",
+   "lo": 483573,
+   "hi": 483709
+  },
+  {
+   "text": "UICorner",
+   "lo": 483771,
+   "hi": 483918
+  },
+  {
+   "text": "yout",
+   "lo": 483949,
+   "hi": 484149
+  },
+  {
+   "text": "UIGridLa",
+   "lo": 483980,
+   "hi": 484118
+  },
+  {
+   "text": "UIListLa",
+   "lo": 484180,
+   "hi": 484327
+  },
+  {
+   "text": "UnionOpe",
+   "lo": 484389,
+   "hi": 484536
+  },
+  {
+   "text": "ration",
+   "lo": 484418,
+   "hi": 484567
+  },
+  {
+   "text": "UserInpu",
+   "lo": 484598,
+   "hi": 484724
+  },
+  {
+   "text": "tService",
+   "lo": 484627,
+   "hi": 484755
+  },
+  {
+   "text": "VideoFra",
+   "lo": 485064,
+   "hi": 485126
+  },
+  {
+   "text": "VirtualU",
+   "lo": 485126,
+   "hi": 485262
+  },
+  {
+   "text": "VoiceCha",
+   "lo": 485324,
+   "hi": 485470
+  },
+  {
+   "text": "WedgePar",
+   "lo": 485810,
+   "hi": 485872
+  },
+  {
+   "text": "Weld",
+   "lo": 485872,
+   "hi": 486008
+  },
+  {
+   "text": "WeldCons",
+   "lo": 486070,
+   "hi": 486212
+  },
+  {
+   "text": "traint",
+   "lo": 486099,
+   "hi": 486243
+  },
+  {
+   "text": "Workspac",
+   "lo": 486274,
+   "hi": 486400
+  },
+  {
+   "text": "GlobalDa",
+   "lo": 490603,
+   "hi": 490657
+  },
+  {
+   "text": "taStore",
+   "lo": 490630,
+   "hi": 490684
+  },
+  {
+   "text": "OrderedD",
+   "lo": 490657,
+   "hi": 490835
+  },
+  {
+   "text": "ataStore",
+   "lo": 490684,
+   "hi": 490862
+  },
+  {
+   "text": "StockSou",
+   "lo": 491209,
+   "hi": 491263
+  },
+  {
+   "text": "PackageL",
+   "lo": 491263,
+   "hi": 491442
+  },
+  {
+   "text": "BasePart",
+   "lo": 491496,
+   "hi": 491695
+  },
+  {
+   "text": "Atmosphe",
+   "lo": 491749,
+   "hi": 491930
+  },
+  {
+   "text": "Clouds",
+   "lo": 492227,
+   "hi": 492395
+  },
+  {
+   "text": "Viewport",
+   "lo": 492911,
+   "hi": 493101
+  },
+  {
+   "text": "AudioAna",
+   "lo": 493620,
+   "hi": 493807
+  },
+  {
+   "text": "lyzer",
+   "lo": 493647,
+   "hi": 493834
+  },
+  {
+   "text": "AudioCha",
+   "lo": 494071,
+   "hi": 494179
+  },
+  {
+   "text": "nnelMixe",
+   "lo": 494098,
+   "hi": 494206
+  },
+  {
+   "text": "nnelSpli",
+   "lo": 494460,
+   "hi": 494568
+  },
+  {
+   "text": "tter",
+   "lo": 494487,
+   "hi": 494595
+  },
+  {
+   "text": "AudioCho",
+   "lo": 494809,
+   "hi": 494863
+  },
+  {
+   "text": "AudioCom",
+   "lo": 494863,
+   "hi": 495052
+  },
+  {
+   "text": "pressor",
+   "lo": 494890,
+   "hi": 495079
+  },
+  {
+   "text": "AudioDev",
+   "lo": 495106,
+   "hi": 495294
+  },
+  {
+   "text": "iceInput",
+   "lo": 495133,
+   "hi": 495321
+  },
+  {
+   "text": "iceOutpu",
+   "lo": 495685,
+   "hi": 495793
+  },
+  {
+   "text": "AudioDis",
+   "lo": 496030,
+   "hi": 496084
+  },
+  {
+   "text": "tortion",
+   "lo": 496057,
+   "hi": 496111
+  },
+  {
+   "text": "AudioEch",
+   "lo": 496084,
+   "hi": 496262
+  },
+  {
+   "text": "AudioEmi",
+   "lo": 496316,
+   "hi": 496505
+  },
+  {
+   "text": "AudioEqu",
+   "lo": 496559,
+   "hi": 496749
+  },
+  {
+   "text": "alizer",
+   "lo": 496586,
+   "hi": 496776
+  },
+  {
+   "text": "AudioFDN",
+   "lo": 496803,
+   "hi": 496981
+  },
+  {
+   "text": "Reverb",
+   "lo": 496830,
+   "hi": 497008
+  },
+  {
+   "text": "AudioFad",
+   "lo": 497035,
+   "hi": 497203
+  },
+  {
+   "text": "AudioFil",
+   "lo": 497257,
+   "hi": 497446
+  },
+  {
+   "text": "AudioFla",
+   "lo": 497500,
+   "hi": 497689
+  },
+  {
+   "text": "nger",
+   "lo": 497527,
+   "hi": 497716
+  },
+  {
+   "text": "AudioGat",
+   "lo": 497743,
+   "hi": 497943
+  },
+  {
+   "text": "AudioLim",
+   "lo": 497997,
+   "hi": 498176
+  },
+  {
+   "text": "iter",
+   "lo": 498024,
+   "hi": 498203
+  },
+  {
+   "text": "AudioLis",
+   "lo": 498230,
+   "hi": 498430
+  },
+  {
+   "text": "tener",
+   "lo": 498257,
+   "hi": 498457
+  },
+  {
+   "text": "AudioPit",
+   "lo": 498484,
+   "hi": 498684
+  },
+  {
+   "text": "chShifte",
+   "lo": 498511,
+   "hi": 498711
+  },
+  {
+   "text": "AudioPla",
+   "lo": 499056,
+   "hi": 499110
+  },
+  {
+   "text": "AudioRec",
+   "lo": 499110,
+   "hi": 499299
+  },
+  {
+   "text": "order",
+   "lo": 499137,
+   "hi": 499326
+  },
+  {
+   "text": "AudioRev",
+   "lo": 499563,
+   "hi": 499617
+  },
+  {
+   "text": "AudioSpe",
+   "lo": 499617,
+   "hi": 499806
+  },
+  {
+   "text": "echToTex",
+   "lo": 499644,
+   "hi": 499833
+  },
+  {
+   "text": "AudioStr",
+   "lo": 500178,
+   "hi": 500286
+  },
+  {
+   "text": "eamReade",
+   "lo": 500205,
+   "hi": 500313
+  },
+  {
+   "text": "eamWrite",
+   "lo": 500567,
+   "hi": 500675
+  },
+  {
+   "text": "AudioTex",
+   "lo": 500912,
+   "hi": 501020
+  },
+  {
+   "text": "tToSpeec",
+   "lo": 500939,
+   "hi": 501047
+  },
+  {
+   "text": "AudioTre",
+   "lo": 501274,
+   "hi": 501328
+  },
+  {
+   "text": "molo",
+   "lo": 501301,
+   "hi": 501355
+  },
+  {
+   "text": "AudioWin",
+   "lo": 501328,
+   "hi": 501528
+  },
+  {
+   "text": "dSynthes",
+   "lo": 501355,
+   "hi": 501555
+  },
+  {
+   "text": "izer",
+   "lo": 501582,
+   "hi": 501690
+  },
+  {
+   "text": "alTest",
+   "lo": 502349,
+   "hi": 502517
+  },
+  {
+   "text": "Generate",
+   "lo": 502544,
+   "hi": 502722
+  },
+  {
+   "text": "dFolder",
+   "lo": 502571,
+   "hi": 502749
+  },
+  {
+   "text": "TextSour",
+   "lo": 503481,
+   "hi": 503668
+  },
+  {
+   "text": "VideoDis",
+   "lo": 503722,
+   "hi": 503901
+  },
+  {
+   "text": "play",
+   "lo": 503749,
+   "hi": 503928
+  },
+  {
+   "text": "VideoPla",
+   "lo": 503955,
+   "hi": 504155
+  },
+  {
+   "text": "Wire",
+   "lo": 504209,
+   "hi": 504398
+  },
+  {
+   "text": "Command",
+   "lo": 505822,
+   "hi": 506021
+  },
+  {
+   "text": "nelWindo",
+   "lo": 506075,
+   "hi": 506253
+  },
+  {
+   "text": "Accoutre",
+   "lo": 506652,
+   "hi": 506831
+  },
+  {
+   "text": "ment",
+   "lo": 506679,
+   "hi": 506858
+  },
+  {
+   "text": "AirContr",
+   "lo": 506885,
+   "hi": 507085
+  },
+  {
+   "text": "oller",
+   "lo": 506912,
+   "hi": 507112
+  },
+  {
+   "text": "reSensor",
+   "lo": 507166,
+   "hi": 507366
+  },
+  {
+   "text": "AvatarAc",
+   "lo": 507713,
+   "hi": 507821
+  },
+  {
+   "text": "cessoryR",
+   "lo": 507740,
+   "hi": 507848
+  },
+  {
+   "text": "ules",
+   "lo": 507767,
+   "hi": 507875
+  },
+  {
+   "text": "AvatarAn",
+   "lo": 508079,
+   "hi": 508187
+  },
+  {
+   "text": "imationR",
+   "lo": 508106,
+   "hi": 508214
+  },
+  {
+   "text": "AvatarBo",
+   "lo": 508455,
+   "hi": 508509
+  },
+  {
+   "text": "dyRules",
+   "lo": 508482,
+   "hi": 508536
+  },
+  {
+   "text": "AvatarCl",
+   "lo": 508509,
+   "hi": 508687
+  },
+  {
+   "text": "othingRu",
+   "lo": 508536,
+   "hi": 508714
+  },
+  {
+   "text": "AvatarCo",
+   "lo": 509063,
+   "hi": 509171
+  },
+  {
+   "text": "llisionR",
+   "lo": 509090,
+   "hi": 509198
+  },
+  {
+   "text": "AvatarRu",
+   "lo": 509429,
+   "hi": 509483
+  },
+  {
+   "text": "Item",
+   "lo": 509510,
+   "hi": 509709
+  },
+  {
+   "text": "BloomEff",
+   "lo": 509736,
+   "hi": 509926
+  },
+  {
+   "text": "BlurEffe",
+   "lo": 509980,
+   "hi": 510179
+  },
+  {
+   "text": "BodyColo",
+   "lo": 510233,
+   "hi": 510412
+  },
+  {
+   "text": "Buoyancy",
+   "lo": 510466,
+   "hi": 510656
+  },
+  {
+   "text": "Sensor",
+   "lo": 510493,
+   "hi": 510683
+  },
+  {
+   "text": "ChorusSo",
+   "lo": 510710,
+   "hi": 510861
+  },
+  {
+   "text": "undEffec",
+   "lo": 510737,
+   "hi": 510888
+  },
+  {
+   "text": "ClimbCon",
+   "lo": 511206,
+   "hi": 511260
+  },
+  {
+   "text": "troller",
+   "lo": 511233,
+   "hi": 511287
+  },
+  {
+   "text": "Clothing",
+   "lo": 511260,
+   "hi": 511417
+  },
+  {
+   "text": "ColorCor",
+   "lo": 511471,
+   "hi": 511631
+  },
+  {
+   "text": "rectionE",
+   "lo": 511498,
+   "hi": 511658
+  },
+  {
+   "text": "ffect",
+   "lo": 511685,
+   "hi": 511793
+  },
+  {
+   "text": "ColorGra",
+   "lo": 511976,
+   "hi": 512084
+  },
+  {
+   "text": "dingEffe",
+   "lo": 512003,
+   "hi": 512111
+  },
+  {
+   "text": "Compress",
+   "lo": 512317,
+   "hi": 512425
+  },
+  {
+   "text": "orSoundE",
+   "lo": 512344,
+   "hi": 512452
+  },
+  {
+   "text": "Controll",
+   "lo": 512662,
+   "hi": 512770
+  },
+  {
+   "text": "erManage",
+   "lo": 512689,
+   "hi": 512797
+  },
+  {
+   "text": "erPartSe",
+   "lo": 513030,
+   "hi": 513138
+  },
+  {
+   "text": "nsor",
+   "lo": 513057,
+   "hi": 513165
+  },
+  {
+   "text": "DebugSet",
+   "lo": 513348,
+   "hi": 513402
+  },
+  {
+   "text": "tings",
+   "lo": 513375,
+   "hi": 513429
+  },
+  {
+   "text": "DepthOfF",
+   "lo": 513402,
+   "hi": 513581
+  },
+  {
+   "text": "ieldEffe",
+   "lo": 513429,
+   "hi": 513608
+  },
+  {
+   "text": "Distorti",
+   "lo": 513922,
+   "hi": 514030
+  },
+  {
+   "text": "onSoundE",
+   "lo": 513949,
+   "hi": 514057
+  },
+  {
+   "text": "EchoSoun",
+   "lo": 514267,
+   "hi": 514321
+  },
+  {
+   "text": "dEffect",
+   "lo": 514294,
+   "hi": 514348
+  },
+  {
+   "text": "Equalize",
+   "lo": 514321,
+   "hi": 514478
+  },
+  {
+   "text": "rSoundEf",
+   "lo": 514348,
+   "hi": 514505
+  },
+  {
+   "text": "fect",
+   "lo": 514532,
+   "hi": 514640
+  },
+  {
+   "text": "Feature",
+   "lo": 514823,
+   "hi": 514877
+  },
+  {
+   "text": "FlangeSo",
+   "lo": 514877,
+   "hi": 515036
+  },
+  {
+   "text": "FluidFor",
+   "lo": 515377,
+   "hi": 515485
+  },
+  {
+   "text": "ceSensor",
+   "lo": 515404,
+   "hi": 515512
+  },
+  {
+   "text": "GameSett",
+   "lo": 515720,
+   "hi": 515774
+  },
+  {
+   "text": "ings",
+   "lo": 515747,
+   "hi": 515801
+  },
+  {
+   "text": "GlobalSe",
+   "lo": 515774,
+   "hi": 515943
+  },
+  {
+   "text": "ttings",
+   "lo": 515801,
+   "hi": 515970
+  },
+  {
+   "text": "GroundCo",
+   "lo": 515997,
+   "hi": 516144
+  },
+  {
+   "text": "ntroller",
+   "lo": 516024,
+   "hi": 516171
+  },
+  {
+   "text": "Hole",
+   "lo": 516541,
+   "hi": 516697
+  },
+  {
+   "text": "Hopper",
+   "lo": 516751,
+   "hi": 516905
+  },
+  {
+   "text": "Motor",
+   "lo": 517158,
+   "hi": 517312
+  },
+  {
+   "text": "ettings",
+   "lo": 517393,
+   "hi": 517557
+  },
+  {
+   "text": "Pants",
+   "lo": 517584,
+   "hi": 517739
+  },
+  {
+   "text": "PhysicsA",
+   "lo": 517793,
+   "hi": 517957
+  },
+  {
+   "text": "ctivityS",
+   "lo": 517820,
+   "hi": 517984
+  },
+  {
+   "text": "ensor",
+   "lo": 518011,
+   "hi": 518119
+  },
+  {
+   "text": "PitchShi",
+   "lo": 518300,
+   "hi": 518408
+  },
+  {
+   "text": "ftSoundE",
+   "lo": 518327,
+   "hi": 518435
+  },
+  {
+   "text": "RenderSe",
+   "lo": 518697,
+   "hi": 518854
+  },
+  {
+   "text": "ReverbSo",
+   "lo": 518908,
+   "hi": 519053
+  },
+  {
+   "text": "Shirt",
+   "lo": 519392,
+   "hi": 519446
+  },
+  {
+   "text": "ShirtGra",
+   "lo": 519446,
+   "hi": 519610
+  },
+  {
+   "text": "phic",
+   "lo": 519473,
+   "hi": 519637
+  },
+  {
+   "text": "Skin",
+   "lo": 519664,
+   "hi": 519831
+  },
+  {
+   "text": "SoundGro",
+   "lo": 519885,
+   "hi": 520039
+  },
+  {
+   "text": "SunRaysE",
+   "lo": 520093,
+   "hi": 520249
+  },
+  {
+   "text": "SwimCont",
+   "lo": 520303,
+   "hi": 520480
+  },
+  {
+   "text": "roller",
+   "lo": 520330,
+   "hi": 520507
+  },
+  {
+   "text": "TerrainR",
+   "lo": 520534,
+   "hi": 520679
+  },
+  {
+   "text": "egion",
+   "lo": 520561,
+   "hi": 520706
+  },
+  {
+   "text": "TremoloS",
+   "lo": 520733,
+   "hi": 520910
+  },
+  {
+   "text": "oundEffe",
+   "lo": 520760,
+   "hi": 520937
+  },
+  {
+   "text": "yDescrip",
+   "lo": 521276,
+   "hi": 521384
+  },
+  {
+   "text": "BodyPart",
+   "lo": 521592,
+   "hi": 521700
+  },
+  {
+   "text": "Descript",
+   "lo": 521619,
+   "hi": 521727
+  },
+  {
+   "text": "MakeupDe",
+   "lo": 522278,
+   "hi": 522386
+  },
+  {
+   "text": "scriptio",
+   "lo": 522305,
+   "hi": 522413
+  },
+  {
+   "text": "WorldMod",
+   "lo": 522617,
+   "hi": 522671
+  },
+  {
+   "text": "AlignOri",
+   "lo": 522881,
+   "hi": 523037
+  },
+  {
+   "text": "entation",
+   "lo": 522908,
+   "hi": 523064
+  },
+  {
+   "text": "AlignPos",
+   "lo": 523378,
+   "hi": 523432
+  },
+  {
+   "text": "ition",
+   "lo": 523405,
+   "hi": 523459
+  },
+  {
+   "text": "AngularV",
+   "lo": 523432,
+   "hi": 523609
+  },
+  {
+   "text": "elocity",
+   "lo": 523459,
+   "hi": 523636
+  },
+  {
+   "text": "nConstra",
+   "lo": 523690,
+   "hi": 523845
+  },
+  {
+   "text": "BallSock",
+   "lo": 524425,
+   "hi": 524583
+  },
+  {
+   "text": "etConstr",
+   "lo": 524452,
+   "hi": 524610
+  },
+  {
+   "text": "aint",
+   "lo": 524637,
+   "hi": 524745
+  },
+  {
+   "text": "Beam",
+   "lo": 524926,
+   "hi": 524980
+  },
+  {
+   "text": "BlockMes",
+   "lo": 524980,
+   "hi": 525134
+  },
+  {
+   "text": "Bone",
+   "lo": 525188,
+   "hi": 525344
+  },
+  {
+   "text": "BrickCol",
+   "lo": 525606,
+   "hi": 525762
+  },
+  {
+   "text": "orValue",
+   "lo": 525633,
+   "hi": 525789
+  },
+  {
+   "text": "CFrameVa",
+   "lo": 525816,
+   "hi": 525971
+  },
+  {
+   "text": "Color3Va",
+   "lo": 526245,
+   "hi": 526422
+  },
+  {
+   "text": "Constrai",
+   "lo": 526476,
+   "hi": 526642
+  },
+  {
+   "text": "CustomEv",
+   "lo": 527117,
+   "hi": 527284
+  },
+  {
+   "text": "entRecei",
+   "lo": 527365,
+   "hi": 527531
+  },
+  {
+   "text": "Cylinder",
+   "lo": 527847,
+   "hi": 527901
+  },
+  {
+   "text": "Mesh",
+   "lo": 527874,
+   "hi": 527928
+  },
+  {
+   "text": "Cylindri",
+   "lo": 527901,
+   "hi": 528068
+  },
+  {
+   "text": "calConst",
+   "lo": 527928,
+   "hi": 528095
+  },
+  {
+   "text": "raint",
+   "lo": 528122,
+   "hi": 528230
+  },
+  {
+   "text": "DoubleCo",
+   "lo": 528411,
+   "hi": 528519
+  },
+  {
+   "text": "nstraine",
+   "lo": 528438,
+   "hi": 528546
+  },
+  {
+   "text": "dValue",
+   "lo": 528465,
+   "hi": 528573
+  },
+  {
+   "text": "DragDete",
+   "lo": 528754,
+   "hi": 528808
+  },
+  {
+   "text": "ctor",
+   "lo": 528781,
+   "hi": 528835
+  },
+  {
+   "text": "Flag",
+   "lo": 529239,
+   "hi": 529393
+  },
+  {
+   "text": "FlagStan",
+   "lo": 529447,
+   "hi": 529601
+  },
+  {
+   "text": "FloorWir",
+   "lo": 529655,
+   "hi": 529811
+  },
+  {
+   "text": "ForceFie",
+   "lo": 529865,
+   "hi": 530021
+  },
+  {
+   "text": "HingeCon",
+   "lo": 530285,
+   "hi": 530438
+  },
+  {
+   "text": "straint",
+   "lo": 530312,
+   "hi": 530465
+  },
+  {
+   "text": "IntConst",
+   "lo": 530701,
+   "hi": 530859
+  },
+  {
+   "text": "rainedVa",
+   "lo": 530728,
+   "hi": 530886
+  },
+  {
+   "text": "Light",
+   "lo": 531256,
+   "hi": 531414
+  },
+  {
+   "text": "LineForc",
+   "lo": 531686,
+   "hi": 531844
+  },
+  {
+   "text": "LinearVe",
+   "lo": 531898,
+   "hi": 532054
+  },
+  {
+   "text": "locity",
+   "lo": 531925,
+   "hi": 532081
+  },
+  {
+   "text": "tionTabl",
+   "lo": 532135,
+   "hi": 532286
+  },
+  {
+   "text": "NetworkR",
+   "lo": 532873,
+   "hi": 533056
+  },
+  {
+   "text": "eplicato",
+   "lo": 532900,
+   "hi": 533083
+  },
+  {
+   "text": "NoCollis",
+   "lo": 533455,
+   "hi": 533638
+  },
+  {
+   "text": "ionConst",
+   "lo": 533482,
+   "hi": 533665
+  },
+  {
+   "text": "Emitter2",
+   "lo": 534520,
+   "hi": 534681
+  },
+  {
+   "text": "Plane",
+   "lo": 534999,
+   "hi": 535053
+  },
+  {
+   "text": "PlaneCon",
+   "lo": 535053,
+   "hi": 535223
+  },
+  {
+   "text": "Plugin",
+   "lo": 536001,
+   "hi": 536055
+  },
+  {
+   "text": "PluginCa",
+   "lo": 536055,
+   "hi": 536206
+  },
+  {
+   "text": "pabiliti",
+   "lo": 536082,
+   "hi": 536233
+  },
+  {
+   "text": "PluginDe",
+   "lo": 536551,
+   "hi": 536659
+  },
+  {
+   "text": "bugServi",
+   "lo": 536578,
+   "hi": 536686
+  },
+  {
+   "text": "PluginGu",
+   "lo": 536896,
+   "hi": 537004
+  },
+  {
+   "text": "iService",
+   "lo": 536923,
+   "hi": 537031
+  },
+  {
+   "text": "Preloade",
+   "lo": 537297,
+   "hi": 537459
+  },
+  {
+   "text": "Prismati",
+   "lo": 537513,
+   "hi": 537675
+  },
+  {
+   "text": "cConstra",
+   "lo": 537540,
+   "hi": 537702
+  },
+  {
+   "text": "RayValue",
+   "lo": 538078,
+   "hi": 538239
+  },
+  {
+   "text": "RigidCon",
+   "lo": 539017,
+   "hi": 539071
+  },
+  {
+   "text": "RobloxPl",
+   "lo": 539071,
+   "hi": 539232
+  },
+  {
+   "text": "uginGuiS",
+   "lo": 539098,
+   "hi": 539259
+  },
+  {
+   "text": "RodConst",
+   "lo": 539581,
+   "hi": 539635
+  },
+  {
+   "text": "RopeCons",
+   "lo": 539635,
+   "hi": 539818
+  },
+  {
+   "text": "Seat",
+   "lo": 540077,
+   "hi": 540228
+  },
+  {
+   "text": "Skateboa",
+   "lo": 540845,
+   "hi": 541028
+  },
+  {
+   "text": "rdPlatfo",
+   "lo": 540872,
+   "hi": 541055
+  },
+  {
+   "text": "SlidingB",
+   "lo": 541373,
+   "hi": 541481
+  },
+  {
+   "text": "allConst",
+   "lo": 541400,
+   "hi": 541508
+  },
+  {
+   "text": "Sparkles",
+   "lo": 541776,
+   "hi": 541946
+  },
+  {
+   "text": "SpecialM",
+   "lo": 542218,
+   "hi": 542401
+  },
+  {
+   "text": "SpringCo",
+   "lo": 542681,
+   "hi": 542843
+  },
+  {
+   "text": "nstraint",
+   "lo": 542708,
+   "hi": 542870
+  },
+  {
+   "text": "Torque",
+   "lo": 544602,
+   "hi": 544762
+  },
+  {
+   "text": "TorsionS",
+   "lo": 544816,
+   "hi": 544967
+  },
+  {
+   "text": "pringCon",
+   "lo": 544843,
+   "hi": 544994
+  },
+  {
+   "text": "TouchTra",
+   "lo": 545314,
+   "hi": 545422
+  },
+  {
+   "text": "nsmitter",
+   "lo": 545341,
+   "hi": 545449
+  },
+  {
+   "text": "Trail",
+   "lo": 545661,
+   "hi": 545715
+  },
+  {
+   "text": "UIAspect",
+   "lo": 545715,
+   "hi": 545885
+  },
+  {
+   "text": "RatioCon",
+   "lo": 545742,
+   "hi": 545912
+  },
+  {
+   "text": "UIDragDe",
+   "lo": 546286,
+   "hi": 546450
+  },
+  {
+   "text": "tector",
+   "lo": 546313,
+   "hi": 546477
+  },
+  {
+   "text": "UIGradie",
+   "lo": 546504,
+   "hi": 546655
+  },
+  {
+   "text": "UIPaddin",
+   "lo": 547152,
+   "hi": 547325
+  },
+  {
+   "text": "UIPageLa",
+   "lo": 547379,
+   "hi": 547541
+  },
+  {
+   "text": "UIScale",
+   "lo": 547595,
+   "hi": 547768
+  },
+  {
+   "text": "UIShadow",
+   "lo": 547822,
+   "hi": 547985
+  },
+  {
+   "text": "UISizeCo",
+   "lo": 548039,
+   "hi": 548203
+  },
+  {
+   "text": "UIStroke",
+   "lo": 548550,
+   "hi": 548604
+  },
+  {
+   "text": "UITableL",
+   "lo": 548604,
+   "hi": 548768
+  },
+  {
+   "text": "ayout",
+   "lo": 548631,
+   "hi": 548795
+  },
+  {
+   "text": "UITextSi",
+   "lo": 548822,
+   "hi": 549005
+  },
+  {
+   "text": "zeConstr",
+   "lo": 548849,
+   "hi": 549032
+  },
+  {
+   "text": "Universa",
+   "lo": 549354,
+   "hi": 549462
+  },
+  {
+   "text": "lConstra",
+   "lo": 549381,
+   "hi": 549489
+  },
+  {
+   "text": "ValueBas",
+   "lo": 549703,
+   "hi": 549757
+  },
+  {
+   "text": "Vector3V",
+   "lo": 549757,
+   "hi": 549919
+  },
+  {
+   "text": "alue",
+   "lo": 549784,
+   "hi": 549946
+  },
+  {
+   "text": "VectorFo",
+   "lo": 549973,
+   "hi": 550146
+  },
+  {
+   "text": "VehicleS",
+   "lo": 550200,
+   "hi": 550372
+  },
+  {
+   "text": "ControlS",
+   "lo": 550889,
+   "hi": 551040
+  },
+  {
+   "text": "tate",
+   "lo": 550916,
+   "hi": 551067
+  },
+  {
+   "text": "InputAct",
+   "lo": 551094,
+   "hi": 551267
+  },
+  {
+   "text": "InputBin",
+   "lo": 551321,
+   "hi": 551493
+  },
+  {
+   "text": "ding",
+   "lo": 551348,
+   "hi": 551520
+  },
+  {
+   "text": "InputCon",
+   "lo": 551547,
+   "hi": 551720
+  },
+  {
+   "text": "text",
+   "lo": 551574,
+   "hi": 551747
+  },
+  {
+   "text": "Path2D",
+   "lo": 551774,
+   "hi": 551947
+  },
+  {
+   "text": "WrapDefo",
+   "lo": 552001,
+   "hi": 552152
+  },
+  {
+   "text": "rmer",
+   "lo": 552028,
+   "hi": 552179
+  },
+  {
+   "text": "WrapLaye",
+   "lo": 552206,
+   "hi": 552379
+  },
+  {
+   "text": "WrapTarg",
+   "lo": 552433,
+   "hi": 552595
+  },
+  {
+   "text": "WrapText",
+   "lo": 552649,
+   "hi": 552811
+  },
+  {
+   "text": "ureTrans",
+   "lo": 552676,
+   "hi": 552838
+  },
+  {
+   "text": "Renderin",
+   "lo": 554011,
+   "hi": 554162
+  },
+  {
+   "text": "gTest",
+   "lo": 554038,
+   "hi": 554189
+  },
+  {
+   "text": "SurfaceA",
+   "lo": 554216,
+   "hi": 554399
+  },
+  {
+   "text": "ppearanc",
+   "lo": 554243,
+   "hi": 554426
+  },
+  {
+   "text": "TerrainD",
+   "lo": 555015,
+   "hi": 555176
+  },
+  {
+   "text": "etail",
+   "lo": 555042,
+   "hi": 555203
+  },
+  {
+   "text": "AuroraSc",
+   "lo": 555230,
+   "hi": 555413
+  },
+  {
+   "text": "Unreliab",
+   "lo": 556158,
+   "hi": 556330
+  },
+  {
+   "text": "leRemote",
+   "lo": 556185,
+   "hi": 556357
+  },
+  {
+   "text": "TextDocu",
+   "lo": 556679,
+   "hi": 556733
+  },
+  {
+   "text": "HapticEf",
+   "lo": 556733,
+   "hi": 556906
+  },
+  {
+   "text": "Procedur",
+   "lo": 557187,
+   "hi": 557357
+  },
+  {
+   "text": "alModel",
+   "lo": 557214,
+   "hi": 557384
+  },
+  {
+   "text": "Status",
+   "lo": 557411,
+   "hi": 557572
+  },
+  {
+   "text": "NegateOp",
+   "lo": 557626,
+   "hi": 557777
+  },
+  {
+   "text": "eration",
+   "lo": 557653,
+   "hi": 557804
+  },
+  {
+   "text": "FaceCont",
+   "lo": 557831,
+   "hi": 557992
+  },
+  {
+   "text": "rols",
+   "lo": 557858,
+   "hi": 558019
+  },
+  {
+   "text": "Hint",
+   "lo": 558491,
+   "hi": 558642
+  },
+  {
+   "text": "Message",
+   "lo": 558696,
+   "hi": 558856
+  },
+  {
+   "text": "CornerWe",
+   "lo": 559127,
+   "hi": 559287
+  },
+  {
+   "text": "dgePart",
+   "lo": 559154,
+   "hi": 559314
+  },
+  {
+   "text": "Parallel",
+   "lo": 559341,
+   "hi": 559502
+  },
+  {
+   "text": "RampPart",
+   "lo": 559368,
+   "hi": 559529
+  },
+  {
+   "text": "PrismPar",
+   "lo": 559849,
+   "hi": 559903
+  },
+  {
+   "text": "PyramidP",
+   "lo": 559903,
+   "hi": 560065
+  },
+  {
+   "text": "RightAng",
+   "lo": 560119,
+   "hi": 560291
+  },
+  {
+   "text": "leRampPa",
+   "lo": 560146,
+   "hi": 560318
+  },
+  {
+   "text": "Standalo",
+   "lo": 561338,
+   "hi": 561521
+  },
+  {
+   "text": "nePlugin",
+   "lo": 561365,
+   "hi": 561548
+  },
+  {
+   "text": "UIFlexIt",
+   "lo": 562564,
+   "hi": 562618
+  },
+  {
+   "text": "BodyAngu",
+   "lo": 562834,
+   "hi": 563007
+  },
+  {
+   "text": "larVeloc",
+   "lo": 562861,
+   "hi": 563034
+  },
+  {
+   "text": "BodyForc",
+   "lo": 563356,
+   "hi": 563410
+  },
+  {
+   "text": "BodyGyro",
+   "lo": 563410,
+   "hi": 563572
+  },
+  {
+   "text": "BodyPosi",
+   "lo": 563626,
+   "hi": 563790
+  },
+  {
+   "text": "BodyThru",
+   "lo": 563844,
+   "hi": 564017
+  },
+  {
+   "text": "BodyVelo",
+   "lo": 564071,
+   "hi": 564233
+  },
+  {
+   "text": "city",
+   "lo": 564098,
+   "hi": 564260
+  },
+  {
+   "text": "GuiMain",
+   "lo": 564287,
+   "hi": 564460
+  },
+  {
+   "text": "RocketPr",
+   "lo": 564514,
+   "hi": 564677
+  },
+  {
+   "text": "opulsion",
+   "lo": 564541,
+   "hi": 564704
+  },
+  {
+   "text": "uiBase",
+   "lo": 565321,
+   "hi": 565483
+  },
+  {
+   "text": "GuiButto",
+   "lo": 566163,
+   "hi": 566314
+  },
+  {
+   "text": "ionLabel",
+   "lo": 567270,
+   "hi": 567432
+  },
+  {
+   "text": "Handles",
+   "lo": 567752,
+   "hi": 567806
+  },
+  {
+   "text": "AdGui",
+   "lo": 568023,
+   "hi": 568185
+  },
+  {
+   "text": "AdPlacem",
+   "lo": 568239,
+   "hi": 568409
+  },
+  {
+   "text": "AdPortal",
+   "lo": 568463,
+   "hi": 568635
+  },
+  {
+   "text": "ArcHandl",
+   "lo": 568689,
+   "hi": 568853
+  },
+  {
+   "text": "CanvasGr",
+   "lo": 568907,
+   "hi": 569069
+  },
+  {
+   "text": "JointIns",
+   "lo": 569123,
+   "hi": 569295
+  },
+  {
+   "text": "tance",
+   "lo": 569150,
+   "hi": 569322
+  },
+  {
+   "text": "Snap",
+   "lo": 569586,
+   "hi": 569749
+  },
+  {
+   "text": "StyleBas",
+   "lo": 569803,
+   "hi": 569963
+  },
+  {
+   "text": "StyleDer",
+   "lo": 570017,
+   "hi": 570179
+  },
+  {
+   "text": "StyleLin",
+   "lo": 570233,
+   "hi": 570405
+  },
+  {
+   "text": "StyleQue",
+   "lo": 570459,
+   "hi": 570621
+  },
+  {
+   "text": "StyleRul",
+   "lo": 570675,
+   "hi": 570837
+  },
+  {
+   "text": "StyleShe",
+   "lo": 570891,
+   "hi": 571053
+  },
+  {
+   "text": "BoxHandl",
+   "lo": 571323,
+   "hi": 571483
+  },
+  {
+   "text": "eAdornme",
+   "lo": 571350,
+   "hi": 571510
+  },
+  {
+   "text": "ConeHand",
+   "lo": 571828,
+   "hi": 571936
+  },
+  {
+   "text": "leAdornm",
+   "lo": 571855,
+   "hi": 571963
+  },
+  {
+   "text": "HandleAd",
+   "lo": 572204,
+   "hi": 572312
+  },
+  {
+   "text": "ornment",
+   "lo": 572231,
+   "hi": 572339
+  },
+  {
+   "text": "ImageHan",
+   "lo": 572524,
+   "hi": 572632
+  },
+  {
+   "text": "dleAdorn",
+   "lo": 572551,
+   "hi": 572659
+  },
+  {
+   "text": "LineHand",
+   "lo": 572873,
+   "hi": 572981
+  },
+  {
+   "text": "PyramidH",
+   "lo": 573222,
+   "hi": 573330
+  },
+  {
+   "text": "andleAdo",
+   "lo": 573249,
+   "hi": 573357
+  },
+  {
+   "text": "rnment",
+   "lo": 573276,
+   "hi": 573384
+  },
+  {
+   "text": "SphereHa",
+   "lo": 573571,
+   "hi": 573679
+  },
+  {
+   "text": "ndleAdor",
+   "lo": 573598,
+   "hi": 573706
+  },
+  {
+   "text": "nment",
+   "lo": 573625,
+   "hi": 573733
+  },
+  {
+   "text": "Wirefram",
+   "lo": 573920,
+   "hi": 574028
+  },
+  {
+   "text": "eHandleA",
+   "lo": 573947,
+   "hi": 574055
+  },
+  {
+   "text": "dornment",
+   "lo": 573974,
+   "hi": 574082
+  },
+  {
+   "text": "ingLink",
+   "lo": 574294,
+   "hi": 574348
+  },
+  {
+   "text": "ingModif",
+   "lo": 574348,
+   "hi": 574509
+  },
+  {
+   "text": "nBox",
+   "lo": 574858,
+   "hi": 574912
+  },
+  {
+   "text": "nSphere",
+   "lo": 574912,
+   "hi": 575085
+  },
+  {
+   "text": "SurfaceS",
+   "lo": 575112,
+   "hi": 575273
+  },
+  {
+   "text": "election",
+   "lo": 575139,
+   "hi": 575300
+  },
+  {
+   "text": "nTrack",
+   "lo": 576212,
+   "hi": 576266
+  },
+  {
+   "text": "Characte",
+   "lo": 576444,
+   "hi": 576608
+  },
+  {
+   "text": "rMesh",
+   "lo": 576471,
+   "hi": 576635
+  },
+  {
+   "text": "Dialog",
+   "lo": 576899,
+   "hi": 577082
+  },
+  {
+   "text": "DialogCh",
+   "lo": 577136,
+   "hi": 577287
+  },
+  {
+   "text": "oice",
+   "lo": 577163,
+   "hi": 577314
+  },
+  {
+   "text": "RigDescr",
+   "lo": 577368,
+   "hi": 577541
+  },
+  {
+   "text": "iption",
+   "lo": 577568,
+   "hi": 577676
+  },
+  {
+   "text": "IKContro",
+   "lo": 577863,
+   "hi": 577917
+  },
+  {
+   "text": "Keyframe",
+   "lo": 577917,
+   "hi": 578079
+  },
+  {
+   "text": "Marker",
+   "lo": 578160,
+   "hi": 578324
+  },
+  {
+   "text": "NumberPo",
+   "lo": 578351,
+   "hi": 578502
+  },
+  {
+   "text": "PartPair",
+   "lo": 578556,
+   "hi": 578718
+  },
+  {
+   "text": "Lasso",
+   "lo": 578583,
+   "hi": 578745
+  },
+  {
+   "text": "Pose",
+   "lo": 578772,
+   "hi": 578955
+  },
+  {
+   "text": "PoseBase",
+   "lo": 579009,
+   "hi": 579169
+  },
+  {
+   "text": "nPartLas",
+   "lo": 579250,
+   "hi": 579414
+  },
+  {
+   "text": "nPointLa",
+   "lo": 579759,
+   "hi": 579867
+  },
+  {
+   "text": "HandRigD",
+   "lo": 580081,
+   "hi": 580189
+  },
+  {
+   "text": "escripti",
+   "lo": 580108,
+   "hi": 580216
+  },
+  {
+   "text": "HopperBi",
+   "lo": 580426,
+   "hi": 580480
+  },
+  {
+   "text": "ChatServ",
+   "lo": 580923,
+   "hi": 581083
+  },
+  {
+   "text": "VRServic",
+   "lo": 582274,
+   "hi": 582446
+  },
+  {
+   "text": ",-/$ed",
+   "lo": 595640,
+   "hi": 595752
+  },
+  {
+   "text": "(null)",
+   "lo": 618919,
+   "hi": 618969
+  },
+  {
+   "text": "##Backgr",
+   "lo": 643771,
+   "hi": 643821
+  },
+  {
+   "text": "ound",
+   "lo": 643796,
+   "hi": 643846
+  },
+  {
+   "text": "##Foregr",
+   "lo": 643821,
+   "hi": 643947
+  },
+  {
+   "text": "Debug##D",
+   "lo": 650817,
+   "hi": 650879
+  },
+  {
+   "text": "efault",
+   "lo": 650848,
+   "hi": 650910
+  },
+  {
+   "text": "#RESIZE",
+   "lo": 663356,
+   "hi": 663404
+  },
+  {
+   "text": "#UNHIDE",
+   "lo": 669969,
+   "hi": 670019
+  },
+  {
+   "text": "##Toolti",
+   "lo": 706259,
+   "hi": 706309
+  },
+  {
+   "text": "p_%02d",
+   "lo": 706284,
+   "hi": 706334
+  },
+  {
+   "text": "p_DragDr",
+   "lo": 706609,
+   "hi": 706709
+  },
+  {
+   "text": "op_%02d",
+   "lo": 706634,
+   "hi": 706734
+  },
+  {
+   "text": "##Popup_",
+   "lo": 708139,
+   "hi": 708189
+  },
+  {
+   "text": "%08x",
+   "lo": 708164,
+   "hi": 708214
+  },
+  {
+   "text": "###NavUp",
+   "lo": 724606,
+   "hi": 724706
+  },
+  {
+   "text": "dateWind",
+   "lo": 724631,
+   "hi": 724731
+  },
+  {
+   "text": "owing",
+   "lo": 724656,
+   "hi": 724756
+  },
+  {
+   "text": "D1Lxt*",
+   "lo": 727539,
+   "hi": 727614
+  },
+  {
+   "text": "4RVY%i,%",
+   "lo": 733822,
+   "hi": 734022
+  },
+  {
+   "text": "AY%d",
+   "lo": 734022,
+   "hi": 734140
+  },
+  {
+   "text": "]AX,%d",
+   "lo": 734140,
+   "hi": 734258
+  },
+  {
+   "text": "H]}X",
+   "lo": 734374,
+   "hi": 734491
+  },
+  {
+   "text": "##DockNo",
+   "lo": 748430,
+   "hi": 748480
+  },
+  {
+   "text": "de_%02X",
+   "lo": 748455,
+   "hi": 748505
+  },
+  {
+   "text": "_IMWINDO",
+   "lo": 756434,
+   "hi": 756482
+  },
+  {
+   "text": "*Missing",
+   "lo": 758226,
+   "hi": 758276
+  },
+  {
+   "text": " Text*",
+   "lo": 758251,
+   "hi": 758301
+  },
+  {
+   "text": "#WindowM",
+   "lo": 759613,
+   "hi": 759663
+  },
+  {
+   "text": "#TabBar",
+   "lo": 761533,
+   "hi": 761583
+  },
+  {
+   "text": "#CLOSE",
+   "lo": 764018,
+   "hi": 764068
+  },
+  {
+   "text": "#TITLEBA",
+   "lo": 764379,
+   "hi": 764429
+  },
+  {
+   "text": "##Splitt",
+   "lo": 774199,
+   "hi": 774249
+  },
+  {
+   "text": "Data",
+   "lo": 782468,
+   "hi": 782518
+  },
+  {
+   "text": "ton=%d%n",
+   "lo": 784877,
+   "hi": 785033
+  },
+  {
+   "text": "[%s][Dat",
+   "lo": 786415,
+   "hi": 786465
+  },
+  {
+   "text": "%*s%s%*s",
+   "lo": 786867,
+   "hi": 787036
+  },
+  {
+   "text": " ID=0x%0",
+   "lo": 786988,
+   "hi": 787036
+  },
+  {
+   "text": " Parent=",
+   "lo": 787036,
+   "hi": 787131
+  },
+  {
+   "text": "izeRef=%",
+   "lo": 787181,
+   "hi": 787269
+  },
+  {
+   "text": "d,%d",
+   "lo": 787206,
+   "hi": 787293
+  },
+  {
+   "text": " Window=",
+   "lo": 787231,
+   "hi": 787380
+  },
+  {
+   "text": " Pos=%d,",
+   "lo": 787428,
+   "hi": 787519
+  },
+  {
+   "text": "%d,%d",
+   "lo": 787569,
+   "hi": 787657
+  },
+  {
+   "text": " Split=%",
+   "lo": 787619,
+   "hi": 787773
+  },
+  {
+   "text": " NoResiz",
+   "lo": 787821,
+   "hi": 787900
+  },
+  {
+   "text": "+RUe=1",
+   "lo": 787924,
+   "hi": 788054
+  },
+  {
+   "text": " Central",
+   "lo": 787948,
+   "hi": 788030
+  },
+  {
+   "text": "<RUe=1",
+   "lo": 788054,
+   "hi": 788184
+  },
+  {
+   "text": " NoTabBa",
+   "lo": 788078,
+   "hi": 788160
+  },
+  {
+   "text": " HiddenT",
+   "lo": 788208,
+   "hi": 788294
+  },
+  {
+   "text": " NoWindo",
+   "lo": 788348,
+   "hi": 788443
+  },
+  {
+   "text": "ton=1",
+   "lo": 788493,
+   "hi": 788581
+  },
+  {
+   "text": " NoClose",
+   "lo": 788543,
+   "hi": 788677
+  },
+  {
+   "text": " Selecte",
+   "lo": 788777,
+   "hi": 788901
+  },
+  {
+   "text": " ; in '%",
+   "lo": 789230,
+   "hi": 789356
+  },
+  {
+   "text": " ; conta",
+   "lo": 789404,
+   "hi": 789557
+  },
+  {
+   "text": "open",
+   "lo": 790468,
+   "hi": 790518
+  },
+  {
+   "text": "ities",
+   "lo": 875559,
+   "hi": 875625
+  },
+  {
+   "text": "IMGUI_CO",
+   "lo": 887814,
+   "hi": 887864
+  },
+  {
+   "text": "NTEXT",
+   "lo": 887839,
+   "hi": 887889
+  },
+  {
+   "text": "##Contex",
+   "lo": 896790,
+   "hi": 896840
+  },
+  {
+   "text": "tMenu",
+   "lo": 896815,
+   "hi": 896865
+  },
+  {
+   "text": "0x%08X,%",
+   "lo": 913560,
+   "hi": 913610
+  },
+  {
+   "text": "CAKn",
+   "lo": 914609,
+   "hi": 914764
+  },
+  {
+   "text": "Column %",
+   "lo": 915963,
+   "hi": 916013
+  },
+  {
+   "text": " UserID=",
+   "lo": 916013,
+   "hi": 916106
+  },
+  {
+   "text": "%08X",
+   "lo": 916037,
+   "hi": 916131
+  },
+  {
+   "text": " Weight=",
+   "lo": 916156,
+   "hi": 916261
+  },
+  {
+   "text": "%.4f",
+   "lo": 916180,
+   "hi": 916285
+  },
+  {
+   "text": "A.4f",
+   "lo": 916285,
+   "hi": 916427
+  },
+  {
+   "text": " Width=%",
+   "lo": 916309,
+   "hi": 916403
+  },
+  {
+   "text": " Visible",
+   "lo": 916451,
+   "hi": 916547
+  },
+  {
+   "text": "Key 0x%X",
+   "lo": 923326,
+   "hi": 923376
+  },
+  {
+   "text": "#SCROLLX",
+   "lo": 930978,
+   "hi": 931018
+  },
+  {
+   "text": "#SCROLLY",
+   "lo": 931018,
+   "hi": 931077
+  },
+  {
+   "text": "##ComboP",
+   "lo": 942651,
+   "hi": 942701
+  },
+  {
+   "text": "opup",
+   "lo": 942676,
+   "hi": 942725
+  },
+  {
+   "text": "##Combo_",
+   "lo": 944404,
+   "hi": 944452
+  },
+  {
+   "text": "%02d",
+   "lo": 944428,
+   "hi": 944476
+  },
+  {
+   "text": "Error at",
+   "lo": 1053325,
+   "hi": 1053433
+  },
+  {
+   "text": " line %d",
+   "lo": 1053352,
+   "hi": 1053460
+  },
+  {
+   "text": "'7call",
+   "lo": 1079125,
+   "hi": 1079234
+  },
+  {
+   "text": ">$6::/;N",
+   "lo": 1079343,
+   "hi": 1079452
+  },
+  {
+   "text": "pp[[",
+   "lo": 1098199,
+   "hi": 1098310
+  },
+  {
+   "text": "break st",
+   "lo": 1257335,
+   "hi": 1257479
+  },
+  {
+   "text": "atement ",
+   "lo": 1257359,
+   "hi": 1257503
+  },
+  {
+   "text": "must be ",
+   "lo": 1257383,
+   "hi": 1257527
+  },
+  {
+   "text": "inside a",
+   "lo": 1257407,
+   "hi": 1257551
+  },
+  {
+   "text": " loop",
+   "lo": 1257431,
+   "hi": 1257575
+  },
+  {
+   "text": "continue",
+   "lo": 1260229,
+   "hi": 1260373
+  },
+  {
+   "text": " stateme",
+   "lo": 1260253,
+   "hi": 1260397
+  },
+  {
+   "text": "nt must ",
+   "lo": 1260277,
+   "hi": 1260421
+  },
+  {
+   "text": "be insid",
+   "lo": 1260301,
+   "hi": 1260445
+  },
+  {
+   "text": "e a loop",
+   "lo": 1260325,
+   "hi": 1260469
+  },
+  {
+   "text": "s missin",
+   "lo": 1271068,
+   "hi": 1271166
+  },
+  {
+   "text": "e '@%s'",
+   "lo": 1271166,
+   "hi": 1271317
+  },
+  {
+   "text": "sed as a",
+   "lo": 1273291,
+   "hi": 1273453
+  },
+  {
+   "text": "rguments",
+   "lo": 1273315,
+   "hi": 1273477
+  },
+  {
+   "text": " for att",
+   "lo": 1273339,
+   "hi": 1273504
+  },
+  {
+   "text": "ributes",
+   "lo": 1273363,
+   "hi": 1273531
+  },
+  {
+   "text": "Attribut",
+   "lo": 1274394,
+   "hi": 1274490
+  },
+  {
+   "text": "e list c",
+   "lo": 1274418,
+   "hi": 1274514
+  },
+  {
+   "text": "annot be",
+   "lo": 1274442,
+   "hi": 1274538
+  },
+  {
+   "text": " empty",
+   "lo": 1274466,
+   "hi": 1274562
+  },
+  {
+   "text": "Missing ",
+   "lo": 1283595,
+   "hi": 1283739
+  },
+  {
+   "text": "initiali",
+   "lo": 1283619,
+   "hi": 1283763
+  },
+  {
+   "text": "zer in c",
+   "lo": 1283643,
+   "hi": 1283787
+  },
+  {
+   "text": "onst dec",
+   "lo": 1283667,
+   "hi": 1283811
+  },
+  {
+   "text": "laration",
+   "lo": 1283691,
+   "hi": 1283835
+  },
+  {
+   "text": "nnot ass",
+   "lo": 1287196,
+   "hi": 1287346
+  },
+  {
+   "text": "ign to o",
+   "lo": 1287220,
+   "hi": 1287373
+  },
+  {
+   "text": "uter loc",
+   "lo": 1287244,
+   "hi": 1287400
+  },
+  {
+   "text": "al '%s'",
+   "lo": 1287268,
+   "hi": 1287427
+  },
+  {
+   "text": "th '__'",
+   "lo": 1288850,
+   "hi": 1288984
+  },
+  {
+   "text": "Duplicat",
+   "lo": 1289116,
+   "hi": 1289212
+  },
+  {
+   "text": "eter can",
+   "lo": 1290320,
+   "hi": 1290498
+  },
+  {
+   "text": "not have",
+   "lo": 1290344,
+   "hi": 1290525
+  },
+  {
+   "text": " a type ",
+   "lo": 1290368,
+   "hi": 1290552
+  },
+  {
+   "text": "annotati",
+   "lo": 1290392,
+   "hi": 1290579
+  },
+  {
+   "text": "member '",
+   "lo": 1291063,
+   "hi": 1291145
+  },
+  {
+   "text": "efine '%",
+   "lo": 1291519,
+   "hi": 1291665
+  },
+  {
+   "text": "s' as a ",
+   "lo": 1291546,
+   "hi": 1291689
+  },
+  {
+   "text": "metameth",
+   "lo": 1291573,
+   "hi": 1291713
+  },
+  {
+   "text": "red with",
+   "lo": 1293148,
+   "hi": 1293338
+  },
+  {
+   "text": "in a cla",
+   "lo": 1293172,
+   "hi": 1293362
+  },
+  {
+   "text": "class",
+   "lo": 1293729,
+   "hi": 1293861
+  },
+  {
+   "text": "ate meth",
+   "lo": 1294093,
+   "hi": 1294245
+  },
+  {
+   "text": " class",
+   "lo": 1294141,
+   "hi": 1294283
+  },
+  {
+   "text": "self",
+   "lo": 1296495,
+   "hi": 1296535
+  },
+  {
+   "text": "e export",
+   "lo": 1315733,
+   "hi": 1315858
+  },
+  {
+   "text": "ed ident",
+   "lo": 1315757,
+   "hi": 1315883
+  },
+  {
+   "text": "ifier '%",
+   "lo": 1315781,
+   "hi": 1315908
+  },
+  {
+   "text": "Cannot h",
+   "lo": 1332200,
+   "hi": 1332350
+  },
+  {
+   "text": "ave more",
+   "lo": 1332225,
+   "hi": 1332374
+  },
+  {
+   "text": " than on",
+   "lo": 1332250,
+   "hi": 1332398
+  },
+  {
+   "text": "e table ",
+   "lo": 1332275,
+   "hi": 1332422
+  },
+  {
+   "text": "indexer",
+   "lo": 1332300,
+   "hi": 1332446
+  },
+  {
+   "text": "as not a",
+   "lo": 1343046,
+   "hi": 1343218
+  },
+  {
+   "text": "n inters",
+   "lo": 1343070,
+   "hi": 1343242
+  },
+  {
+   "text": "ection o",
+   "lo": 1343094,
+   "hi": 1343266
+  },
+  {
+   "text": "; did yo",
+   "lo": 1344841,
+   "hi": 1344985
+  },
+  {
+   "text": "u forget",
+   "lo": 1344865,
+   "hi": 1345009
+  },
+  {
+   "text": " to fini",
+   "lo": 1344889,
+   "hi": 1345033
+  },
+  {
+   "text": "sh it?",
+   "lo": 1344913,
+   "hi": 1345057
+  },
+  {
+   "text": "typeof",
+   "lo": 1346268,
+   "hi": 1346316
+  },
+  {
+   "text": "Unexpect",
+   "lo": 1352709,
+   "hi": 1352841
+  },
+  {
+   "text": "ed '&&';",
+   "lo": 1352731,
+   "hi": 1352863
+  },
+  {
+   "text": " did you",
+   "lo": 1352753,
+   "hi": 1352885
+  },
+  {
+   "text": " mean 'a",
+   "lo": 1352775,
+   "hi": 1352907
+  },
+  {
+   "text": "nd'?",
+   "lo": 1352797,
+   "hi": 1352929
+  },
+  {
+   "text": "ed '||';",
+   "lo": 1353139,
+   "hi": 1353271
+  },
+  {
+   "text": " mean 'o",
+   "lo": 1353183,
+   "hi": 1353315
+  },
+  {
+   "text": "ed '!=';",
+   "lo": 1353548,
+   "hi": 1353680
+  },
+  {
+   "text": " mean '~",
+   "lo": 1353592,
+   "hi": 1353724
+  },
+  {
+   "text": "ed '!'; ",
+   "lo": 1354075,
+   "hi": 1354207
+  },
+  {
+   "text": "did you ",
+   "lo": 1354097,
+   "hi": 1354229
+  },
+  {
+   "text": "mean 'no",
+   "lo": 1354119,
+   "hi": 1354251
+  },
+  {
+   "text": "Expected",
+   "lo": 1373730,
+   "hi": 1373880
+  },
+  {
+   "text": " default",
+   "lo": 1373755,
+   "hi": 1373904
+  },
+  {
+   "text": " type af",
+   "lo": 1373780,
+   "hi": 1373928
+  },
+  {
+   "text": "ter type",
+   "lo": 1373805,
+   "hi": 1373955
+  },
+  {
+   "text": " name",
+   "lo": 1373830,
+   "hi": 1373982
+  },
+  {
+   "text": " type pa",
+   "lo": 1375057,
+   "hi": 1375207
+  },
+  {
+   "text": "ck after",
+   "lo": 1375082,
+   "hi": 1375232
+  },
+  {
+   "text": " '=', go",
+   "lo": 1375107,
+   "hi": 1375256
+  },
+  {
+   "text": "t type",
+   "lo": 1375132,
+   "hi": 1375280
+  },
+  {
+   "text": "Malforme",
+   "lo": 1381862,
+   "hi": 1382006
+  },
+  {
+   "text": "d interp",
+   "lo": 1381886,
+   "hi": 1382031
+  },
+  {
+   "text": "olated s",
+   "lo": 1381910,
+   "hi": 1382056
+  },
+  {
+   "text": "tring, g",
+   "lo": 1381934,
+   "hi": 1382081
+  },
+  {
+   "text": "ot %s",
+   "lo": 1381958,
+   "hi": 1382106
+  },
+  {
+   "text": "d number",
+   "lo": 1389318,
+   "hi": 1389410
+  },
+  {
+   "text": " %s when",
+   "lo": 1390511,
+   "hi": 1390643
+  },
+  {
+   "text": " parsing",
+   "lo": 1390533,
+   "hi": 1390665
+  },
+  {
+   "text": " %s, got",
+   "lo": 1390855,
+   "hi": 1390943
+  },
+  {
+   "text": "Reached ",
+   "lo": 1393826,
+   "hi": 1393922
+  },
+  {
+   "text": "error li",
+   "lo": 1393850,
+   "hi": 1393947
+  },
+  {
+   "text": "mit (%d)",
+   "lo": 1393874,
+   "hi": 1393972
+  },
+  {
+   "text": " identif",
+   "lo": 1394598,
+   "hi": 1394686
+  },
+  {
+   "text": "ier, got",
+   "lo": 1394620,
+   "hi": 1394708
+  },
+  {
+   "text": "inlining",
+   "lo": 1494355,
+   "hi": 1494502
+  },
+  {
+   "text": " failed:",
+   "lo": 1494380,
+   "hi": 1494526
+  },
+  {
+   "text": " too man",
+   "lo": 1494405,
+   "hi": 1494550
+  },
+  {
+   "text": "y inline",
+   "lo": 1494430,
+   "hi": 1494574
+  },
+  {
+   "text": "d frames",
+   "lo": 1494454,
+   "hi": 1494598
+  },
+  {
+   "text": " can't i",
+   "lo": 1495078,
+   "hi": 1495278
+  },
+  {
+   "text": " high re",
+   "lo": 1497522,
+   "hi": 1497667
+  },
+  {
+   "text": "gister p",
+   "lo": 1497547,
+   "hi": 1497691
+  },
+  {
+   "text": "ressure",
+   "lo": 1497571,
+   "hi": 1497715
+  },
+  {
+   "text": " functio",
+   "lo": 1503660,
+   "hi": 1503792
+  },
+  {
+   "text": "n is var",
+   "lo": 1503682,
+   "hi": 1503814
+  },
+  {
+   "text": "iadic",
+   "lo": 1503704,
+   "hi": 1503836
+  },
+  {
+   "text": "nline re",
+   "lo": 1503814,
+   "hi": 1503995
+  },
+  {
+   "text": "cursive ",
+   "lo": 1503836,
+   "hi": 1504017
+  },
+  {
+   "text": "builtin ",
+   "lo": 1504922,
+   "hi": 1505010
+  },
+  {
+   "text": "%s.%s/%d",
+   "lo": 1504944,
+   "hi": 1505032
+  },
+  {
+   "text": "%s/%d%s",
+   "lo": 1505032,
+   "hi": 1505204
+  },
+  {
+   "text": "xpcall",
+   "lo": 1505994,
+   "hi": 1506076
+  },
+  {
+   "text": "allocati",
+   "lo": 1511834,
+   "hi": 1511980
+  },
+  {
+   "text": "on: clos",
+   "lo": 1511859,
+   "hi": 1512004
+  },
+  {
+   "text": "ure with",
+   "lo": 1511884,
+   "hi": 1512028
+  },
+  {
+   "text": " %d upva",
+   "lo": 1511908,
+   "hi": 1512052
+  },
+  {
+   "text": "lues",
+   "lo": 1511932,
+   "hi": 1512076
+  },
+  {
+   "text": "on: tabl",
+   "lo": 1527298,
+   "hi": 1527387
+  },
+  {
+   "text": "e hash %",
+   "lo": 1527321,
+   "hi": 1527409
+  },
+  {
+   "text": "e templa",
+   "lo": 1528882,
+   "hi": 1528978
+  },
+  {
+   "text": "te %d",
+   "lo": 1528906,
+   "hi": 1529002
+  },
+  {
+   "text": "e array ",
+   "lo": 1529394,
+   "hi": 1529490
+  },
+  {
+   "text": "d array ",
+   "lo": 1529744,
+   "hi": 1529868
+  },
+  {
+   "text": "loop unr",
+   "lo": 1557224,
+   "hi": 1557368
+  },
+  {
+   "text": "oll succ",
+   "lo": 1557248,
+   "hi": 1557393
+  },
+  {
+   "text": "eeded: e",
+   "lo": 1557272,
+   "hi": 1557418
+  },
+  {
+   "text": "mpty loo",
+   "lo": 1557296,
+   "hi": 1557443
+  },
+  {
+   "text": "ipairs",
+   "lo": 1562337,
+   "hi": 1562381
+  },
+  {
+   "text": "pairs",
+   "lo": 1562381,
+   "hi": 1562470
+  },
+  {
+   "text": "next",
+   "lo": 1562504,
+   "hi": 1562679
+  },
+  {
+   "text": "math",
+   "lo": 1611310,
+   "hi": 1611360
+  },
+  {
+   "text": "setmetat",
+   "lo": 1624731,
+   "hi": 1624781
+  },
+  {
+   "text": "able",
+   "lo": 1624756,
+   "hi": 1624806
+  },
+  {
+   "text": "stack ov",
+   "lo": 1641997,
+   "hi": 1642047
+  },
+  {
+   "text": "erflow",
+   "lo": 1642022,
+   "hi": 1642072
+  },
+  {
+   "text": "no value",
+   "lo": 1646158,
+   "hi": 1646198
+  },
+  {
+   "text": "modnaro`",
+   "lo": 1655374,
+   "hi": 1655400
+  },
+  {
+   "text": "setybdep",
+   "lo": 1655400,
+   "hi": 1655433
+  },
+  {
+   "text": "arenegyh",
+   "lo": 1655400,
+   "hi": 1655446
+  },
+  {
+   "text": "__nameca",
+   "lo": 1659564,
+   "hi": 1659614
+  },
+  {
+   "text": "invalid ",
+   "lo": 1659614,
+   "hi": 1659783
+  },
+  {
+   "text": "argument",
+   "lo": 1659639,
+   "hi": 1659811
+  },
+  {
+   "text": " #%d to ",
+   "lo": 1659833,
+   "hi": 1659965
+  },
+  {
+   "text": "'%s' (%s",
+   "lo": 1659855,
+   "hi": 1659987
+  },
+  {
+   "text": " #%d (%s",
+   "lo": 1659965,
+   "hi": 1660136
+  },
+  {
+   "text": "missing ",
+   "lo": 1660992,
+   "hi": 1661190
+  },
+  {
+   "text": " expecte",
+   "lo": 1661397,
+   "hi": 1661551
+  },
+  {
+   "text": "%s:%d: ",
+   "lo": 1661922,
+   "hi": 1661972
+  },
+  {
+   "text": "Instance",
+   "lo": 1662564,
+   "hi": 1662608
+  },
+  {
+   "text": " #%d (In",
+   "lo": 1662716,
+   "hi": 1662848
+  },
+  {
+   "text": "stance e",
+   "lo": 1662738,
+   "hi": 1662870
+  },
+  {
+   "text": "xpected)",
+   "lo": 1662760,
+   "hi": 1662892
+  },
+  {
+   "text": "d, got %",
+   "lo": 1664355,
+   "hi": 1664467
+  },
+  {
+   "text": "CoreScri",
+   "lo": 1665384,
+   "hi": 1665428
+  },
+  {
+   "text": "alScript",
+   "lo": 1665579,
+   "hi": 1665701
+  },
+  {
+   "text": "/Script/",
+   "lo": 1665601,
+   "hi": 1665723
+  },
+  {
+   "text": "/Script",
+   "lo": 1665906,
+   "hi": 1665984
+  },
+  {
+   "text": " #%d",
+   "lo": 1666207,
+   "hi": 1666307
+  },
+  {
+   "text": "buffer t",
+   "lo": 1667761,
+   "hi": 1667861
+  },
+  {
+   "text": "oo large",
+   "lo": 1667786,
+   "hi": 1667886
+  },
+  {
+   "text": "__tostri",
+   "lo": 1667861,
+   "hi": 1668056
+  },
+  {
+   "text": "%s: 0x%0",
+   "lo": 1669084,
+   "hi": 1669134
+  },
+  {
+   "text": "16llx",
+   "lo": 1669109,
+   "hi": 1669159
+  },
+  {
+   "text": "'__tostr",
+   "lo": 1669134,
+   "hi": 1669319
+  },
+  {
+   "text": "ing' mus",
+   "lo": 1669159,
+   "hi": 1669344
+  },
+  {
+   "text": "t return",
+   "lo": 1669369,
+   "hi": 1669495
+  },
+  {
+   "text": " a strin",
+   "lo": 1669394,
+   "hi": 1669519
+  },
+  {
+   "text": "se it or",
+   "lo": 1684347,
+   "hi": 1684469
+  },
+  {
+   "text": "attempt ",
+   "lo": 1688296,
+   "hi": 1688396
+  },
+  {
+   "text": "to %s a ",
+   "lo": 1688321,
+   "hi": 1688421
+  },
+  {
+   "text": "%s value",
+   "lo": 1688346,
+   "hi": 1688446
+  },
+  {
+   "text": "to conca",
+   "lo": 1688421,
+   "hi": 1688608
+  },
+  {
+   "text": "tenate %",
+   "lo": 1688446,
+   "hi": 1688633
+  },
+  {
+   "text": "s with %",
+   "lo": 1688658,
+   "hi": 1688808
+  },
+  {
+   "text": "to index",
+   "lo": 1689056,
+   "hi": 1689144
+  },
+  {
+   "text": " %s with",
+   "lo": 1689078,
+   "hi": 1689166
+  },
+  {
+   "text": " '%s'",
+   "lo": 1689100,
+   "hi": 1689188
+  },
+  {
+   "text": "cannot i",
+   "lo": 1689350,
+   "hi": 1689550
+  },
+  {
+   "text": "ndex %s ",
+   "lo": 1689372,
+   "hi": 1689572
+  },
+  {
+   "text": "with a %",
+   "lo": 1689394,
+   "hi": 1689594
+  },
+  {
+   "text": "this %s ",
+   "lo": 1689638,
+   "hi": 1689781
+  },
+  {
+   "text": "does not",
+   "lo": 1689660,
+   "hi": 1689803
+  },
+  {
+   "text": " have a ",
+   "lo": 1689682,
+   "hi": 1689825
+  },
+  {
+   "text": "key name",
+   "lo": 1689704,
+   "hi": 1689847
+  },
+  {
+   "text": "d '%s'",
+   "lo": 1689869,
+   "hi": 1690001
+  },
+  {
+   "text": "to modif",
+   "lo": 1689935,
+   "hi": 1690130
+  },
+  {
+   "text": "y a read",
+   "lo": 1689957,
+   "hi": 1690154
+  },
+  {
+   "text": "only tab",
+   "lo": 1689979,
+   "hi": 1690178
+  },
+  {
+   "text": "%s:%d: %",
+   "lo": 1690657,
+   "hi": 1690707
+  },
+  {
+   "text": "ption: e",
+   "lo": 1691196,
+   "hi": 1691307
+  },
+  {
+   "text": "rror in ",
+   "lo": 1691216,
+   "hi": 1691327
+  },
+  {
+   "text": "error ha",
+   "lo": 1691236,
+   "hi": 1691347
+  },
+  {
+   "text": "ption: n",
+   "lo": 1691427,
+   "hi": 1691528
+  },
+  {
+   "text": "ot enoug",
+   "lo": 1691447,
+   "hi": 1691548
+  },
+  {
+   "text": "h memory",
+   "lo": 1691467,
+   "hi": 1691568
+  },
+  {
+   "text": "ption: s",
+   "lo": 1691648,
+   "hi": 1691739
+  },
+  {
+   "text": "yntax er",
+   "lo": 1691668,
+   "hi": 1691759
+  },
+  {
+   "text": "ption: r",
+   "lo": 1691819,
+   "hi": 1691890
+  },
+  {
+   "text": "untime e",
+   "lo": 1691839,
+   "hi": 1691910
+  },
+  {
+   "text": "rror",
+   "lo": 1691859,
+   "hi": 1691930
+  },
+  {
+   "text": "C stack ",
+   "lo": 1693083,
+   "hi": 1693228
+  },
+  {
+   "text": "overflow",
+   "lo": 1693108,
+   "hi": 1693253
+  },
+  {
+   "text": "cannot r",
+   "lo": 1694676,
+   "hi": 1694776
+  },
+  {
+   "text": "esume de",
+   "lo": 1694701,
+   "hi": 1694801
+  },
+  {
+   "text": "ad corou",
+   "lo": 1694726,
+   "hi": 1694826
+  },
+  {
+   "text": "tine",
+   "lo": 1694751,
+   "hi": 1694851
+  },
+  {
+   "text": "esume no",
+   "lo": 1695901,
+   "hi": 1696033
+  },
+  {
+   "text": "utine",
+   "lo": 1695967,
+   "hi": 1696099
+  },
+  {
+   "text": "memory a",
+   "lo": 1701290,
+   "hi": 1701434
+  },
+  {
+   "text": "llocatio",
+   "lo": 1701314,
+   "hi": 1701459
+  },
+  {
+   "text": "n error:",
+   "lo": 1701338,
+   "hi": 1701484
+  },
+  {
+   "text": " block t",
+   "lo": 1701362,
+   "hi": 1701509
+  },
+  {
+   "text": "oo big",
+   "lo": 1701386,
+   "hi": 1701534
+  },
+  {
+   "text": "[string ",
+   "lo": 1708505,
+   "hi": 1708555
+  },
+  {
+   "text": "key to '",
+   "lo": 1712240,
+   "hi": 1712340
+  },
+  {
+   "text": "next'",
+   "lo": 1712265,
+   "hi": 1712365
+  },
+  {
+   "text": "table ov",
+   "lo": 1713629,
+   "hi": 1713679
+  },
+  {
+   "text": "table in",
+   "lo": 1717373,
+   "hi": 1717461
+  },
+  {
+   "text": "dex cont",
+   "lo": 1717395,
+   "hi": 1717483
+  },
+  {
+   "text": "ains NaN",
+   "lo": 1717417,
+   "hi": 1717505
+  },
+  {
+   "text": "dex is n",
+   "lo": 1717483,
+   "hi": 1717602
+  },
+  {
+   "text": "dex is N",
+   "lo": 1717690,
+   "hi": 1717809
+  },
+  {
+   "text": "%s%.*s",
+   "lo": 1725131,
+   "hi": 1725179
+  },
+  {
+   "text": "%s: byte",
+   "lo": 1725179,
+   "hi": 1725311
+  },
+  {
+   "text": "'__index",
+   "lo": 1736861,
+   "hi": 1737011
+  },
+  {
+   "text": "' chain ",
+   "lo": 1736886,
+   "hi": 1737036
+  },
+  {
+   "text": "too long",
+   "lo": 1736911,
+   "hi": 1737061
+  },
+  {
+   "text": "; possib",
+   "lo": 1736936,
+   "hi": 1737089
+  },
+  {
+   "text": "le loop",
+   "lo": 1736961,
+   "hi": 1737117
+  },
+  {
+   "text": "string l",
+   "lo": 1739117,
+   "hi": 1739217
+  },
+  {
+   "text": "ength ov",
+   "lo": 1739142,
+   "hi": 1739242
+  },
+  {
+   "text": "call",
+   "lo": 1739464,
+   "hi": 1739514
+  },
+  {
+   "text": ")ATA",
+   "lo": 2053421,
+   "hi": 2053572
+  },
+  {
+   "text": "RegCreat",
+   "lo": 2072229,
+   "hi": 2072329
+  },
+  {
+   "text": "eKeyExW ",
+   "lo": 2072254,
+   "hi": 2072357
+  },
+  {
+   "text": "failed.",
+   "lo": 2072279,
+   "hi": 2072385
+  },
+  {
+   "text": "Unknown",
+   "lo": 2075524,
+   "hi": 2075574
+  },
+  {
+   "text": "4ONOUT$",
+   "lo": 2278727,
+   "hi": 2278799
+  },
+  {
+   "text": "1ONOUT$",
+   "lo": 2278799,
+   "hi": 2278903
+  },
+  {
+   "text": "1ONIN$",
+   "lo": 2278903,
+   "hi": 2278975
+  },
+  {
+   "text": ",/ared",
+   "lo": 2280811,
+   "hi": 2280933
+  },
+  {
+   "text": "DrawingI",
+   "lo": 2284518,
+   "hi": 2284606
+  },
+  {
+   "text": "mmediate",
+   "lo": 2284540,
+   "hi": 2284628
+  },
+  {
+   "text": " comm ch",
+   "lo": 2289964,
+   "hi": 2290032
+  },
+  {
+   "text": "annel",
+   "lo": 2289986,
+   "hi": 2290054
+  },
+  {
+   "text": "actor is",
+   "lo": 2293123,
+   "hi": 2293223
+  },
+  {
+   "text": " not act",
+   "lo": 2293148,
+   "hi": 2293248
+  },
+  {
+   "text": " across ",
+   "lo": 2307352,
+   "hi": 2307544
+  },
+  {
+   "text": "od/C-cal",
+   "lo": 2307406,
+   "hi": 2307594
+  },
+  {
+   "text": "l bounda",
+   "lo": 2307433,
+   "hi": 2307619
+  },
+  {
+   "text": "wqG@Mex",
+   "lo": 2315552,
+   "hi": 2315741
+  },
+  {
+   "text": "ZKZ[[n ",
+   "lo": 2315741,
+   "hi": 2315816
+  },
+  {
+   "text": "failed t",
+   "lo": 2318015,
+   "hi": 2318103
+  },
+  {
+   "text": "alize",
+   "lo": 2318059,
+   "hi": 2318139
+  },
+  {
+   "text": "expected",
+   "lo": 2318103,
+   "hi": 2318218
+  },
+  {
+   "text": "values t",
+   "lo": 2318344,
+   "hi": 2318480
+  },
+  {
+   "text": "inal",
+   "lo": 2318528,
+   "hi": 2318656
+  },
+  {
+   "text": "sure",
+   "lo": 2318606,
+   "hi": 2318799
+  },
+  {
+   "text": "function",
+   "lo": 2319340,
+   "hi": 2319440
+  },
+  {
+   "text": " is not ",
+   "lo": 2319365,
+   "hi": 2319465
+  },
+  {
+   "text": "hooked",
+   "lo": 2319390,
+   "hi": 2319490
+  },
+  {
+   "text": "(...)",
+   "lo": 2322335,
+   "hi": 2322485
+  },
+  {
+   "text": "cted",
+   "lo": 2325780,
+   "hi": 2325878
+  },
+  {
+   "text": "metatabl",
+   "lo": 2327310,
+   "hi": 2327398
+  },
+  {
+   "text": " or leve",
+   "lo": 2328206,
+   "hi": 2328306
+  },
+  {
+   "text": "l expect",
+   "lo": 2328231,
+   "hi": 2328331
+  },
+  {
+   "text": "level ca",
+   "lo": 2328281,
+   "hi": 2328432
+  },
+  {
+   "text": "n't be n",
+   "lo": 2328306,
+   "hi": 2328457
+  },
+  {
+   "text": "egative",
+   "lo": 2328331,
+   "hi": 2328482
+  },
+  {
+   "text": "thread b",
+   "lo": 2328532,
+   "hi": 2328673
+  },
+  {
+   "text": "elongs t",
+   "lo": 2328557,
+   "hi": 2328698
+  },
+  {
+   "text": "o anothe",
+   "lo": 2328582,
+   "hi": 2328723
+  },
+  {
+   "text": "%.*s",
+   "lo": 2342410,
+   "hi": 2342559
+  },
+  {
+   "text": "4/32 byt",
+   "lo": 2357945,
+   "hi": 2358113
+  },
+  {
+   "text": "es, give",
+   "lo": 2357973,
+   "hi": 2358141
+  },
+  {
+   "text": "n: %i",
+   "lo": 2358001,
+   "hi": 2358169
+  },
+  {
+   "text": "mpty for",
+   "lo": 2358405,
+   "hi": 2358497
+  },
+  {
+   "text": " GCM",
+   "lo": 2358433,
+   "hi": 2358525
+  },
+  {
+   "text": "pported ",
+   "lo": 2358497,
+   "hi": 2358693
+  },
+  {
+   "text": "decrypti",
+   "lo": 2358525,
+   "hi": 2358721
+  },
+  {
+   "text": "on mode",
+   "lo": 2358749,
+   "hi": 2358897
+  },
+  {
+   "text": "Key must",
+   "lo": 2368200,
+   "hi": 2368368
+  },
+  {
+   "text": " be 16/2",
+   "lo": 2368228,
+   "hi": 2368396
+  },
+  {
+   "text": "hash alg",
+   "lo": 2371957,
+   "hi": 2372055
+  },
+  {
+   "text": "orithm",
+   "lo": 2371982,
+   "hi": 2372080
+  },
+  {
+   "text": "negative",
+   "lo": 2373140,
+   "hi": 2373228
+  },
+  {
+   "text": " size sp",
+   "lo": 2373162,
+   "hi": 2373250
+  },
+  {
+   "text": "ecified",
+   "lo": 2373184,
+   "hi": 2373272
+  },
+  {
+   "text": "exceeded",
+   "lo": 2373228,
+   "hi": 2373352
+  },
+  {
+   "text": " maximum",
+   "lo": 2373250,
+   "hi": 2373374
+  },
+  {
+   "text": " size",
+   "lo": 2373272,
+   "hi": 2373396
+  },
+  {
+   "text": "random g",
+   "lo": 2375786,
+   "hi": 2375874
+  },
+  {
+   "text": "eneratio",
+   "lo": 2375808,
+   "hi": 2375896
+  },
+  {
+   "text": "n failed",
+   "lo": 2375830,
+   "hi": 2375918
+  },
+  {
+   "text": "CodeHash",
+   "lo": 2401997,
+   "hi": 2402047
+  },
+  {
+   "text": "lua clos",
+   "lo": 2402262,
+   "hi": 2402362
+  },
+  {
+   "text": "ure expe",
+   "lo": 2402287,
+   "hi": 2402387
+  },
+  {
+   "text": "duplicat",
+   "lo": 2404740,
+   "hi": 2404928
+  },
+  {
+   "text": "ProtoPro",
+   "lo": 2407627,
+   "hi": 2407777
+  },
+  {
+   "text": "er expec",
+   "lo": 2409104,
+   "hi": 2409204
+  },
+  {
+   "text": "nction i",
+   "lo": 2413658,
+   "hi": 2413738
+  },
+  {
+   "text": "6rotoPro",
+   "lo": 2415608,
+   "hi": 2415806
+  },
+  {
+   "text": "level ou",
+   "lo": 2419241,
+   "hi": 2419329
+  },
+  {
+   "text": "t of ran",
+   "lo": 2419263,
+   "hi": 2419351
+  },
+  {
+   "text": "level po",
+   "lo": 2419329,
+   "hi": 2419473
+  },
+  {
+   "text": "ints to ",
+   "lo": 2419351,
+   "hi": 2419495
+  },
+  {
+   "text": "cclosure",
+   "lo": 2419373,
+   "hi": 2419517
+  },
+  {
+   "text": "index ou",
+   "lo": 2419561,
+   "hi": 2419685
+  },
+  {
+   "text": "or Proto",
+   "lo": 2423503,
+   "hi": 2423603
+  },
+  {
+   "text": "type mis",
+   "lo": 2424287,
+   "hi": 2424411
+  },
+  {
+   "text": "match",
+   "lo": 2424309,
+   "hi": 2424433
+  },
+  {
+   "text": "stack in",
+   "lo": 2424477,
+   "hi": 2424553
+  },
+  {
+   "text": "nil or t",
+   "lo": 2428780,
+   "hi": 2428830
+  },
+  {
+   "text": "o get en",
+   "lo": 2429223,
+   "hi": 2429311
+  },
+  {
+   "text": "vironmen",
+   "lo": 2429245,
+   "hi": 2429333
+  },
+  {
+   "text": "-- Empty",
+   "lo": 2432072,
+   "hi": 2432160
+  },
+  {
+   "text": " bytecod",
+   "lo": 2432094,
+   "hi": 2432182
+  },
+  {
+   "text": "8;'$://1",
+   "lo": 2432864,
+   "hi": 2432981
+  },
+  {
+   "text": "ecompile",
+   "lo": 2435035,
+   "hi": 2435167
+  },
+  {
+   "text": "-- Faile",
+   "lo": 2435308,
+   "hi": 2435396
+  },
+  {
+   "text": "d to dec",
+   "lo": 2435330,
+   "hi": 2435418
+  },
+  {
+   "text": "ompile",
+   "lo": 2435352,
+   "hi": 2435440
+  },
+  {
+   "text": "ZIndex",
+   "lo": 2462907,
+   "hi": 2462941
+  },
+  {
+   "text": "read onl",
+   "lo": 2463288,
+   "hi": 2463400
+  },
+  {
+   "text": "y proper",
+   "lo": 2463310,
+   "hi": 2463422
+  },
+  {
+   "text": "ty for t",
+   "lo": 2463332,
+   "hi": 2463444
+  },
+  {
+   "text": "pilation",
+   "lo": 2477756,
+   "hi": 2477824
+  },
+  {
+   "text": " failed",
+   "lo": 2477778,
+   "hi": 2477846
+  },
+  {
+   "text": "mpilatio",
+   "lo": 2478231,
+   "hi": 2478343
+  },
+  {
+   "text": "\"%s\" lie",
+   "lo": 2479276,
+   "hi": 2479422
+  },
+  {
+   "text": "s outsid",
+   "lo": 2479301,
+   "hi": 2479446
+  },
+  {
+   "text": "e the sh",
+   "lo": 2479326,
+   "hi": 2479470
+  },
+  {
+   "text": "ader use",
+   "lo": 2479350,
+   "hi": 2479494
+  },
+  {
+   "text": "r buffer",
+   "lo": 2479374,
+   "hi": 2479518
+  },
+  {
+   "text": "shader h",
+   "lo": 2479422,
+   "hi": 2479617
+  },
+  {
+   "text": "as no us",
+   "lo": 2479446,
+   "hi": 2479641
+  },
+  {
+   "text": "er buffe",
+   "lo": 2479470,
+   "hi": 2479665
+  },
+  {
+   "text": "r, decla",
+   "lo": 2479494,
+   "hi": 2479689
+  },
+  {
+   "text": "re a cbu",
+   "lo": 2479518,
+   "hi": 2479713
+  },
+  {
+   "text": "%s to sh",
+   "lo": 2482245,
+   "hi": 2482369
+  },
+  {
+   "text": "ader var",
+   "lo": 2482269,
+   "hi": 2482393
+  },
+  {
+   "text": "iable \"%",
+   "lo": 2482293,
+   "hi": 2482417
+  },
+  {
+   "text": "DrawingO",
+   "lo": 2491625,
+   "hi": 2491675
+  },
+  {
+   "text": "bject",
+   "lo": 2491650,
+   "hi": 2491700
+  },
+  {
+   "text": "invalid",
+   "lo": 2511904,
+   "hi": 2511938
+  },
+  {
+   "text": "flag",
+   "lo": 2511938,
+   "hi": 2511991
+  },
+  {
+   "text": "string",
+   "lo": 2512025,
+   "hi": 2512175
+  },
+  {
+   "text": "en_US.ut",
+   "lo": 2522654,
+   "hi": 2522698
+  },
+  {
+   "text": "file doe",
+   "lo": 2526547,
+   "hi": 2526647
+  },
+  {
+   "text": "s not ex",
+   "lo": 2526572,
+   "hi": 2526671
+  },
+  {
+   "text": "could no",
+   "lo": 2526917,
+   "hi": 2527061
+  },
+  {
+   "text": "t alloca",
+   "lo": 2526941,
+   "hi": 2527085
+  },
+  {
+   "text": "te buffe",
+   "lo": 2526965,
+   "hi": 2527109
+  },
+  {
+   "text": "t open f",
+   "lo": 2527085,
+   "hi": 2527275
+  },
+  {
+   "text": "director",
+   "lo": 2531452,
+   "hi": 2531548
+  },
+  {
+   "text": "y does n",
+   "lo": 2531476,
+   "hi": 2531572
+  },
+  {
+   "text": "ot exist",
+   "lo": 2531500,
+   "hi": 2531596
+  },
+  {
+   "text": "t create",
+   "lo": 2535052,
+   "hi": 2535196
+  },
+  {
+   "text": " or writ",
+   "lo": 2535076,
+   "hi": 2535220
+  },
+  {
+   "text": "ifferent",
+   "lo": 2569829,
+   "hi": 2569897
+  },
+  {
+   "text": "game",
+   "lo": 2571364,
+   "hi": 2571408
+  },
+  {
+   "text": "ack prop",
+   "lo": 2571820,
+   "hi": 2571908
+  },
+  {
+   "text": "erty",
+   "lo": 2571842,
+   "hi": 2571930
+  },
+  {
+   "text": "%s is no",
+   "lo": 2571864,
+   "hi": 2572025
+  },
+  {
+   "text": "d proper",
+   "lo": 2571908,
+   "hi": 2572069
+  },
+  {
+   "text": "ft\\Crypt",
+   "lo": 2572948,
+   "hi": 2573042
+  },
+  {
+   "text": "ography",
+   "lo": 2572970,
+   "hi": 2573067
+  },
+  {
+   "text": "!->5$271",
+   "lo": 2575098,
+   "hi": 2575232
+  },
+  {
+   "text": "fbFcroso",
+   "lo": 2575122,
+   "hi": 2575256
+  },
+  {
+   "text": "Color",
+   "lo": 2577977,
+   "hi": 2578021
+  },
+  {
+   "text": "ty name",
+   "lo": 2578524,
+   "hi": 2578612
+  },
+  {
+   "text": "t a vali",
+   "lo": 2579542,
+   "hi": 2579630
+  },
+  {
+   "text": "Connecti",
+   "lo": 2594125,
+   "hi": 2594213
+  },
+  {
+   "text": "onObject",
+   "lo": 2594147,
+   "hi": 2594235
+  },
+  {
+   "text": "bad arg",
+   "lo": 2608926,
+   "hi": 2608974
+  },
+  {
+   "text": "Thread",
+   "lo": 2613275,
+   "hi": 2613374
+  },
+  {
+   "text": "Priority",
+   "lo": 2613498,
+   "hi": 2613685
+  },
+  {
+   "text": "Name",
+   "lo": 2613647,
+   "hi": 2613685
+  },
+  {
+   "text": "s not a ",
+   "lo": 2615914,
+   "hi": 2616026
+  },
+  {
+   "text": "valid me",
+   "lo": 2615936,
+   "hi": 2616048
+  },
+  {
+   "text": "mber of ",
+   "lo": 2615958,
+   "hi": 2616070
+  },
+  {
+   "text": "Potassiu",
+   "lo": 2624189,
+   "hi": 2624239
+  },
+  {
+   "text": "true",
+   "lo": 2625498,
+   "hi": 2625542
+  },
+  {
+   "text": "false",
+   "lo": 2625542,
+   "hi": 2625596
+  },
+  {
+   "text": "string/n",
+   "lo": 2627484,
+   "hi": 2627572
+  },
+  {
+   "text": "olean ex",
+   "lo": 2627528,
+   "hi": 2627616
+  },
+  {
+   "text": "pected",
+   "lo": 2627550,
+   "hi": 2627638
+  },
+  {
+   "text": "applicat",
+   "lo": 2629544,
+   "hi": 2629644
+  },
+  {
+   "text": "ion/x-ro",
+   "lo": 2629569,
+   "hi": 2629669
+  },
+  {
+   "text": "blox-stu",
+   "lo": 2629594,
+   "hi": 2629694
+  },
+  {
+   "text": "/1 p://",
+   "lo": 2634797,
+   "hi": 2634939
+  },
+  {
+   "text": "m-Finger",
+   "lo": 2635929,
+   "hi": 2636016
+  },
+  {
+   "text": "%s requi",
+   "lo": 2642029,
+   "hi": 2642079
+  },
+  {
+   "text": "c closur",
+   "lo": 2664645,
+   "hi": 2664733
+  },
+  {
+   "text": "e expect",
+   "lo": 2664667,
+   "hi": 2664755
+  },
+  {
+   "text": "PsmSigna",
+   "lo": 2673873,
+   "hi": 2673923
+  },
+  {
+   "text": "PsmConne",
+   "lo": 2675428,
+   "hi": 2675472
+  },
+  {
+   "text": "ction",
+   "lo": 2675450,
+   "hi": 2675494
+  },
+  {
+   "text": "Maximum ",
+   "lo": 2675472,
+   "hi": 2675622
+  },
+  {
+   "text": "connecti",
+   "lo": 2675494,
+   "hi": 2675644
+  },
+  {
+   "text": "ons reac",
+   "lo": 2675666,
+   "hi": 2675754
+  },
+  {
+   "text": "Disconne",
+   "lo": 2678470,
+   "hi": 2678520
+  },
+  {
+   "text": "Array va",
+   "lo": 2680974,
+   "hi": 2681106
+  },
+  {
+   "text": "lues mus",
+   "lo": 2680996,
+   "hi": 2681128
+  },
+  {
+   "text": "t be bet",
+   "lo": 2681018,
+   "hi": 2681150
+  },
+  {
+   "text": "string, ",
+   "lo": 2681106,
+   "hi": 2681283
+  },
+  {
+   "text": "buffer o",
+   "lo": 2681128,
+   "hi": 2681305
+  },
+  {
+   "text": "r table",
+   "lo": 2681150,
+   "hi": 2681327
+  },
+  {
+   "text": "Array mu",
+   "lo": 2681371,
+   "hi": 2681492
+  },
+  {
+   "text": "st conta",
+   "lo": 2681393,
+   "hi": 2681514
+  },
+  {
+   "text": "in only ",
+   "lo": 2681415,
+   "hi": 2681536
+  },
+  {
+   "text": "RakNetPa",
+   "lo": 2684154,
+   "hi": 2684204
+  },
+  {
+   "text": "RakNet",
+   "lo": 2688454,
+   "hi": 2688502
+  },
+  {
+   "text": "RegexObj",
+   "lo": 2695949,
+   "hi": 2695993
+  },
+  {
+   "text": "(.^$|()[",
+   "lo": 2696442,
+   "hi": 2696538
+  },
+  {
+   "text": "]{}*+?-)",
+   "lo": 2696466,
+   "hi": 2696562
+  },
+  {
+   "text": "Keys",
+   "lo": 2711779,
+   "hi": 2711819
+  },
+  {
+   "text": "Metatabl",
+   "lo": 2712228,
+   "hi": 2712407
+  },
+  {
+   "text": "Constant",
+   "lo": 2712850,
+   "hi": 2712900
+  },
+  {
+   "text": "Upvalues",
+   "lo": 2712900,
+   "hi": 2713075
+  },
+  {
+   "text": "Hash",
+   "lo": 2713125,
+   "hi": 2713297
+  },
+  {
+   "text": "Environm",
+   "lo": 2713347,
+   "hi": 2713483
+  },
+  {
+   "text": "StartLin",
+   "lo": 2713531,
+   "hi": 2713643
+  },
+  {
+   "text": "IgnoreEx",
+   "lo": 2713691,
+   "hi": 2713818
+  },
+  {
+   "text": "ecutor",
+   "lo": 2713715,
+   "hi": 2713842
+  },
+  {
+   "text": "Proto",
+   "lo": 2713866,
+   "hi": 2713992
+  },
+  {
+   "text": "r vm",
+   "lo": 2722660,
+   "hi": 2722760
+  },
+  {
+   "text": "The meta",
+   "lo": 2726193,
+   "hi": 2726350
+  },
+  {
+   "text": " locked",
+   "lo": 2726394,
+   "hi": 2726472
+  },
+  {
+   "text": "3cript",
+   "lo": 2726802,
+   "hi": 2726973
+  },
+  {
+   "text": "Send",
+   "lo": 2730554,
+   "hi": 2730598
+  },
+  {
+   "text": "Close",
+   "lo": 2730598,
+   "hi": 2730717
+  },
+  {
+   "text": "OnMessag",
+   "lo": 2730751,
+   "hi": 2730887
+  },
+  {
+   "text": "OnClose",
+   "lo": 2730931,
+   "hi": 2731057
+  },
+  {
+   "text": "IsClosed",
+   "lo": 2731091,
+   "hi": 2731217
+  },
+  {
+   "text": "out afte",
+   "lo": 2733250,
+   "hi": 2733328
+  },
+  {
+   "text": "edsignal",
+   "lo": 2738200,
+   "hi": 2738268
+  },
+  {
+   "text": "dangerou",
+   "lo": 2740682,
+   "hi": 2740732
+  },
+  {
+   "text": "s call",
+   "lo": 2740707,
+   "hi": 2740757
+  },
+  {
+   "text": "chases",
+   "lo": 2741732,
+   "hi": 2741782
+  },
+  {
+   "text": " want to",
+   "lo": 2742012,
+   "hi": 2742184
+  },
+  {
+   "text": " go thro",
+   "lo": 2742036,
+   "hi": 2742208
+  },
+  {
+   "text": "ugh with",
+   "lo": 2742060,
+   "hi": 2742232
+  },
+  {
+   "text": " this pu",
+   "lo": 2742084,
+   "hi": 2742256
+  },
+  {
+   "text": "rchase?",
+   "lo": 2742108,
+   "hi": 2742280
+  },
+  {
+   "text": "Redirect",
+   "lo": 2744554,
+   "hi": 2744598
+  },
+  {
+   "text": "Errors",
+   "lo": 2744576,
+   "hi": 2744620
+  },
+  {
+   "text": "standard",
+   "lo": 2746518,
+   "hi": 2746650
+  },
+  {
+   "text": "Output",
+   "lo": 2746568,
+   "hi": 2746700
+  },
+  {
+   "text": "type",
+   "lo": 2747176,
+   "hi": 2747308
+  },
+  {
+   "text": "error",
+   "lo": 2747834,
+   "hi": 2747966
+  },
+  {
+   "text": "value",
+   "lo": 2749204,
+   "hi": 2749336
+  },
+  {
+   "text": "data",
+   "lo": 2749910,
+   "hi": 2750042
+  },
+  {
+   "text": "level",
+   "lo": 2751077,
+   "hi": 2751127
+  },
+  {
+   "text": "no funct",
+   "lo": 2751102,
+   "hi": 2751188
+  },
+  {
+   "text": "ion envi",
+   "lo": 2751127,
+   "hi": 2751213
+  },
+  {
+   "text": "level mu",
+   "lo": 2751654,
+   "hi": 2751754
+  },
+  {
+   "text": "st be no",
+   "lo": 2751679,
+   "hi": 2751779
+  },
+  {
+   "text": "n-negati",
+   "lo": 2751704,
+   "hi": 2751804
+  },
+  {
+   "text": "Erue",
+   "lo": 2841925,
+   "hi": 2842070
+  },
+  {
+   "text": "yNsuppor",
+   "lo": 2852742,
+   "hi": 2852858
+  },
+  {
+   "text": "Fire Lef",
+   "lo": 2855003,
+   "hi": 2855144
+  },
+  {
+   "text": "Fire Rig",
+   "lo": 2855948,
+   "hi": 2855998
+  },
+  {
+   "text": "Fire Hov",
+   "lo": 2856753,
+   "hi": 2856849
+  },
+  {
+   "text": "er Enter",
+   "lo": 2856777,
+   "hi": 2856874
+  },
+  {
+   "text": "er Leave",
+   "lo": 2857669,
+   "hi": 2857766
+  },
+  {
+   "text": "View Scr",
+   "lo": 2858953,
+   "hi": 2859078
+  },
+  {
+   "text": "t-stream",
+   "lo": 2859358,
+   "hi": 2859436
+  },
+  {
+   "text": ":56535/d",
+   "lo": 2859883,
+   "hi": 2860009
+  },
+  {
+   "text": "Destroy",
+   "lo": 2861178,
+   "hi": 2861218
+  },
+  {
+   "text": "Insert O",
+   "lo": 2861986,
+   "hi": 2862036
+  },
+  {
+   "text": "Copy Pat",
+   "lo": 2862036,
+   "hi": 2862164
+  },
+  {
+   "text": "Readonly",
+   "lo": 2866830,
+   "hi": 2866941
+  },
+  {
+   "text": "WriteOnl",
+   "lo": 2867003,
+   "hi": 2867124
+  },
+  {
+   "text": "NotRepli",
+   "lo": 2867186,
+   "hi": 2867300
+  },
+  {
+   "text": "NotScrip",
+   "lo": 2867521,
+   "hi": 2867650
+  },
+  {
+   "text": "Scriptab",
+   "lo": 2867706,
+   "hi": 2867794
+  },
+  {
+   "text": "Supports",
+   "lo": 2867856,
+   "hi": 2867977
+  },
+  {
+   "text": "WQue",
+   "lo": 2872830,
+   "hi": 2873003
+  },
+  {
+   "text": "%lf,%lf,",
+   "lo": 2874771,
+   "hi": 2874833
+  },
+  {
+   "text": "%.3g",
+   "lo": 2874833,
+   "hi": 2874999
+  },
+  {
+   "text": "%lf,%lf",
+   "lo": 2877285,
+   "hi": 2877347
+  },
+  {
+   "text": "menu_key",
+   "lo": 2896571,
+   "hi": 2896621
+  },
+  {
+   "text": "bind",
+   "lo": 2896596,
+   "hi": 2896646
+  },
+  {
+   "text": "C:\\Windo",
+   "lo": 2899333,
+   "hi": 2899445
+  },
+  {
+   "text": "ws\\Fonts",
+   "lo": 2899361,
+   "hi": 2899473
+  },
+  {
+   "text": "\\segoeui",
+   "lo": 2899389,
+   "hi": 2899501
+  },
+  {
+   "text": ".ttf",
+   "lo": 2899417,
+   "hi": 2899529
+  },
+  {
+   "text": "\\Cascadi",
+   "lo": 2900385,
+   "hi": 2900553
+  },
+  {
+   "text": "aMono.tt",
+   "lo": 2900413,
+   "hi": 2900581
+  },
+  {
+   "text": "imgui_im",
+   "lo": 2902224,
+   "hi": 2902272
+  },
+  {
+   "text": "pl_dx11",
+   "lo": 2902248,
+   "hi": 2902296
+  },
+  {
+   "text": "RenderJo",
+   "lo": 2904065,
+   "hi": 2904127
+  },
+  {
+   "text": "close th",
+   "lo": 2925907,
+   "hi": 2926039
+  },
+  {
+   "text": "e menu.",
+   "lo": 2925936,
+   "hi": 2926067
+  },
+  {
+   "text": "ntdll.dl",
+   "lo": 2926325,
+   "hi": 2926375
+  },
+  {
+   "text": "NtProtec",
+   "lo": 2926897,
+   "hi": 2926997
+  },
+  {
+   "text": "tVirtual",
+   "lo": 2926922,
+   "hi": 2927022
+  },
+  {
+   "text": "Memory",
+   "lo": 2926947,
+   "hi": 2927047
+  },
+  {
+   "text": "class lu",
+   "lo": 4059991,
+   "hi": 4060079
+  },
+  {
+   "text": "a_except",
+   "lo": 4060013,
+   "hi": 4060101
+  },
+  {
+   "text": "on failu",
+   "lo": 4082522,
+   "hi": 4082657
+  }
+ ],
+ "joined_candidates": [
+  {
+   "text": "reateconsoled",
+   "lo": 384675,
+   "hi": 384697
+  },
+  {
+   "text": "consoledestroy",
+   "lo": 384697,
+   "hi": 384719
+  },
+  {
+   "text": "consoleinput",
+   "lo": 384855,
+   "hi": 384877
+  },
+  {
+   "text": "consolesettitle",
+   "lo": 384991,
+   "hi": 385013
+  },
+  {
+   "text": "Unexpected '&&';",
+   "lo": 1352709,
+   "hi": 1352731
+  },
+  {
+   "text": "ed '&&'; did you",
+   "lo": 1352731,
+   "hi": 1352753
+  },
+  {
+   "text": " did you mean 'a",
+   "lo": 1352753,
+   "hi": 1352775
+  },
+  {
+   "text": " mean 'and'?",
+   "lo": 1352775,
+   "hi": 1352797
+  },
+  {
+   "text": " %s when parsing",
+   "lo": 1390511,
+   "hi": 1390533
+  },
+  {
+   "text": " identifier, got",
+   "lo": 1394598,
+   "hi": 1394620
+  },
+  {
+   "text": " function is var",
+   "lo": 1503660,
+   "hi": 1503682
+  },
+  {
+   "text": "n is variadic",
+   "lo": 1503682,
+   "hi": 1503704
+  },
+  {
+   "text": "nline recursive ",
+   "lo": 1503814,
+   "hi": 1503836
+  },
+  {
+   "text": "on: table hash %",
+   "lo": 1527298,
+   "hi": 1527321
+  },
+  {
+   "text": "setybdeparenegyh",
+   "lo": 1655400,
+   "hi": 1655400
+  },
+  {
+   "text": " #%d (Instance e",
+   "lo": 1662716,
+   "hi": 1662738
+  },
+  {
+   "text": "stance expected)",
+   "lo": 1662738,
+   "hi": 1662760
+  },
+  {
+   "text": "alScript/Script/",
+   "lo": 1665579,
+   "hi": 1665601
+  },
+  {
+   "text": "to index %s with",
+   "lo": 1689056,
+   "hi": 1689078
+  },
+  {
+   "text": " %s with '%s'",
+   "lo": 1689078,
+   "hi": 1689100
+  },
+  {
+   "text": "cannot index %s ",
+   "lo": 1689350,
+   "hi": 1689372
+  },
+  {
+   "text": "does not have a ",
+   "lo": 1689660,
+   "hi": 1689682
+  },
+  {
+   "text": "to modify a read",
+   "lo": 1689935,
+   "hi": 1689957
+  },
+  {
+   "text": "y a readonly tab",
+   "lo": 1689957,
+   "hi": 1689979
+  },
+  {
+   "text": "ption: error in ",
+   "lo": 1691196,
+   "hi": 1691216
+  },
+  {
+   "text": "ption: not enoug",
+   "lo": 1691427,
+   "hi": 1691447
+  },
+  {
+   "text": "ot enough memory",
+   "lo": 1691447,
+   "hi": 1691467
+  },
+  {
+   "text": "ption: syntax er",
+   "lo": 1691648,
+   "hi": 1691668
+  },
+  {
+   "text": "ption: runtime e",
+   "lo": 1691819,
+   "hi": 1691839
+  },
+  {
+   "text": "untime error",
+   "lo": 1691839,
+   "hi": 1691859
+  },
+  {
+   "text": "table index cont",
+   "lo": 1717373,
+   "hi": 1717395
+  },
+  {
+   "text": "dex contains NaN",
+   "lo": 1717395,
+   "hi": 1717417
+  },
+  {
+   "text": "DrawingImmediate",
+   "lo": 2284518,
+   "hi": 2284540
+  },
+  {
+   "text": " comm channel",
+   "lo": 2289964,
+   "hi": 2289986
+  },
+  {
+   "text": "negative size sp",
+   "lo": 2373140,
+   "hi": 2373162
+  },
+  {
+   "text": " size specified",
+   "lo": 2373162,
+   "hi": 2373184
+  },
+  {
+   "text": "exceeded maximum",
+   "lo": 2373228,
+   "hi": 2373250
+  },
+  {
+   "text": " maximum size",
+   "lo": 2373250,
+   "hi": 2373272
+  },
+  {
+   "text": "random generatio",
+   "lo": 2375786,
+   "hi": 2375808
+  },
+  {
+   "text": "eneration failed",
+   "lo": 2375808,
+   "hi": 2375830
+  },
+  {
+   "text": "level out of ran",
+   "lo": 2419241,
+   "hi": 2419263
+  },
+  {
+   "text": "level points to ",
+   "lo": 2419329,
+   "hi": 2419351
+  },
+  {
+   "text": "type mismatch",
+   "lo": 2424287,
+   "hi": 2424309
+  },
+  {
+   "text": "o get environmen",
+   "lo": 2429223,
+   "hi": 2429245
+  },
+  {
+   "text": "-- Empty bytecod",
+   "lo": 2432072,
+   "hi": 2432094
+  },
+  {
+   "text": "-- Failed to dec",
+   "lo": 2435308,
+   "hi": 2435330
+  },
+  {
+   "text": "d to decompile",
+   "lo": 2435330,
+   "hi": 2435352
+  },
+  {
+   "text": "read only proper",
+   "lo": 2463288,
+   "hi": 2463310
+  },
+  {
+   "text": "y property for t",
+   "lo": 2463310,
+   "hi": 2463332
+  },
+  {
+   "text": "pilation failed",
+   "lo": 2477756,
+   "hi": 2477778
+  },
+  {
+   "text": "ack property",
+   "lo": 2571820,
+   "hi": 2571842
+  },
+  {
+   "text": "erty%s is no",
+   "lo": 2571842,
+   "hi": 2571864
+  },
+  {
+   "text": "ft\\Cryptography",
+   "lo": 2572948,
+   "hi": 2572970
+  },
+  {
+   "text": "ConnectionObject",
+   "lo": 2594125,
+   "hi": 2594147
+  },
+  {
+   "text": "valid member of ",
+   "lo": 2615936,
+   "hi": 2615958
+  },
+  {
+   "text": "olean expected",
+   "lo": 2627528,
+   "hi": 2627550
+  },
+  {
+   "text": "c closure expect",
+   "lo": 2664645,
+   "hi": 2664667
+  },
+  {
+   "text": "PsmConnection",
+   "lo": 2675428,
+   "hi": 2675450
+  },
+  {
+   "text": "ctionMaximum ",
+   "lo": 2675450,
+   "hi": 2675472
+  },
+  {
+   "text": "Array values mus",
+   "lo": 2680974,
+   "hi": 2680996
+  },
+  {
+   "text": "lues must be bet",
+   "lo": 2680996,
+   "hi": 2681018
+  },
+  {
+   "text": "buffer or table",
+   "lo": 2681128,
+   "hi": 2681150
+  },
+  {
+   "text": "Array must conta",
+   "lo": 2681371,
+   "hi": 2681393
+  },
+  {
+   "text": "st contain only ",
+   "lo": 2681393,
+   "hi": 2681415
+  },
+  {
+   "text": "RedirectErrors",
+   "lo": 2744554,
+   "hi": 2744576
+  },
+  {
+   "text": "class lua_except",
+   "lo": 4059991,
+   "hi": 4060013
+  }
+ ],
+ "classes": [
+  "AadDown",
+  "Accessor",
+  "AccountS",
+  "Accoutre",
+  "Actor",
+  "AdGui",
+  "AdPlacem",
+  "AdPortal",
+  "AdServic",
+  "AirContr",
+  "AlignOri",
+  "AlignPos",
+  "Analytic",
+  "AngularV",
+  "Animatio",
+  "Animator",
+  "Apostrop",
+  "AppBack",
+  "AppForwa",
+  "ArcHandl",
+  "AssetSer",
+  "Atmosphe",
+  "Attachme",
+  "Attribut",
+  "AudioAna",
+  "AudioCha",
+  "AudioCho",
+  "AudioCom",
+  "AudioDev",
+  "AudioDis",
+  "AudioEch",
+  "AudioEmi",
+  "AudioEqu",
+  "AudioFDN",
+  "AudioFad",
+  "AudioFil",
+  "AudioFla",
+  "AudioGat",
+  "AudioLim",
+  "AudioLis",
+  "AudioPit",
+  "AudioPla",
+  "AudioRec",
+  "AudioRev",
+  "AudioSpe",
+  "AudioStr",
+  "AudioTex",
+  "AudioTre",
+  "AudioWin",
+  "AuroraSc",
+  "AvatarAc",
+  "AvatarAn",
+  "AvatarBo",
+  "AvatarCl",
+  "AvatarCo",
+  "AvatarRu",
+  "Backpack",
+  "Backslas",
+  "Backspac",
+  "BadgeSer",
+  "Balance",
+  "BallSock",
+  "BasePart",
+  "Beam",
+  "Billboar",
+  "Bindable",
+  "BlockMes",
+  "BloomEff",
+  "BlurEffe",
+  "BodyAngu",
+  "BodyColo",
+  "BodyForc",
+  "BodyGyro",
+  "BodyPart",
+  "BodyPosi",
+  "BodyThru",
+  "BodyVelo",
+  "Bone",
+  "BoolValu",
+  "BoxHandl",
+  "BrickCol",
+  "BrowserS",
+  "BubbleCh",
+  "Builtins",
+  "Buoyancy",
+  "CAKn",
+  "CFrameVa",
+  "Call",
+  "CallFeed",
+  "Camera",
+  "CanvasGr",
+  "CapsLock",
+  "CaptureS",
+  "ChannelT",
+  "Characte",
+  "Chat",
+  "ChatInpu",
+  "ChatServ",
+  "ChatWind",
+  "ChorusSo",
+  "ClearSes",
+  "ClickDet",
+  "ClientSt",
+  "ClimbCon",
+  "Close",
+  "CloseWin",
+  "Clothing",
+  "Clouds",
+  "CodeHash",
+  "Collecti",
+  "Color",
+  "Color3Va",
+  "ColorCor",
+  "ColorGra",
+  "Comma",
+  "Command",
+  "Commerce",
+  "Compress",
+  "ConeHand",
+  "Configur",
+  "Connecti",
+  "ConnectionObject",
+  "Constant",
+  "Constrai",
+  "ContentP",
+  "ContextA",
+  "ControlS",
+  "Controll",
+  "CoreGui",
+  "CorePack",
+  "CoreScri",
+  "CornerWe",
+  "CreateCl",
+  "CreateJo",
+  "CreatePo",
+  "CustomEv",
+  "Cylinder",
+  "Cylindri",
+  "Data",
+  "DataMode",
+  "DataStor",
+  "Debris",
+  "DebugLoc",
+  "DebugLua",
+  "DebugSet",
+  "Decal",
+  "Default",
+  "Delete",
+  "DeleteCa",
+  "DepthOfF",
+  "Descript",
+  "Deserial",
+  "Destroy",
+  "DetectUr",
+  "Dialog",
+  "DialogCh",
+  "Disconne",
+  "Distorti",
+  "DoubleCo",
+  "DownArro",
+  "DragDete",
+  "DrawingI",
+  "DrawingImmediate",
+  "DrawingO",
+  "DumpToFi",
+  "Duplicat",
+  "EchoSoun",
+  "EmitHybr",
+  "Emitter",
+  "Emitter2",
+  "Enter",
+  "Environm",
+  "Equal",
+  "Equalize",
+  "Errors",
+  "Erue",
+  "Escape",
+  "Event",
+  "Expected",
+  "Explicit",
+  "Explosio",
+  "FaceCont",
+  "Feature",
+  "Fire",
+  "Flag",
+  "FlagStan",
+  "FlangeSo",
+  "FloorWir",
+  "FluidFor",
+  "FoldFix",
+  "Folder",
+  "ForceFie",
+  "Frame",
+  "FullProc",
+  "FullUrl",
+  "Function",
+  "GameSett",
+  "GamepadB",
+  "GamepadD",
+  "GamepadF",
+  "GamepadL",
+  "GamepadR",
+  "GamepadS",
+  "GcDisabl",
+  "Generate",
+  "GetApiV1",
+  "GetAsync",
+  "GetDevic",
+  "GetJobSt",
+  "GetLast",
+  "GetLastL",
+  "GetMessa",
+  "GetPaste",
+  "GetRobux",
+  "GetSessi",
+  "GlobalDa",
+  "GlobalSe",
+  "GraveAcc",
+  "GroundCo",
+  "GuiButto",
+  "GuiMain",
+  "GuiServi",
+  "HandRigD",
+  "HandleAd",
+  "Handles",
+  "HapticEf",
+  "Hash",
+  "Highligh",
+  "HingeCon",
+  "Hint",
+  "Hole",
+  "Home",
+  "Hopper",
+  "HopperBi",
+  "HttpServ",
+  "Humanoid",
+  "IKContro",
+  "IfLocalS",
+  "IgnoreEx",
+  "ImageBut",
+  "ImageHan",
+  "ImageLab",
+  "InputAct",
+  "InputBin",
+  "InputCon",
+  "Insert",
+  "InsertSe",
+  "Instance",
+  "IntConst",
+  "IntValue",
+  "InvokeAs",
+  "IsAvaila",
+  "IsClosed",
+  "IsUrlReg",
+  "Item",
+  "JointIns",
+  "JointsSe",
+  "Keyframe",
+  "Keypad0",
+  "Keypad1",
+  "Keypad2",
+  "Keypad3",
+  "Keypad4",
+  "Keypad5",
+  "Keypad6",
+  "Keypad7",
+  "Keypad8",
+  "Keypad9",
+  "KeypadAd",
+  "KeypadDe",
+  "KeypadDi",
+  "KeypadEn",
+  "KeypadEq",
+  "KeypadMu",
+  "KeypadSu",
+  "Keys",
+  "Lasso",
+  "LeftAlt",
+  "LeftArro",
+  "LeftBrac",
+  "LeftCtrl",
+  "LeftShif",
+  "LeftSupe",
+  "LengthLi",
+  "Librarie",
+  "Light",
+  "Lighting",
+  "LineForc",
+  "LineHand",
+  "LinearVe",
+  "LinkingS",
+  "Load",
+  "LocalReg",
+  "LocalScr",
+  "Localiza",
+  "LogServi",
+  "LowersLi",
+  "LuaUrl",
+  "LuauBuff",
+  "LuauComp",
+  "LuauCoro",
+  "LuauCost",
+  "LuauEmit",
+  "LuauExpe",
+  "LuauExpo",
+  "LuauFast",
+  "LuauGcHe",
+  "LuauGcTr",
+  "LuauInli",
+  "LuauIsYi",
+  "LuauLoad",
+  "LuauOpti",
+  "LuauPars",
+  "LuauPcal",
+  "LuauProm",
+  "LuauRbsC",
+  "LuauRecu",
+  "LuauRunt",
+  "LuauSalt",
+  "LuauSkip",
+  "LuauSolv",
+  "LuauTabl",
+  "LuauType",
+  "MagicLog",
+  "MakeRequ",
+  "MakeupDe",
+  "Malforme",
+  "Marker",
+  "Marketpl",
+  "Material",
+  "Memory",
+  "Menu",
+  "Mesh",
+  "MeshPart",
+  "Message",
+  "MessageB",
+  "Metatabl",
+  "Minus",
+  "ModAlt",
+  "ModCtrl",
+  "ModShift",
+  "ModSuper",
+  "Model",
+  "ModuleSc",
+  "Motor",
+  "Motor6D",
+  "MouseLef",
+  "MouseMid",
+  "MouseRig",
+  "MouseWhe",
+  "MouseX1",
+  "MouseX2",
+  "MutateWi",
+  "NTEXT",
+  "Name",
+  "NegateOp",
+  "NetworkC",
+  "NetworkR",
+  "NetworkS",
+  "NoCollis",
+  "NotRepli",
+  "NotScrip",
+  "Notifica",
+  "NtProtec",
+  "NumLock",
+  "NumberPo",
+  "NumberVa",
+  "ObjectVa",
+  "OnCaptur",
+  "OnClose",
+  "OnMessag",
+  "OpenFold",
+  "OpenLogs",
+  "OpenUrl",
+  "OpenWind",
+  "OrderedD",
+  "Output",
+  "PackageL",
+  "PageDown",
+  "PageUp",
+  "Pants",
+  "Parallel",
+  "Part",
+  "PartPair",
+  "Particle",
+  "Path2D",
+  "Pathfind",
+  "Pause",
+  "PerformP",
+  "Period",
+  "PhysicsA",
+  "PhysicsS",
+  "PitchShi",
+  "Plane",
+  "PlaneCon",
+  "Platform",
+  "Player",
+  "PlayerGu",
+  "PlayerOw",
+  "PlayerSc",
+  "Players",
+  "Plugin",
+  "PluginCa",
+  "PluginDe",
+  "PluginGu",
+  "PointLig",
+  "PointsSe",
+  "Pose",
+  "PoseBase",
+  "PostAsyn",
+  "Potassiu",
+  "Preloade",
+  "PrintScr",
+  "Priority",
+  "PrismPar",
+  "Prismati",
+  "Procedur",
+  "PromptPu",
+  "Proto",
+  "ProtoPro",
+  "Proximit",
+  "PsmConne",
+  "PsmConnection",
+  "PsmSigna",
+  "Publish",
+  "PyramidH",
+  "PyramidP",
+  "RakNet",
+  "RakNetPa",
+  "RampPart",
+  "RatioCon",
+  "RayValue",
+  "Readonly",
+  "Redirect",
+  "RedirectErrors",
+  "RegCreat",
+  "RegexObj",
+  "Register",
+  "RemapOpt",
+  "RemoteEv",
+  "RemoteFu",
+  "RenderJo",
+  "RenderSe",
+  "Renderin",
+  "Replicat",
+  "ReportAb",
+  "ReportAs",
+  "ReportCh",
+  "RequestA",
+  "RequestI",
+  "Reverb",
+  "ReverbSo",
+  "RigDescr",
+  "RightAlt",
+  "RightAng",
+  "RightArr",
+  "RightBra",
+  "RightCtr",
+  "RightShi",
+  "RightSup",
+  "RigidCon",
+  "RobloxPl",
+  "RocketPr",
+  "RodConst",
+  "RopeCons",
+  "RunAsync",
+  "RunServi",
+  "RunningS",
+  "SafetySe",
+  "ScreenGu",
+  "Script",
+  "ScriptCo",
+  "Scriptab",
+  "Scripts",
+  "ScrollLo",
+  "Scrollin",
+  "Seat",
+  "Selectio",
+  "Semicolo",
+  "Send",
+  "SendComm",
+  "Sensor",
+  "ServerSc",
+  "ServerSt",
+  "Service",
+  "Session",
+  "SetBaseU",
+  "Shirt",
+  "ShirtGra",
+  "Skateboa",
+  "Skin",
+  "Slash",
+  "SlidingB",
+  "Smoke",
+  "Snap",
+  "SocialSe",
+  "Sound",
+  "SoundGro",
+  "SoundSer",
+  "Space",
+  "Sparkles",
+  "SpawnLoc",
+  "SpecialM",
+  "SphereHa",
+  "SpotLigh",
+  "SpringCo",
+  "Standalo",
+  "StartLin",
+  "StarterC",
+  "StarterG",
+  "StarterP",
+  "Stats",
+  "Status",
+  "StickDow",
+  "StickLef",
+  "StickRig",
+  "StickUp",
+  "StockSou",
+  "StopTest",
+  "StringVa",
+  "StyleBas",
+  "StyleDer",
+  "StyleLin",
+  "StyleQue",
+  "StyleRul",
+  "StyleShe",
+  "Subscrib",
+  "SunRaysE",
+  "Supports",
+  "SurfaceA",
+  "SurfaceG",
+  "SurfaceL",
+  "SurfaceS",
+  "SwimCont",
+  "TakeScre",
+  "TakeSnap",
+  "Team",
+  "Teams",
+  "Teleport",
+  "Terrain",
+  "TerrainD",
+  "TerrainR",
+  "Test",
+  "TestServ",
+  "Text",
+  "TextBox",
+  "TextButt",
+  "TextChan",
+  "TextChat",
+  "TextDocu",
+  "TextLabe",
+  "TextServ",
+  "TextSour",
+  "Texture",
+  "Thread",
+  "ToggleRe",
+  "Tool",
+  "Torque",
+  "TorsionS",
+  "TouchTra",
+  "Trail",
+  "TremoloS",
+  "TrussPar",
+  "TweenSer",
+  "UIAspect",
+  "UICorner",
+  "UIDragDe",
+  "UIFlexIt",
+  "UIGradie",
+  "UIGridLa",
+  "UIListLa",
+  "UIPaddin",
+  "UIPageLa",
+  "UIScale",
+  "UIShadow",
+  "UISizeCo",
+  "UIStroke",
+  "UITableL",
+  "UITextSi",
+  "Unexpect",
+  "UnionOpe",
+  "Universa",
+  "Unknown",
+  "Unreliab",
+  "UpArrow",
+  "Upvalues",
+  "UserInpu",
+  "VRServic",
+  "ValueBas",
+  "Variant",
+  "Vector3V",
+  "VectorFo",
+  "VehicleS",
+  "VideoDis",
+  "VideoFra",
+  "VideoPla",
+  "Viewport",
+  "VirtualU",
+  "VoiceCha",
+  "WQue",
+  "WebViewS",
+  "WedgePar",
+  "Weld",
+  "WeldCons",
+  "WhileLoc",
+  "Wire",
+  "Wirefram",
+  "Workspac",
+  "WorldMod",
+  "WrapDefo",
+  "WrapLaye",
+  "WrapTarg",
+  "WrapText",
+  "WriteOnl",
+  "ZIndex"
+ ],
+ "luau_flags": [
+  "LuauBuff",
+  "LuauComp",
+  "LuauCoro",
+  "LuauCost",
+  "LuauEmit",
+  "LuauExpe",
+  "LuauExpo",
+  "LuauFast",
+  "LuauGcHe",
+  "LuauGcTr",
+  "LuauInli",
+  "LuauIsYi",
+  "LuauLoad",
+  "LuauOpti",
+  "LuauPars",
+  "LuauPcal",
+  "LuauProm",
+  "LuauRbsC",
+  "LuauRecu",
+  "LuauRunt",
+  "LuauSalt",
+  "LuauSkip",
+  "LuauSolv",
+  "LuauTabl",
+  "LuauType"
+ ],
+ "lower_api": [
+  "a_except",
+  "able",
+  "ages",
+  "aint",
+  "alize",
+  "alizer",
+  "allocati",
+  "ally",
+  "alue",
+  "annel",
+  "annotati",
+  "applicat",
+  "arenegyh",
+  "argument",
+  "ation",
+  "atus",
+  "ayout",
+  "back",
+  "bind",
+  "bject",
+  "btract",
+  "call",
+  "cclosure",
+  "chases",
+  "cimal",
+  "cing",
+  "city",
+  "cket",
+  "class",
+  "clear",
+  "connecti",
+  "consoled",
+  "consoledestroy",
+  "consolei",
+  "consoleinput",
+  "consolep",
+  "consoles",
+  "consolesettitle",
+  "continue",
+  "cording",
+  "cted",
+  "ction",
+  "ctor",
+  "dangerou",
+  "data",
+  "decrypti",
+  "didentit",
+  "ding",
+  "director",
+  "dornment",
+  "duplicat",
+  "ecified",
+  "ecompile",
+  "ector",
+  "ecutor",
+  "edsignal",
+  "efault",
+  "egative",
+  "egion",
+  "election",
+  "elocity",
+  "eneratio",
+  "enshot",
+  "ensor",
+  "entation",
+  "eplicato",
+  "eration",
+  "erflow",
+  "error",
+  "erty",
+  "erver",
+  "ervice",
+  "escripti",
+  "eshold",
+  "estroy",
+  "etail",
+  "ettings",
+  "ettitle",
+  "exceeded",
+  "expected",
+  "false",
+  "fect",
+  "ffect",
+  "flag",
+  "function",
+  "game",
+  "get_name",
+  "get_thre",
+  "getfenv",
+  "guration",
+  "haracter",
+  "hooked",
+  "iadic",
+  "identify",
+  "ifferent",
+  "ight",
+  "iguratio",
+  "imgui_im",
+  "implify",
+  "inal",
+  "indexer",
+  "ings",
+  "initiali",
+  "inlining",
+  "invalid",
+  "ipairs",
+  "iption",
+  "ipts",
+  "istered",
+  "iter",
+  "ities",
+  "ition",
+  "izer",
+  "laration",
+  "layer",
+  "level",
+  "lient",
+  "llocatio",
+  "locity",
+  "ltiply",
+  "lues",
+  "lyzer",
+  "match",
+  "math",
+  "ment",
+  "menu_key",
+  "metameth",
+  "metatabl",
+  "mmediate",
+  "molo",
+  "mpilatio",
+  "nction",
+  "ndow",
+  "negative",
+  "newcclos",
+  "next",
+  "nger",
+  "nment",
+  "nput",
+  "nsmitter",
+  "nsor",
+  "nstraine",
+  "nstraint",
+  "nternal",
+  "ntext",
+  "ntinuati",
+  "ntroller",
+  "ography",
+  "oice",
+  "oller",
+  "ompile",
+  "open",
+  "opulsion",
+  "opup",
+  "orage",
+  "order",
+  "orithm",
+  "ornment",
+  "ound",
+  "overflow",
+  "owing",
+  "pabiliti",
+  "pairs",
+  "pcall",
+  "pected",
+  "phic",
+  "pilation",
+  "pl_dx11",
+  "play",
+  "ppearanc",
+  "pressor",
+  "print",
+  "pture",
+  "raint",
+  "ration",
+  "rchase",
+  "rdata",
+  "reate",
+  "reateconsoled",
+  "request",
+  "reshold",
+  "ressure",
+  "rguments",
+  "ributes",
+  "rimental",
+  "ript",
+  "ripts",
+  "rmer",
+  "rnment",
+  "roller",
+  "rols",
+  "rovement",
+  "rovider",
+  "rror",
+  "rvice",
+  "scriptio",
+  "self",
+  "set_thre",
+  "setident",
+  "setmetat",
+  "setnamec",
+  "setybdep",
+  "setybdeparenegyh",
+  "shot",
+  "standard",
+  "straint",
+  "string",
+  "sure",
+  "sync",
+  "tance",
+  "tart",
+  "tate",
+  "tcalls",
+  "tector",
+  "tener",
+  "text",
+  "tine",
+  "tings",
+  "tion",
+  "tortion",
+  "traint",
+  "troller",
+  "true",
+  "tter",
+  "ttings",
+  "type",
+  "typeof",
+  "ules",
+  "uration",
+  "urchase",
+  "utine",
+  "value",
+  "vice",
+  "vide",
+  "vironmen",
+  "warn",
+  "xpcall",
+  "yntax",
+  "yout"
+ ]
+}
