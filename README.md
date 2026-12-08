@@ -1,12 +1,12 @@
 # OpenPotassium
 
-A source-level reconstruction of `Potassium.dll`, a 10.5 MB Roblox executor payload, built entirely
-from the shipped binary. RTTI names, recovered import tables, decompiled functions, decoded string
-blobs — no leaked repo, no source dump.
+Somebody shipped a 10.5 MB Roblox executor. We took it apart.
 
-The point is not to rebuild the cheat. It is to document, function by function, how one is assembled:
-where the strings are hidden, how identity is folded, how a script's purchase request is intercepted,
-what the packer actually protected and what it left in the clear.
+This is what came out: ten C++ units reconstructed from the actual binary — RTTI names, import tables,
+decompiled functions, decoded strings. No leaked repo, no paste, no "source" that turned out to be a
+renamed Sk8r base. Everything here was dug out of the image with a disassembler and a lot of patience.
+
+It compiles. It links. The DLL loads and unloads without eating itself.
 
 ```
 10 units      14,377 functions in the image     58 selftest checks
@@ -15,68 +15,85 @@ what the packer actually protected and what it left in the clear.
 
 ---
 
-## The interesting parts
+## The bits worth reading
 
-Five findings worth reading the source for.
+**They hid the strings on the stack.** Four of the purchase gate's five strings — `"BlockPurchases"`,
+`"Confirmation"`, `"dangerous call"`, `"Are you sure you want to go through with this purchase?"` —
+exist nowhere in the image. Not in `.rdata`, not in the string table, nowhere. They get assembled at
+runtime from 64-bit immediates XORed against one shared 16-byte mask.
 
-**The strings are stack-built, not stored.** Four of the purchase gate's five strings —
-`"BlockPurchases"`, `"Confirmation"`, `"dangerous call"`, `"Are you sure you want to go through with
-this purchase?"` — exist nowhere in the image. They are assembled from 64-bit immediates XORed against
-a single shared 16-byte mask, so a string scan finds nothing. The same mask appears in the HWID fold and
-the comms unit, which is how all four fell out: a constant mask makes every ciphertext a plaintext.
+Which is a great trick right up until you notice the same mask shows up in the HWID collector and the
+comms unit. Constant mask, meet known plaintext. All four fell out in about ten minutes.
 [`src/executor/guard.cpp`](src/executor/guard.cpp)
 
-**Identity is a join, not a hash.** `Collector` walks volume fingerprints, the computer name,
-`MachineGuid`, the physical drive serial and the BIOS product ID, then joins them with `'\0'`. Not a
-hash — so two machines differing in one component produce fingerprints differing in exactly one field.
-That is what makes a partial replacement recognisable; a hash would erase it.
+**The HWID "hash" is a join.** Not a hash. A `'\0'`-separated concatenation of volume fingerprints,
+computer name, `MachineGuid`, physical drive serial and BIOS product ID. Which means if you swap one
+component, exactly one field changes and the rest of the fingerprint still matches.
+
+That is not a bug. That's a design decision, and it's the reason your HWID ban follows you across a
+disk swap. Congratulations, you played yourself.
 [`src/win/hwid.cpp`](src/win/hwid.cpp) · [`docs/identity.md`](docs/identity.md)
 
-**The purchase gate blocks by not calling through.** It does not raise. It returns without invoking the
-handler and writes a sentinel into the pending result slot, so a refusal is indistinguishable from a
-client that does not implement the call. A script cannot tell "blocked" from "unsupported".
+**The purchase gate blocks by not calling through.** It doesn't throw. It doesn't return an error. It
+just... doesn't call the handler, and drops a sentinel in the result slot so the caller's frame unwinds
+with a value. A blocked purchase is indistinguishable from a client that never implemented purchases.
+
+Genuinely the most passive-aggressive thing in the codebase. A script can't detect it. It can't catch
+it. It just silently does nothing, forever. Whoever wrote this has clearly been annoyed by a script hub
+before.
 [`src/executor/guard.cpp`](src/executor/guard.cpp)
 
-**Request signing is DES in 2026.** A 7-byte seed is transposed into an 8-byte key by a bit-level
-window that puts 56 bits into 64 and discards seven, then imported as a `PLAINTEXTKEYBLOB` and
-encrypted one block in place. It is the only CryptoAPI call site in the image — everything else is
-Crypto++ or mbedTLS. DES is not a security decision; it is a wire format the server still accepts.
+**Request signing uses DES. In 2026.** A 7-byte seed gets transposed into an 8-byte key by a bit-window
+that stuffs 56 bits into 64 and throws seven away, then it's imported as a `PLAINTEXTKEYBLOB` and one
+block gets encrypted in place.
+
+It's the only CryptoAPI call site in the entire image. Everything else is Crypto++ or mbedTLS. So
+somewhere in this codebase there is mbedTLS 3.6.2 — modern, audited, fine — sitting next to a DES call
+that somebody left in because the server still accepts it and nobody wanted to touch the wire format.
+
+DES. 2026. Never change.
 [`src/crypto/session.cpp`](src/crypto/session.cpp)
 
-**The keybind arm is an event id, not a boolean.** The capture is armed when a stored sequence number
-equals the *current* input event id. So the arm survives any number of frames with no new input and is
-broken by the first one that arrives — which is why the capture engages when you stop moving the mouse.
+**The keybind capture arms on an event ID, not a boolean.** The "armed" flag is the sequence number of
+the input event you clicked on, and it stays armed while that equals the *current* event id. So the arm
+survives every frame where nothing happens, and dies the instant a new event shows up.
+
+Practical upshot: click the bind, stop moving your mouse, and it captures. Keep twitching and it never
+fires. Nobody designed that. It's an emergent property of comparing against a moving counter, and it's
+the kind of thing you only find by reading the disassembly line by line.
 [`src/win/input.cpp`](src/win/input.cpp)
 
 ---
 
-## What the module is
+## What's actually in here
 
-Three layers in one DLL:
+Three layers, one DLL:
 
-1. **Execution engine** — a statically linked Luau (`Luau::AstExpr*`, `Luau::Compiler` visitors,
-   `Luau::CompileOptions` FFlag names) with the executor's global environment layered on top:
-   `getgenv`, `getfenv`, `identifyexecutor`, `setnamecallmethod`, `newcclosure`, `console*`.
-2. **Environment hooks** — `RBX::Instance`, `RBX::Variant`, the offset-aware accessor used by the
-   SaveInstance serializer, and a `RobloxEncoder` for the XML property format.
-3. **Render + input** — `DrawingAPI` / `ImmediateDrawingAPI` object families on D3D11 with runtime
-   shader compilation (`D3DCompile` + `D3DReflect`), raw-input registration, Win32 input synthesis.
+1. **The interpreter** — statically linked Luau. Real one, not a shim: `Luau::AstExpr*`,
+   `Luau::Compiler` visitors, `Luau::CompileOptions` FFlag names. Then the usual executor globals bolted
+   on top — `getgenv`, `getfenv`, `identifyexecutor`, `setnamecallmethod`, `newcclosure`, `console*`.
+2. **The hooks** — `RBX::Instance`, `RBX::Variant`, the offset-aware accessor the SaveInstance
+   serializer leans on, plus a `RobloxEncoder` for the XML property format. This is the part that
+   touches the game.
+3. **The drawing** — `DrawingAPI` and `ImmediateDrawingAPI`, ten object families, D3D11 with runtime
+   shader compilation through `D3DCompile` and `D3DReflect`. Plus raw input registration, because of
+   course.
 
-Libraries linked statically into the original: Crypto++ (AES, SHA-1/2/3, RSA, base64, ASN.1),
-mbedTLS 3.6.2, libcurl 8.13.0-DEV on mbedTLS, ixwebsocket, nlohmann json 3.12.0, zlib 1.3.1, and an
-embedded Luau script.
+Statically linked into the original: Crypto++ (AES, SHA-1/2/3, RSA, base64, ASN.1), mbedTLS 3.6.2,
+libcurl 8.13.0-DEV on mbedTLS, ixwebsocket, nlohmann json 3.12.0, zlib 1.3.1, and an embedded Luau
+script.
 
-## Start here
+## Read these, in this order
 
 | document | what it answers |
 |---|---|
 | [`docs/reading-guide.md`](docs/reading-guide.md) | which file to open first, and why |
 | [`docs/module-map.md`](docs/module-map.md) | every unit, its address, its size, what it leaves out |
-| [`docs/verification.md`](docs/verification.md) | what compiles, what links, what is actually tested |
-| [`docs/protection.md`](docs/protection.md) | what the packer did, and what it did not do |
-| [`docs/identity.md`](docs/identity.md) | the HWID fold and why it is a join, not a hash |
+| [`docs/verification.md`](docs/verification.md) | what compiles, what links, what's actually tested |
+| [`docs/protection.md`](docs/protection.md) | what the packer did, and what it didn't |
+| [`docs/identity.md`](docs/identity.md) | the HWID fold, and why it's a join not a hash |
 | [`docs/imports.md`](docs/imports.md) | all 485 imports across 26 modules |
-| [`docs/strings.md`](docs/strings.md) | the 1,492-string corpus and the one tool deliberately absent |
+| [`docs/strings.md`](docs/strings.md) | the 1,492-string corpus, and the one tool that's deliberately absent |
 
 ## Layout
 
@@ -91,8 +108,9 @@ tools/      the scripts that rebuilt and decrypted the image
 third_party/ upstream headers; dependency clones fetched by build_deps.bat
 ```
 
-`ida/` is authoritative. `src/` is the reconstruction: same control flow, original names where RTTI or
-strings preserved them. When a decision is unclear, the `.cpp` comment names the line it came from.
+`ida/` is the truth. `src/` is the reconstruction — same control flow, original names wherever RTTI or
+strings bothered to preserve them. When a decision looks arbitrary, the comment names the line it came
+from.
 
 ## Status
 
@@ -106,13 +124,13 @@ strings preserved them. When a decision is unclear, the `.cpp` comment names the
 | selftest | 58 checks, `ALL PASS` |
 | loadable image | `Potassium.dll`, 1.79 MB, x64, loads and unloads |
 
-Ten units against 14,377 functions. That is the honest denominator: this is the app surface, not the
-library bodies, which reconstruct by linking upstream rather than by rewriting.
+Ten units against 14,377 functions. That's the honest denominator — this is the app surface. The
+library bodies aren't rewritten, they're linked from upstream, which is what the original did too.
 
-## Building
+## Building it
 
-Requires MSVC 2022 (x64), CMake, Ninja and Git. `build_deps.bat` clones curl, ixwebsocket and Luau,
-then builds the first two as static libraries.
+MSVC 2022 (x64), CMake, Ninja, Git. `build_deps.bat` clones curl, ixwebsocket and Luau, then builds the
+first two static.
 
 ```bat
 build_deps.bat       :: clone + build curl and ixwebsocket
@@ -122,7 +140,7 @@ build_dll.bat        :: all ten + Luau, into build\Potassium.dll
 build_lib.bat        :: the eight without deps, into build\potassium_core.lib
 ```
 
-Expected output:
+You want to see this:
 
 ```text
 PASS  environment created
@@ -132,44 +150,64 @@ PASS  clipboard round-trips
 ALL PASS
 ```
 
-Three things that will otherwise cost you an afternoon:
+Three things that will otherwise eat your afternoon:
 
-- `rc.exe` and `mt.exe` live in the **SDK bin**, not next to `cl.exe`. Without them CMake fails with
-  `RC Pass 1 ... no such file or directory`, which reads like a broken toolchain.
-- `CryptAcquireContext` is in **`advapi32`**, not `crypt32` — that one is certificates only.
-  `ShellExecuteA` is in **`shell32`**, not `user32`.
-- Pass import libraries as **full paths**. PowerShell silently drops `C:\Program Files (x86)\...` from
-  an argument array, and the link then reports unresolved `__imp_` symbols that look like a missing
-  library.
+- `rc.exe` and `mt.exe` live in the **SDK bin**, not next to `cl.exe`. Miss that and CMake dies with
+  `RC Pass 1 ... no such file or directory`, which looks like a broken toolchain and isn't.
+- `CryptAcquireContext` is in **`advapi32`**, not `crypt32`. `crypt32` is certificates only.
+  `ShellExecuteA` is in **`shell32`**, not `user32`. Both wrong guesses produce `__imp_` errors that
+  read like "library missing" and are not.
+- Pass import libraries as **full paths**. PowerShell will silently drop `C:\Program Files (x86)\...`
+  from an argument array and then report unresolved symbols like it's your fault.
 
 ## Rebuilding the loadable image
 
-`.rdata` is XOR-encrypted with `0xC4` on disk. That single byte is why the import directory, the IAT,
-the hint/name tables and all string data read as filler. `tools/decrypt_rdata.py` flips the section; the
-result parses cleanly with pefile and IDA.
+`.rdata` is XOR'd with `0xC4` on disk. One byte. That single byte is why the import directory, the IAT,
+the hint/name tables and every string read as filler — which is also why the first person to look at
+this thought the binary was packed.
 
 ```bash
 python tools/decrypt_rdata.py bin/Potassium.dll out/Potassium_repaired.dll
 # 26 modules, 485 imports -> out/Potassium_repaired.dll
 ```
 
-## What this is not
+## What this isn't
 
-The DLL links and loads. It is not the shipped binary, and three things are deliberately documented
-rather than papered over:
+The DLL links and loads. It is not the original, and the gaps are written down rather than hidden:
 
-- **The vendored dependencies are upstream HEAD**, not the versions in the image. libcurl is 8.24.0-DEV
-  here; the binary shipped 8.13.0-DEV.
-- **The vendored ixwebsocket has no TLS.** Its backends are OpenSSL or mbedTLS, neither vendored, so it
-  is built `USE_TLS=OFF`. `wss://` would fail at runtime; `ws://` works. `comms.cpp` is unaffected —
-  curl uses schannel and does its own TLS.
-- **`Drawing.h` declares 43 methods with no bodies.** The linker stays quiet only because nothing
-  references them. A DLL that loads is not a DLL that draws.
+- **The vendored deps are upstream HEAD.** libcurl here is 8.24.0-DEV; the binary shipped 8.13.0-DEV.
+  Close enough to link, not close enough to be identical.
+- **The vendored ixwebsocket has no TLS.** Its backends are OpenSSL or mbedTLS, neither is vendored, so
+  it's built `USE_TLS=OFF`. `wss://` is decorative. `ws://` works. `comms.cpp` is fine — curl uses
+  schannel and does its own TLS.
+- **`Drawing.h` declares 43 methods and defines zero of them.** The linker stays quiet because nothing
+  references them. A DLL that loads is not a DLL that draws. The header has a banner about this because
+  no automated check will ever catch it.
 
-[`docs/verification.md`](docs/verification.md) states exactly what the build proves and what it does
-not.
+[`docs/verification.md`](docs/verification.md) spells out exactly what the build proves and what it
+doesn't.
+
+## FAQ
+
+**Is this the cheat?**
+No. It's a reconstruction of the DLL, for reading. It doesn't hook anything, and it won't run in Roblox.
+
+**Does it work?**
+It compiles, links, and loads. Whether the reconstruction behaves like the original is a different
+question, and the answer is documented per-unit rather than claimed.
+
+**Why bother?**
+Because "it's obfuscated" is not a security model, and the fastest way to show that is to rebuild the
+thing in readable C++ with comments.
+
+**Is it detected?**
+It's source code, mate. It can't be detected. It also can't be injected.
+
+**Can I use this for my executor?**
+You can do whatever you want, it's a public repo. But if you're asking, you're going to paste it badly
+and then wonder why it crashes.
 
 ## Notes
 
-Analysis and reverse engineering for study. The original binary is not redistributed here. If you are
-the rights holder and want something removed, open an issue.
+Analysis and reverse engineering for study. The original binary is not redistributed here. If you own
+the rights and want something gone, open an issue — no drama needed.
