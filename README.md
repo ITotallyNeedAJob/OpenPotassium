@@ -1,4 +1,4 @@
-# Potassium — reconstructed source tree
+# OpenPotassium
 
 A source-level reconstruction of `Potassium.dll`, a 10.5 MB Roblox executor payload, built entirely
 from the shipped binary. RTTI names, recovered import tables, decompiled functions, decoded string
