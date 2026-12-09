@@ -1,0 +1,199 @@
+{
+  "method": "xor-pair immediates, per-pair base high half",
+  "classes": {
+    "circle": {
+      "ea": "0x180257BA0",
+      "strings": [
+        "Position",
+        "Radius",
+        "Color",
+        "Thickness",
+        "Filled",
+        "NumSides",
+        "Transparency",
+        "Visible",
+        "ZIndex",
+        "Remove",
+        "Destroy",
+        "__OBJECT_EXISTS"
+      ]
+    },
+    "square": {
+      "ea": "0x180258A40",
+      "strings": [
+        "Position",
+        "Size",
+        "Color",
+        "Thickness",
+        "Transparency",
+        "Filled",
+        "Visible",
+        "ZIndex",
+        "Remove",
+        "Destroy",
+        "__OBJECT_EXISTS"
+      ]
+    },
+    "triangle": {
+      "ea": "0x18025AF20",
+      "strings": [
+        "PointA",
+        "PointB",
+        "PointC",
+        "Color",
+        "Thickness",
+        "Transparency",
+        "Filled",
+        "Visible",
+        "ZIndex",
+        "Remove",
+        "Destroy",
+        "__OBJECT_EXISTS"
+      ]
+    },
+    "quad": {
+      "ea": "0x18025BE90",
+      "strings": [
+        "PointA",
+        "PointB",
+        "PointC",
+        "PointD",
+        "Color",
+        "Thickness",
+        "Transparency",
+        "Filled",
+        "Visible",
+        "ZIndex",
+        "Remove",
+        "Destroy",
+        "__OBJECT_EXISTS"
+      ]
+    },
+    "image": {
+      "ea": "0x18025CDB0",
+      "strings": [
+        "Data",
+        "Position",
+        "Color",
+        "Size",
+        "Rounding",
+        "Transparency",
+        "Visible",
+        "ZIndex",
+        "Remove",
+        "Destroy",
+        "__OBJECT_EXISTS"
+      ]
+    },
+    "text": {
+      "ea": "0x180259110",
+      "strings": [
+        "Text",
+        "Position",
+        "Color",
+        "Center",
+        "Outline",
+        "OutlineColor",
+        "Size",
+        "Transparency",
+        "Font",
+        "TextBounds",
+        "Visible",
+        "ZIndex",
+        "Remove",
+        "Destroy",
+        "__OBJECT_EXISTS"
+      ]
+    },
+    "font": {
+      "ea": "0x180259B80",
+      "strings": [
+        "Text",
+        "Position",
+        "Color",
+        "OutlineColor",
+        "Center",
+        "Outline",
+        "Size",
+        "Transparency",
+        "Font",
+        "TextBounds",
+        "Visible",
+        "ZIndex",
+        "DrawingFont"
+      ]
+    },
+    "line": {
+      "ea": "0x18025F4D0",
+      "strings": [
+        "Vertex",
+        "Pixel",
+        "Position",
+        "Size",
+        "Create",
+        "Set",
+        "Get",
+        "Visible",
+        "ZIndex",
+        "Remove",
+        "Destroy",
+        "__OBJECT_EXISTS"
+      ]
+    },
+    "registry": {
+      "ea": "0x1802604E0",
+      "strings": [
+        "Font",
+        "DrawingFont",
+        "Line",
+        "DrawingLine",
+        "Circle",
+        "DrawingCircle",
+        "Square",
+        "DrawingSquare",
+        "Text",
+        "DrawingText",
+        "Triangle",
+        "DrawingTriangle",
+        "Quad",
+        "DrawingQuad",
+        "Image",
+        "DrawingImage",
+        "Shader",
+        "DrawingShader"
+      ]
+    },
+    "namespace": {
+      "ea": "0x180261C10",
+      "strings": [
+        "DrawingFont",
+        "DrawingLine",
+        "DrawingCircle",
+        "DrawingSquare",
+        "DrawingText",
+        "DrawingTriangle",
+        "DrawingQuad",
+        "DrawingImage",
+        "DrawingShader",
+        "UI",
+        "System",
+        "Plex",
+        "Monospace",
+        "Fonts",
+        "Drawing"
+      ]
+    },
+    "vectormath": {
+      "ea": "0x1802632C0",
+      "strings": [
+        "Vector2"
+      ]
+    },
+    "colormath": {
+      "ea": "0x180263450",
+      "strings": [
+        "Color3"
+      ]
+    }
+  }
+}

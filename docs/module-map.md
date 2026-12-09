@@ -190,15 +190,35 @@ mirrors the call shapes the binary uses.
 
 ## What is not here
 
-- The vectored exception handler body. Guards an instruction I could not identify.
+- ~~The vectored exception handler body.~~ **Closed.** `0x1801F6470`, 76 bytes. It is a C++ EH
+  filter, not a guard on an instruction: it matches `ExceptionCode == 0xE06D7363` (MSVC
+  `CPP_EH_EXCEPTION`), requires `ExceptionInformation[0] == 0x1994000`, and requires
+  `ExceptionInformation[2]` to point inside the mapped image
+  (`[qword_1804F56F8, qword_1804F56F8 + qword_1804F5688)`). If all three hold and
+  `ExceptionInformation[3]` is still zero, it stamps `ExceptionInformation[3]` with the image base
+  and rewrites `ExceptionInformation[0]` to `0x19930520`, the EH4 magic. The effect is that a C++
+  throw from inside the loaded module is unwound against the module's own base rather than being
+  swallowed by a foreign SEH frame. It always returns `EXCEPTION_CONTINUE_SEARCH` -- it edits the
+  record, it does not handle the exception.
 - ~~The `DrawingAPI` / `ImmediateDrawingAPI` object surface.~~ **Closed.** All 43 methods across
   twenty classes are defined in `src/render/drawing.cpp`. See `docs/drawing.md` for how the vtables
   were located, why RTTI alone could not identify them, and what the slot layout says. A link test
   (`tools/selftest/drawing_link.cpp`) now instantiates every concrete type, so a missing body is a
   build failure rather than a note in a header.
+  The layer scripts actually touch is above that: the Luau `Drawing` namespace. Its property
+  names, nine classes, four font families and the two-name (`Drawing.new("Circle")` /
+  `__type = "DrawingCircle"`) convention are in [`drawing-binding.md`](drawing-binding.md),
+  with the header at `include/DrawingBinding.h` and the machine-readable copy in
+  `data/drawing_binding.json`.
 - The autoexec bytecode cache. The directory exists in the bootstrap; the loader that reads it is not
   reconstructed.
-- The pre-import key scrub at `0x180368990`.
+- ~~The pre-import key scrub at `0x180368990`.~~ **Closed.** 102 bytes, 31 instructions, no crypto
+  in it. Per byte it computes `r9 = ~(v >> 1) ^ v`, then applies `r9 >>= 1; r9 ^= v` five more
+  times, and writes `v | 1` if bit 1 of the result is set, `v & 0xFE` otherwise. Simulated over all
+  256 inputs: the transform is **idempotent**, leaves exactly **128** values unchanged, and every
+  output has **odd popcount parity**. It is a parity repair on the key bytes, not encryption --
+  so a key that survived import still round-trips, and a key with one bit flipped is normalised
+  before it reaches the cipher.
 - Crypto++, mbedTLS, libcurl, ixwebsocket, zlib, and Luau bodies, by design. This is what stops
   `comms.cpp` and `socket.cpp` from linking -- see [`verification.md`](verification.md).
 - **The injector binary itself.** `attach.cpp` reconstructs the front-end's half of the handshake, which
@@ -206,7 +226,11 @@ mirrors the call shapes the binary uses.
   `Potassium.exe` has no import that could inject on its own. The negative evidence is in
   [`injector.md`](injector.md).
 - The encrypted 160-byte table at `0x14157B038` in the front-end, and the routine that consumes it at
-  `0x140388000`–`0x14038B000`.
+  `0x140388000`-`0x14038B000`.
+- The D3D11 input-element layouts behind the drawing shaders. `0x18025D4C0` builds them inline and
+  `0x18025F4D0` is its only caller; the semantic strings are XOR-encrypted and were not recovered.
+- The `Shader` class property chain. The class is registered, but its compare chain is shaped
+  differently from the geometry classes and did not decode.
 
 `docs/imports.md` lists all 485 imports across 26 modules. `data/rtti.txt` lists the 334 recovered type
 names. `data/strings_immediate_xor.json` holds the 1,492 decoded inline-XOR strings.
