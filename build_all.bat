@@ -1,13 +1,21 @@
-setlocal enabledelayedexpansion
+@echo off
+rem Link coverage for the DrawingAPI surface. drawing_link.cpp instantiates and
+rem destroys every concrete type, so each vtable slot has to resolve -- this is
+rem the check the header banner says the tree never had. Before this was fixed,
+rem the file built six unrelated units and ended in a findstr piped into find,
+rem which resolved to Git's find.exe and walked the whole filesystem.
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
-cd /d C:\Users\admin\Downloads\potass\potassium-src
-set LUAU=third_party\luau
-set INC=/Iinclude /Ithird_party\include /I%LUAU%\VM\include /I%LUAU%\Common\include /I%LUAU%\Ast\include /I%LUAU%\Compiler\include /I%LUAU%\Bytecode\include /I%LUAU%\Config\include
-if not exist build\unit mkdir build\unit
-set FAIL=
-for %%f in (src\win\hwid.cpp src\win\bootstrap.cpp src\net\comms.cpp src\net\socket.cpp src\render\drawing.cpp src\executor\registry.cpp) do (
-  cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD /c %INC% /Fo:build\unit\ %%f >> build\unit.log 2>&1
-  if errorlevel 1 ( echo FAIL %%f & set FAIL=1 )
-)
-if defined FAIL (echo UNIT=FAIL) else (echo UNIT=ALL-OK)
-findstr /C:"warning" build\unit.log | find /c /v ""
+cd /d "%~dp0"
+where cl >nul 2>&1 || (echo Cannot find cl.exe - vcvars64 failed & exit /b 1)
+
+if not exist build\linktest mkdir build\linktest
+
+cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD /Iinclude ^
+  tools\selftest\drawing_link.cpp src\render\drawing.cpp ^
+  /Fe:build\drawing_link.exe /Fo:build\linktest\ ^
+  d3d11.lib d3dcompiler.lib dxgi.lib dxguid.lib user32.lib
+echo BUILD=%ERRORLEVEL%
+if errorlevel 1 exit /b 1
+
+build\drawing_link.exe
+echo RUN=%ERRORLEVEL%

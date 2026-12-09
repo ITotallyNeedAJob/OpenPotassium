@@ -219,8 +219,17 @@ mirrors the call shapes the binary uses.
   output has **odd popcount parity**. It is a parity repair on the key bytes, not encryption --
   so a key that survived import still round-trips, and a key with one bit flipped is normalised
   before it reaches the cipher.
-- Crypto++, mbedTLS, libcurl, ixwebsocket, zlib, and Luau bodies, by design. This is what stops
-  `comms.cpp` and `socket.cpp` from linking -- see [`verification.md`](verification.md).
+- Library bodies, by design: Luau is built from the vendored tree, and libcurl and ixwebsocket are
+  linked from `third_party`. **This is not a link blocker** -- all eleven units and
+  `build\Potassium.dll` build today; see [`verification.md`](verification.md). The earlier claim that
+  it stopped `comms.cpp` and `socket.cpp` from linking was wrong. `comms.cpp` links against
+  `libcurl.lib`; `socket.cpp` links against `ixwebsocket.lib`. Nothing else is missing at link time.
+- Crypto++ and mbedTLS are **not** used by the reconstruction. The shipped image carries both (Crypto++
+  RTTI, mbedTLS 3.6.2 strings), but `src/crypto/session.cpp` implements the 7-to-8 key transpose and the
+  one-block encrypt against Windows CryptoAPI instead -- `CryptAcquireContext`, `CryptImportKey`,
+  `CryptEncrypt` from `advapi32`. That is a deliberate deviation, not a gap, and it removes two
+  dependencies from the build. It is also unverified against the original's output: the DES blob and the
+  transpose are reproduced, the cipher provider is not the same one.
 - **The injector binary itself.** `attach.cpp` reconstructs the front-end's half of the handshake, which
   ends at `CreateProcessW`. The stub it spawns — `<app dir>\bin\Potassium.exe` — is not in this tree, and
   `Potassium.exe` has no import that could inject on its own. The negative evidence is in

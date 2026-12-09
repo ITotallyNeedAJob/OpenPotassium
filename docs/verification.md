@@ -3,10 +3,11 @@
 What has been proved about this tree, and what has not. Read this before quoting a
 build result as evidence.
 
-The short version: **all eleven units compile, all eleven link, `Potassium.dll`
-builds at 1.79 MB and loads. Two caveats survive that, and neither is a link
-error: the vendored ixwebsocket has no TLS, and `Drawing.h`'s 43 methods still
-have no bodies.**
+The short version: **all eleven units compile clean under `/W4 /permissive-`,
+`build\Potassium.dll` links at 1,762,304 bytes from current sources, and loads
+and unloads clean in a process of its own. Two caveats survive that, and neither
+is a link error: the vendored ixwebsocket has no TLS, and nothing ever submits a
+draw call -- the objects and the shaders exist, the frame loop does not.**
 
 The eleventh unit is `src/win/attach.cpp`, reconstructed from `Potassium.exe`
 rather than from the payload. It is the only unit here that came out of an image
@@ -44,11 +45,19 @@ attached, because the stub it spawns is not in this tree.
 | per-unit objects | `build_units.bat` | 11 of 11, zero warnings |
 | `build\potassium_core.lib` | `build_lib.bat` | 8 units, ~3.4 MB |
 | `build\selftest.exe` | `build_selftest.bat` | 74 checks, `ALL PASS` |
-| **`build\Potassium.dll`** | `build_deps.bat` then `build_dll.bat` | **1.79 MB, x64, loads and unloads** |
+| **`build\Potassium.dll`** | `build_deps.bat` then `build_dll.bat` | **1,762,304 B, x64, loads and unloads** |
 
 The DLL was verified with an actual `LoadLibrary`/`FreeLibrary` round trip in a
 separate process, not by inspecting the file. `DllMain` runs, the worker thread
-starts, and the module unloads without a fault.
+starts, and the module unloads without a fault. The round trip is reproducible:
+`tools\selftest\load_test.cpp` loads the path you give it, sleeps 1.5 s so the
+worker reaches its wait, then releases the module. Last run, on the build from
+current sources:
+
+```
+loaded C:\...\potassium-src\build\Potassium.dll at 00007FFDFD5D0000
+unloaded clean
+```
 
 ## The two surviving caveats
 
@@ -65,11 +74,22 @@ To close it: vendor mbedTLS, rebuild ixwebsocket with `-DUSE_MBED_TLS=ON`, then
 add `-DIXWEBSOCKET_USE_TLS -DIXWEBSOCKET_USE_MBED_TLS` and link `mbedtls`,
 `mbedcrypto`, `mbedx509`.
 
-### `Drawing.h` still has no bodies
+### The drawing objects have bodies; the frame loop does not
 
-Linking did not fix this and could not. The 43 methods are declared and defined
-nowhere; the linker stays silent only because nothing references them. A DLL that
-loads is not a DLL that draws.
+`Drawing.h`'s 43 methods are defined in `src/render/drawing.cpp`, as are
+`compile_immediate_shaders`, `compile_object_shaders` and `ObjectRegistry`. The
+link is satisfied because the code is there and the DLL that carries it rebuilds.
+
+What is **not** there is the call that draws. A search of `src/` finds no
+`IASetInputLayout`, no `VSSetShader`, no `PSSetShader` and no `DrawIndexed`, and
+`ObjectRegistry::snapshot()` -- defined at `drawing.cpp:179` -- has no callers at
+all. So objects register, unregister and answer property reads; both shader
+families compile; and no geometry ever reaches a frame.
+
+That is the honest form of "a DLL that loads is not a DLL that draws." It is no
+longer a missing body. It is a missing submit step, and closing it needs a swap
+chain owner, a per-frame tick, and the input-element layouts -- the last of which
+is still open in [`module-map.md`](module-map.md).
 
 ## Version mismatch in the vendored dependencies
 
@@ -109,7 +129,7 @@ and the link fails with `__imp_curl_*` despite `libcurl.lib` being right there.
 
 ## What "compiles clean" does and does not mean
 
-`build_units.bat` compiles each unit separately with `/W4 /permissive-`. All ten
+`build_units.bat` compiles each unit separately with `/W4 /permissive-`. All eleven
 report zero warnings. That is a statement about the *code in the file* and nothing
 else -- it does not imply the unit's dependencies exist, because a compiler never
 asks.
@@ -150,6 +170,14 @@ build_lib.bat        :: the eight payload units, into build\potassium_core.lib
 build_selftest.bat   :: nine units + harness, links, runs
 build_dll.bat        :: the ten payload units + Luau, into build\Potassium.dll
 ```
+
+`build_dll.bat` is self-contained: it compiles Luau into `build\luau` and does not
+depend on a previous `build_selftest.bat` run. It used to check for
+`build\selftest\VM.obj`, a filename that no longer exists, so a clean checkout
+failed before reaching the linker. It also deletes its object directories first --
+an older layout left `StringUtils.obj` in both `build\dll` and `build\luau`, which
+surfaces as `LNK2005 ... already defined in StringUtils.obj` against a symbol that
+appears once in the source tree.
 
 `attach.cpp` is deliberately in `build_units.bat` and `build_selftest.bat` but not
 in `build_lib.bat` or `build_dll.bat`. It belongs to the front-end, not the
