@@ -50,10 +50,29 @@ had at least 323 lines:
 Both are `.unwrap()` on a `Result`, reached through
 `"called `Result::unwrap()` on an `Err` value"` at `0x14157B558`.
 
-## The import table proves it cannot inject
+## The import table does not prove it cannot inject
 
-This is the finding, and it is negative evidence — which is why it is worth
-stating precisely. The EXE imports, in full, for anything process-related:
+> **Correction.** This section used to be titled "The import table proves it
+> cannot inject" and drew a conclusion the evidence does not carry. Re-parsing
+> `bin\Potassium.exe` shows an import directory with **24 entries across 17
+> modules**, and every one of them is CRT, `MessageBoxA`, `RegSetKeyValueW`,
+> `GetModuleHandleA` or `NtQueryObject`. `CreateProcessW`, `OpenProcess`,
+> `DuplicateHandle` and the `NtCreateFile` family listed below are **not** in this
+> file -- not as plaintext, and not in the cipher pool. So the list below does not
+> describe `bin\Potassium.exe`, and the negative result built on it is void.
+>
+> What the stub actually does is resolve its imports at run time. An exhaustive
+> sweep with the verified cipher recovers `ZwCreateSection`,
+> `ZwMapViewOfSection`, `ZwProtectVirtualMemory`, `ZwSetIoCompletion`,
+> `OpenProcess` and the rest of a section-mapped injection path from the same
+> encrypted pool the library names come from. See
+> [`injection.md`](injection.md). The dispatcher that consumes them is still
+> unrecovered, so this file's attach chain below is **unverified** for the
+> shipped binary -- its addresses (`0x140351150`, `0x140B89AEC`) do not match
+> anything recovered here, and `RobloxPlayerBeta.exe` appears nowhere in the image.
+
+This is negative evidence only, and it is worth stating precisely what it covers.
+The EXE imports, for anything process-related:
 
 ```
 CreateProcessW   OpenProcess   DuplicateHandle   CreateThread
@@ -79,8 +98,10 @@ CreateService         OpenSCManager
 ```
 
 No remote allocation, no remote write, no remote thread, no APC, no hook, no
-token manipulation, no driver, no service. A program with that import table cannot
-place code in another process by any of the usual routes.
+token manipulation, no driver, no service — **in the static import table**. That
+is all it shows. A program can place code in another process without importing a
+single one of them, by resolving them from `ntdll.dll` at run time, which is what
+this stub is built to do.
 
 The three process calls it *does* have are all inside `std`, not hand-rolled:
 

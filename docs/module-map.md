@@ -230,10 +230,14 @@ mirrors the call shapes the binary uses.
   `CryptEncrypt` from `advapi32`. That is a deliberate deviation, not a gap, and it removes two
   dependencies from the build. It is also unverified against the original's output: the DES blob and the
   transpose are reproduced, the cipher provider is not the same one.
-- **The injector binary itself.** `attach.cpp` reconstructs the front-end's half of the handshake, which
-  ends at `CreateProcessW`. The stub it spawns — `<app dir>\bin\Potassium.exe` — is not in this tree, and
-  `Potassium.exe` has no import that could inject on its own. The negative evidence is in
-  [`injector.md`](injector.md).
+- **The injector's dispatcher.** `attach.cpp` reconstructs the front-end's half of the handshake, which
+  ends at `CreateProcessW`. The stub it spawns — `<app dir>\bin\Potassium.exe` — is not in this tree.
+  **Correction:** an earlier revision of this file said the stub "has no import that could inject on its
+  own" and called that negative evidence. It is not. The stub imports 24 functions and resolves
+  everything else at run time through an encrypted export walker; the recovered name pool contains
+  `ZwCreateSection`, `ZwMapViewOfSection`, `ZwProtectVirtualMemory`, `ZwSetIoCompletion`, `OpenProcess`
+  and the rest of a section-mapped injection path. See [`injection.md`](injection.md). What is still
+  missing is the dispatcher that holds those names, not the capability.
 - The encrypted 160-byte table at `0x14157B038` in the front-end, and the routine that consumes it at
   `0x140388000`-`0x14038B000`.
 - The D3D11 input-element layouts behind the drawing shaders. `0x18025D4C0` builds them inline and
