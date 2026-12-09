@@ -191,10 +191,11 @@ mirrors the call shapes the binary uses.
 ## What is not here
 
 - The vectored exception handler body. Guards an instruction I could not identify.
-- The `DrawingAPI` / `ImmediateDrawingAPI` object surface. `include/Drawing.h` declares 43 methods
-  across twenty classes and **none of them is defined anywhere in this tree**. The header carries a
-  banner saying so. It compiles but cannot link, and nothing references the types, so no automated
-  check here will ever notice -- which is exactly why the banner is there.
+- ~~The `DrawingAPI` / `ImmediateDrawingAPI` object surface.~~ **Closed.** All 43 methods across
+  twenty classes are defined in `src/render/drawing.cpp`. See `docs/drawing.md` for how the vtables
+  were located, why RTTI alone could not identify them, and what the slot layout says. A link test
+  (`tools/selftest/drawing_link.cpp`) now instantiates every concrete type, so a missing body is a
+  build failure rather than a note in a header.
 - The autoexec bytecode cache. The directory exists in the bootstrap; the loader that reads it is not
   reconstructed.
 - The pre-import key scrub at `0x180368990`.

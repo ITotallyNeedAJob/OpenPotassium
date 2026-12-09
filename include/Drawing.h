@@ -17,27 +17,24 @@
 // object, ImmediateDrawingAPI appends into one dynamic buffer flushed once per frame.
 //
 // ===========================================================================
-//  DECLARATIONS ONLY. NO BODIES EXIST IN THIS TREE.
+//  BODIES ARE IN src/render/drawing.cpp. The object surface links.
 //
-//  43 methods are declared below across twenty classes, and src/render/drawing.cpp
-//  defines none of them. That unit implements exactly two things: the two shader
-//  compilers and the ObjectRegistry. Every virtual, every destructor and every
-//  BaseType constructor is declared here and defined nowhere.
+//  Recovered from the eighteen vtables in .data at 0x1804E4138-0x1804E51C0.
+//  The ten DrawingAPI vtables are thirteen slots each, and every slot maps to
+//  a declaration below: [0] destructor, [1] the per-class upload path,
+//  [2]-[4] setters, [5] visibility, [6]-[10] shared accessors that delegate
+//  through the inner pointer at object+0x08, [11] the removal hook, [12] the
+//  registration hook.
 //
-//  This is deliberate, not an oversight. The vtable bodies sit in the 18.4 KB
-//  function at 0x18025D4C0 and its siblings, and transcribing them needs the
-//  D3D11 input layouts, which are described nowhere in the image -- see
-//  docs/module-map.md, "What is not here".
+//  Identification is by vtable identity, not by RTTI name: the descriptors
+//  survive (.rdata 0x1804EEE00-0x1804EF000, shifted -5 on alphabetic
+//  characters) but their complete-object locators were stripped, so nothing
+//  points a descriptor at a vtable. The slot counts and the shared-slot
+//  pattern are what pin each vtable to its class.
 //
-//  Consequence for the build: this header compiles but cannot link. Nothing in
-//  tools/ instantiates these types, so the missing definitions never surface as
-//  a linker error. Do not read a clean compile of src/render/drawing.cpp as
-//  evidence that the object model works.
-//
-//  What IS recovered here: the class names, the inheritance shape, the virtual
-//  order (destructor first, then the four setters), the field names and types
-//  visible through RTTI and the accessor call sites, and the per-family field
-//  sets. What is NOT: behaviour, field offsets, or anything the vtables do.
+//  tools/selftest/drawing_link.cpp instantiates and destroys all sixteen
+//  concrete types and calls every virtual, so a missing definition is now a
+//  link error instead of a note in a header.
 // ===========================================================================
 
 #include <cstdint>
@@ -232,7 +229,7 @@ public:
 
 namespace ImmediateDrawingAPI {
 
-// Same as above: declarations only, no bodies anywhere in this tree.
+// Bodies are in src/render/drawing.cpp.
 
 class BaseType {
 public:
@@ -259,6 +256,7 @@ public:
     Vec2  size{};
     Color4 color{};
     bool  filled = false;
+    float thickness = 1.0f;  // stroke width used when filled == false
 };
 
 class QuadType final : public BaseType {
@@ -269,6 +267,7 @@ public:
     Vec4  points{};
     Color4 color{};
     bool  filled = false;
+    float thickness = 1.0f;
 };
 
 class TriangleType final : public BaseType {
@@ -279,6 +278,7 @@ public:
     Vec2  a{}, b{}, c{};
     Color4 color{};
     bool  filled = false;
+    float thickness = 1.0f;
 };
 
 class CircleType final : public BaseType {
@@ -290,6 +290,7 @@ public:
     float radius = 0.0f;
     Color4 color{};
     bool  filled = true;
+    float thickness = 1.0f;
 };
 
 class TextType final : public BaseType {
@@ -301,6 +302,7 @@ public:
     Vec2        position{};
     Color4      color{};
     float       size = 14.0f;
+    float       thickness = 1.0f;
 };
 
 }  // namespace ImmediateDrawingAPI
