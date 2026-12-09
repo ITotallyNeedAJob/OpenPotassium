@@ -3,10 +3,15 @@
 What has been proved about this tree, and what has not. Read this before quoting a
 build result as evidence.
 
-The short version: **all ten units compile, all ten link, `Potassium.dll` builds
-at 1.79 MB and loads. Two caveats survive that, and neither is a link error: the
-vendored ixwebsocket has no TLS, and `Drawing.h`'s 43 methods still have no
-bodies.**
+The short version: **all eleven units compile, all eleven link, `Potassium.dll`
+builds at 1.79 MB and loads. Two caveats survive that, and neither is a link
+error: the vendored ixwebsocket has no TLS, and `Drawing.h`'s 43 methods still
+have no bodies.**
+
+The eleventh unit is `src/win/attach.cpp`, reconstructed from `Potassium.exe`
+rather than from the payload. It is the only unit here that came out of an image
+with no decompile at all — see [`injector.md`](injector.md) for the method and for
+the negative result that made it necessary.
 
 ## The matrix
 
@@ -20,21 +25,25 @@ bodies.**
 | `src/win/hwid.cpp` | yes | yes | 5 checks |
 | `src/win/bootstrap.cpp` | yes | yes | 3 checks |
 | `src/render/drawing.cpp` | yes | yes | 7 checks |
+| `src/win/attach.cpp` | yes | yes | 16 checks |
 | `src/net/comms.cpp` | yes | yes | none |
 | `src/net/socket.cpp` | yes | yes | none |
 
-58 checks, `ALL PASS`, no skips on a machine with a clipboard.
+74 checks, `ALL PASS`, no skips on a machine with a clipboard.
 
 `comms.cpp` and `socket.cpp` link but are still untested: nothing calls them
-except `DllMain`'s worker, which the selftest does not run.
+except `DllMain`'s worker, which the selftest does not run. `attach.cpp` is tested
+only on the paths that do not need a running client — path arithmetic, the error
+taxonomy, and the refusal when the stub is absent. It has never successfully
+attached, because the stub it spawns is not in this tree.
 
 ## What the tree produces
 
 | artifact | command | state |
 |---|---|---|
-| per-unit objects | `build_units.bat` | 10 of 10, zero warnings |
+| per-unit objects | `build_units.bat` | 11 of 11, zero warnings |
 | `build\potassium_core.lib` | `build_lib.bat` | 8 units, ~3.4 MB |
-| `build\selftest.exe` | `build_selftest.bat` | 58 checks, `ALL PASS` |
+| `build\selftest.exe` | `build_selftest.bat` | 74 checks, `ALL PASS` |
 | **`build\Potassium.dll`** | `build_deps.bat` then `build_dll.bat` | **1.79 MB, x64, loads and unloads** |
 
 The DLL was verified with an actual `LoadLibrary`/`FreeLibrary` round trip in a
@@ -136,11 +145,16 @@ Outside a sandbox:
 
 ```bat
 build_deps.bat       :: curl + ixwebsocket, static
-build_units.bat      :: ten units, /W4 /permissive-, one at a time
-build_lib.bat        :: the eight, into build\potassium_core.lib
-build_selftest.bat   :: eight units + harness, links, runs
-build_dll.bat        :: all ten + Luau, into build\Potassium.dll
+build_units.bat      :: eleven units, /W4 /permissive-, one at a time
+build_lib.bat        :: the eight payload units, into build\potassium_core.lib
+build_selftest.bat   :: nine units + harness, links, runs
+build_dll.bat        :: the ten payload units + Luau, into build\Potassium.dll
 ```
+
+`attach.cpp` is deliberately in `build_units.bat` and `build_selftest.bat` but not
+in `build_lib.bat` or `build_dll.bat`. It belongs to the front-end, not the
+payload — adding it to the DLL would compile a launcher into the thing it
+launches.
 
 Inside one, `vcvars64.bat` may be blocked (it shells out to `reg.exe`). Drive the
 compiler directly:

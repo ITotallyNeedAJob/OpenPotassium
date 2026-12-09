@@ -89,6 +89,7 @@ script.
 |---|---|
 | [`docs/reading-guide.md`](docs/reading-guide.md) | which file to open first, and why |
 | [`docs/module-map.md`](docs/module-map.md) | every unit, its address, its size, what it leaves out |
+| [`docs/injector.md`](docs/injector.md) | the front-end, the attach chain, and why the injector isn't here |
 | [`docs/verification.md`](docs/verification.md) | what compiles, what links, what's actually tested |
 | [`docs/protection.md`](docs/protection.md) | what the packer did, and what it didn't |
 | [`docs/identity.md`](docs/identity.md) | the HWID fold, and why it's a join not a hash |
@@ -120,12 +121,17 @@ from.
 | RTTI | 334 type names |
 | string blobs | 1,492 inline strings + 615 classes + 25 FFlags |
 | Luau source | 30,855 bytes of `SaveInstance`, carved intact |
-| C++ | ten units, clean under `/W4 /permissive-`; all ten link |
-| selftest | 58 checks, `ALL PASS` |
+| C++ | eleven units, clean under `/W4 /permissive-`; all eleven link |
+| selftest | 74 checks, `ALL PASS` |
 | loadable image | `Potassium.dll`, 1.79 MB, x64, loads and unloads |
 
 Ten units against 14,377 functions. That's the honest denominator — this is the app surface. The
 library bodies aren't rewritten, they're linked from upstream, which is what the original did too.
+
+The eleventh is the front-end's attach chain, pulled out of `Potassium.exe`. That image has no
+decompile in this tree, so it was done by hand off the import table. It also produced the one negative
+result worth reading: the front-end has no injection primitive, which is why the stub it spawns isn't
+here either.
 
 ## Building it
 
@@ -134,9 +140,9 @@ first two static.
 
 ```bat
 build_deps.bat       :: clone + build curl and ixwebsocket
-build_units.bat      :: ten units, /W4 /permissive-, one at a time
-build_selftest.bat   :: eight units + harness, links, runs
-build_dll.bat        :: all ten + Luau, into build\Potassium.dll
+build_units.bat      :: eleven units, /W4 /permissive-, one at a time
+build_selftest.bat   :: nine units + harness, links, runs
+build_dll.bat        :: the ten payload units + Luau, into build\Potassium.dll
 build_lib.bat        :: the eight without deps, into build\potassium_core.lib
 ```
 
@@ -183,6 +189,10 @@ The DLL links and loads. It is not the original, and the gaps are written down r
 - **`Drawing.h` declares 43 methods and defines zero of them.** The linker stays quiet because nothing
   references them. A DLL that loads is not a DLL that draws. The header has a banner about this because
   no automated check will ever catch it.
+- **There is no injector here.** `src/win/attach.cpp` reconstructs the front-end's half of the handshake
+  and stops at `CreateProcessW`. The stub it spawns lives at `<app dir>\bin\Potassium.exe` and isn't in
+  this tree — the vendor fetches it from `files.potassium.pro/resource`. `Potassium.exe` has no import
+  that could inject on its own, which is the negative evidence that settles it.
 
 [`docs/verification.md`](docs/verification.md) spells out exactly what the build proves and what it
 doesn't.

@@ -21,6 +21,7 @@ for %%f in (
   src\crypto\session.cpp
   src\executor\guard.cpp
   src\executor\registry.cpp
+  src\win\attach.cpp
 ) do (
   cl %FLAGS% %INC% %%f /Fo:%OUT%\ >nul 2>&1
   if errorlevel 1 (

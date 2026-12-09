@@ -13,6 +13,7 @@
 #include <lua.h>
 #include <lualib.h>
 
+#include "Attach.h"
 #include "Guard.h"
 #include "Hardware.h"
 #include "Input.h"
@@ -242,6 +243,83 @@ int main() {
         } else {
             skip("clipboard round-trips", "OpenClipboard refused");
         }
+    }
+
+    // ---- attach orchestration (Potassium.exe) ------------------------------
+    //
+    // Nothing here injects, because the front-end cannot. What these pin is the
+    // part that can be checked without a client running: the path arithmetic, the
+    // error taxonomy, and the fact that attach refuses rather than silently
+    // reporting success when the stub is absent.
+    {
+        using namespace potassium::win;
+
+        // The two joins. If either literal drifts, this fails -- which is the
+        // whole point, since the stub's location is the one thing the AV message
+        // depends on.
+        const std::string dir = app_dir();
+        if (dir.empty()) {
+            skip("app dir resolves", "LOCALAPPDATA is not set");
+            skip("injector path is <app dir>\\bin\\Potassium.exe", "no app dir");
+        } else {
+            const std::string suffix = "\\Potassium";
+            check(dir.size() >= suffix.size() &&
+                      dir.compare(dir.size() - suffix.size(), suffix.size(), suffix) == 0,
+                  "app dir ends in \\Potassium");
+
+            const std::string stub = injector_path();
+            const std::string tail = "\\bin\\Potassium.exe";
+            check(stub.size() > tail.size() &&
+                      stub.compare(stub.size() - tail.size(), tail.size(), tail) == 0,
+                  "injector path is <app dir>\\bin\\Potassium.exe");
+        }
+
+        // installDir is the client image's parent, and a bare name has none.
+        check(install_dir_of("C:\\Roblox\\Versions\\version-abc\\RobloxPlayerBeta.exe") ==
+                  "C:\\Roblox\\Versions\\version-abc",
+              "install_dir_of strips the image name");
+        check(install_dir_of("RobloxPlayerBeta.exe").empty(),
+              "install_dir_of returns empty for a bare name");
+        check(install_dir_of("").empty(), "install_dir_of tolerates empty input");
+
+        // The discriminant strings are the webview's contract. All five, not just
+        // the two that appear in the string table.
+        AttachError probe;
+        probe.kind = AttachKind::NoClient;
+        check(std::string(probe.kind_name()) == "noClient", "kind_name noClient");
+        probe.kind = AttachKind::InjectorMissing;
+        check(std::string(probe.kind_name()) == "injectorMissing", "kind_name injectorMissing");
+        probe.kind = AttachKind::InjectFailed;
+        check(std::string(probe.kind_name()) == "injectFailed", "kind_name injectFailed");
+        probe.kind = AttachKind::ChannelMismatch;
+        check(std::string(probe.kind_name()) == "channelMismatch", "kind_name channelMismatch");
+        probe.kind = AttachKind::CloseFailed;
+        check(std::string(probe.kind_name()) == "closeFailed", "kind_name closeFailed");
+
+        // The recovered literals are exact. A trailing period is load-bearing:
+        // the binary builds them with movups from .rdata and the lengths are 52
+        // and 66 bytes, not 51 and 65.
+        check(std::string(kNoClientMessage).size() == 52, "no-client literal is 52 bytes");
+        check(std::string(kInjectorMissingMessage).size() == 66,
+              "injector-missing literal is 66 bytes");
+
+        // attach() with a pid that cannot have a stub must refuse. It must never
+        // return success, which is the failure mode that would make a broken
+        // install look like a working one.
+        const auto result = attach(0);
+        check(result.has_value(), "attach refuses when the stub is absent");
+        if (result.has_value()) {
+            check(result->kind == AttachKind::InjectorMissing ||
+                      result->kind == AttachKind::NoClient,
+                  "attach reports a missing stub, not a generic failure");
+            check(result->pid == 0, "attach echoes the pid it was given");
+        }
+
+        // find_client() is allowed to find nothing -- Roblox is not running on a
+        // test runner. What it must not do is throw or hang on an empty list.
+        const auto client = find_client();
+        check(!client.has_value() || client->pid != 0,
+              "find_client returns either nothing or a live pid");
     }
 
     // ---- hwid fold ---------------------------------------------------------

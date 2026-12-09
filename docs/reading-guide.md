@@ -161,9 +161,9 @@ build_selftest.bat
 
 Compiles Luau's VM, compiler, bytecode and common sources into `build/selftest/`, then compiles the
 reconstructed units and `tools/selftest/main.cpp` against them under `/std:c++20 /W4 /permissive-`,
-links `build/selftest.exe`, and the test binary prints `ALL PASS` when the contracts hold -- 58 checks
+links `build/selftest.exe`, and the test binary prints `ALL PASS` when the contracts hold -- 74 checks
 across the executor, the purchase gate, the key expansion, the keybind arm, the HWID fold, the object
-registry, the module bootstrap, the module bounds and the clipboard.
+registry, the module bootstrap, the module bounds, the clipboard, and the attach path arithmetic.
 
 `build_check.bat` compiles a single unit without linking, for a fast syntax and warning pass.
 `build_units.bat` compiles every unit one at a time so a failure names the file.

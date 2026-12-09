@@ -3,6 +3,10 @@
 Every reconstructed unit, the address range it came from, and what it deliberately leaves out.
 Addresses are RVA-relative `0x180...` absolute addresses in `Potassium.dll` as loaded at its preferred image base.
 
+One unit is not from that image. `src/win/attach.cpp` comes from `Potassium.exe`, the Rust/Tauri
+front-end, which is linked at `0x140000000` — so its addresses read `0x140351150` where the DLL's read
+`0x18029E470`. Same convention, different base. See [`injector.md`](injector.md).
+
 ## Reconstruction status
 
 | unit | source address | original size | reconstructed | coverage |
@@ -17,10 +21,13 @@ Addresses are RVA-relative `0x180...` absolute addresses in `Potassium.dll` as l
 | `src/crypto/session.cpp` | `0x1803669F0` | 418 B | 7.1 KB | 7-to-8 key transpose, DES blob, one-block encrypt |
 | `src/win/platform.cpp` | `0x1800C1DC0`, `0x1800C1EF0`, `0x1800C1FC0`, `0x1802CE160`, `0x180289670` | 299 + 201 + 159 + 191 + 112 B | 5.5 KB | clipboard read/write, shell open, module bounds, async modal |
 | `src/win/input.cpp` | `0x1802C46F0`, `0x1800E2920`, `0x1800D6ED0` | 966 + 473 + 714 B | 12.7 KB | raw-input sink, displacement log, keybind capture, mouse tracking |
+| `src/win/attach.cpp` | `0x140351150` (attach), `0x140352610` (client walk), `0x140352300` (image path), `0x14035303A` (close) — **Potassium.exe** | n/a (Rust, no decompile) | 7.4 KB | client discovery, stub path, spawn, exit-code mapping, error taxonomy |
 
-Ten units against 14,377 functions in the image. That is the honest denominator: this is the app surface,
-not the library bodies (Luau, Crypto++, mbedTLS, libcurl, ixwebsocket, zlib), which are third-party and
-reconstruct by linking the same upstream projects, not by rewriting them.
+Eleven units. Ten against 14,377 functions in `Potassium.dll` — that is the honest denominator for the
+payload: this is the app surface, not the library bodies (Luau, Crypto++, mbedTLS, libcurl, ixwebsocket,
+zlib), which are third-party and reconstruct by linking the same upstream projects, not by rewriting them.
+The eleventh is the front-end's attach chain, reconstructed by hand from an image that has no decompile in
+this tree at all.
 
 ## Address-by-address
 
@@ -193,6 +200,12 @@ mirrors the call shapes the binary uses.
 - The pre-import key scrub at `0x180368990`.
 - Crypto++, mbedTLS, libcurl, ixwebsocket, zlib, and Luau bodies, by design. This is what stops
   `comms.cpp` and `socket.cpp` from linking -- see [`verification.md`](verification.md).
+- **The injector binary itself.** `attach.cpp` reconstructs the front-end's half of the handshake, which
+  ends at `CreateProcessW`. The stub it spawns — `<app dir>\bin\Potassium.exe` — is not in this tree, and
+  `Potassium.exe` has no import that could inject on its own. The negative evidence is in
+  [`injector.md`](injector.md).
+- The encrypted 160-byte table at `0x14157B038` in the front-end, and the routine that consumes it at
+  `0x140388000`–`0x14038B000`.
 
 `docs/imports.md` lists all 485 imports across 26 modules. `data/rtti.txt` lists the 334 recovered type
 names. `data/strings_immediate_xor.json` holds the 1,492 decoded inline-XOR strings.
