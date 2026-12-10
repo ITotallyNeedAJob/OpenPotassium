@@ -1,5 +1,8 @@
 # OpenPotassium
 
+MADE BY IQEA : https://discord.gg/TQeYuCP6F
+ALL REPOSTER WITHOUT CRED GET THEIR BALL SNATCH
+
 Somebody shipped a 10.5 MB Roblox executor. We took it apart.
 
 This is what came out: ten C++ units reconstructed from the actual binary — RTTI names, import tables,
@@ -197,8 +200,6 @@ The DLL links and loads. It is not the original, and the gaps are written down r
 [`docs/verification.md`](docs/verification.md) spells out exactly what the build proves and what it
 doesn't.
 
-MADE BY IQEA : https://discord.gg/TQeYuCP6F
-ALL REPOSTER WITHOUT CRED GET THEIR BALL SNATCH
 
 ## FAQ
 
