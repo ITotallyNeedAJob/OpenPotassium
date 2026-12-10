@@ -7,6 +7,8 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
+#include <fstream>
 #include <string>
 
 #include <luacode.h>
@@ -14,6 +16,8 @@
 #include <lualib.h>
 
 #include "Attach.h"
+#include "Autoexec.h"
+#include "Game.h"
 #include "Guard.h"
 #include "Hardware.h"
 #include "Input.h"
@@ -436,6 +440,124 @@ int main(int argc, char** argv) {
         check(boot.client_ready() == (::GetModuleHandleW(L"RobloxPlayerBeta.exe") != nullptr),
               "client discovery reports the module list, not a guess");
         if (boot.client_ready()) boot.detach();
+    }
+
+    // ---- instance walk ------------------------------------------------------
+    //
+    // A synthetic graph laid out with the same offsets the client uses. The
+    // point is that the walk logic -- bounds, depth, cycle safety, name reads --
+    // is proven independent of whether the offsets are filled.
+    {
+        using namespace potassium::game;
+        struct FakeInstance {
+            std::uint8_t  head[0x20];
+            const char*   name;
+            std::uint8_t  gap[0x18];
+            const void**  children_begin;
+            const void**  children_end;
+        };
+        static_assert(offsetof(FakeInstance, name) == 0x20, "name offset");
+        static_assert(offsetof(FakeInstance, children_begin) == 0x40, "children offset");
+
+        FakeInstance workspace = {};
+        workspace.name = "Workspace";
+        FakeInstance baseplate = {};
+        baseplate.name = "Baseplate";
+        FakeInstance part = {};
+        part.name = "Part";
+
+        const void* workspace_kids[] = {&baseplate};
+        const void* baseplate_kids[] = {&part};
+        workspace.children_begin = workspace_kids;
+        workspace.children_end = workspace_kids + 1;
+        baseplate.children_begin = baseplate_kids;
+        baseplate.children_end = baseplate_kids + 1;
+
+        Offsets offsets;
+        offsets.name = 0x20;
+        offsets.children_begin = 0x40;
+        offsets.children_end = 0x48;
+
+        Walker walker(offsets);
+        check(walker.valid(), "walker validates a complete offsets block");
+
+        std::string label;
+        check(walker.name(&workspace, label) && label == "Workspace", "walker reads a name");
+
+        std::vector<const void*> kids;
+        check(walker.children(&workspace, kids) && kids.size() == 1,
+              "walker reads the child vector");
+
+        std::vector<std::string> visited_names;
+        const std::size_t count = walker.walk(&workspace, [&](const void*, const std::string& text,
+                                                                std::size_t) {
+            visited_names.push_back(text);
+            return true;
+        });
+        check(count == 3, "walk visits the whole subtree");
+        check(visited_names.size() == 3 && visited_names[0] == "Workspace" &&
+                  visited_names[1] == "Baseplate" && visited_names[2] == "Part",
+              "walk is depth first in child order");
+        check(walker.find(&workspace, "Part") == &part, "find locates a nested instance");
+
+        // Depth ceiling: a three-deep graph walked with max_depth 1 must stop.
+        Limits shallow;
+        shallow.max_depth = 1;
+        Walker limited(offsets, shallow);
+        check(limited.walk(&workspace, [](const void*, const std::string&, std::size_t) { return true; }) == 2,
+              "depth limit is enforced");
+
+        // A cycle: Baseplate's child is Workspace again.
+        const void* cyclic[] = {&workspace};
+        baseplate.children_begin = cyclic;
+        baseplate.children_end = cyclic + 1;
+        // 'small' is a windows.h macro; the local cannot be called that.
+        Limits tiny;
+        tiny.max_nodes = 32;
+        tiny.max_depth = 64;
+        Walker bounded(offsets, tiny);
+        const std::size_t seen = bounded.walk(&workspace,
+                                              [](const void*, const std::string&, std::size_t) { return true; });
+        check(seen > 0 && seen <= tiny.max_nodes, "a cycle is bounded, not fatal");
+
+        // Offsets that are not filled must not walk at all.
+        Walker empty(Offsets{});
+        check(!empty.valid(), "empty offsets are rejected");
+        check(empty.walk(&workspace, [](const void*, const std::string&, std::size_t) { return true; }) == 0,
+              "an incomplete offsets block walks nothing");
+    }
+
+    // ---- autoexec -----------------------------------------------------------
+    //
+    // A good file and a broken one in the same directory: the good one must run,
+    // the broken one must be reported by name, and the run must not stop at the
+    // first failure.
+    {
+        namespace fs = std::filesystem;
+        const fs::path directory = fs::temp_directory_path() / "potassium_autoexec_test";
+        std::error_code code;
+        fs::remove_all(directory, code);
+        fs::create_directories(directory, code);
+
+        {
+            std::ofstream good(directory / "01_good.luau");
+            good << "AUTOEXEC_MARKER = 'ran'\n";
+            std::ofstream broken(directory / "02_broken.luau");
+            broken << "this is not lua (\n";
+            std::ofstream ignored(directory / "notes.txt");
+            ignored << "not a script\n";
+        }
+
+        auto& registry = potassium::executor::Registry::instance();
+        const auto report = potassium::executor::run_autoexec(registry, directory);
+        check(report.attempted == 2, "autoexec picks up both script extensions only");
+        check(report.succeeded == 1, "a broken script does not stop the good one");
+        check(report.failures.size() == 1 && report.failures[0].file == "02_broken.luau",
+              "the failure names the file");
+        check(!report.failures.empty() && !report.failures[0].message.empty(),
+              "the failure carries a message");
+
+        fs::remove_all(directory, code);
     }
 
     std::printf("%s\n", g_failures == 0 ? "ALL PASS" : "FAILURES PRESENT");

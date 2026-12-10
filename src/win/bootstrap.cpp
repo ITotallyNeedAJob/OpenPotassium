@@ -19,7 +19,11 @@
 #include <cwchar>
 
 #include <cstdlib>
+#include <filesystem>
 #include <string>
+
+#include "Autoexec.h"
+#include "Registry.h"
 
 namespace potassium {
 namespace {
@@ -192,6 +196,12 @@ bool ModuleBoot::attach(HMODULE module, LPVOID reserved) {
         handler_ = nullptr;
         return false;
     }
+
+    // Autoexec runs after the worker exists, so a script that blocks cannot
+    // hold up the hand-off. Failures are kept on the report rather than
+    // swallowed: a user whose file did not run needs to be able to find out.
+    autoexec_ = executor::run_autoexec(executor::Registry::instance(),
+                                       std::filesystem::path(paths_.autoexec));
 
     attached_ = true;
     return true;

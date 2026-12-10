@@ -21,6 +21,8 @@
 #include <windows.h>
 #include <string>
 
+#include "Autoexec.h"
+
 namespace potassium {
 
 struct Paths {
@@ -48,6 +50,7 @@ public:
     static constexpr DWORD kClientWaitMs = 5000;
     bool          client_ready() const noexcept { return client_ != nullptr; }
     std::size_t   client_wait_ms() const noexcept { return client_wait_ms_; }
+    const executor::AutoexecReport& autoexec() const noexcept { return autoexec_; }
     const wchar_t* client_image() const noexcept { return client_image_; }
 
 private:
@@ -60,6 +63,7 @@ private:
     Paths      paths_{};
     HMODULE    client_ = nullptr;
     std::size_t client_wait_ms_ = 0;
+    executor::AutoexecReport autoexec_{};
     const wchar_t* client_image_ = L"RobloxPlayerBeta.exe";
     HMODULE    module_ = nullptr;
     HANDLE   worker_ = nullptr;

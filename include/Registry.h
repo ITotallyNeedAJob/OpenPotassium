@@ -48,6 +48,19 @@ public:
     void                       set_console_sink(ConsoleSink sink);
     void                       console_sink(const std::string& line) const;
 
+    // Host services the scripting surface forwards to. Keeping them here rather
+    // than in the Lua bodies means the clipboard and the teleport queue can be
+    // exercised without a client attached.
+    bool set_clipboard(const char* text, std::size_t length) const;
+
+    void queue_teleport_script(std::string script);
+    [[nodiscard]] const std::vector<std::string>& teleport_queue() const noexcept {
+        return teleport_queue_;
+    }
+    // Drains the queue. A teleport that never happens leaves the scripts here, so
+    // a failed teleport does not silently consume them.
+    std::vector<std::string> take_teleport_queue();
+
     // FFlag store. Reads return an empty view for a name the module never set.
     [[nodiscard]] std::string_view flag(std::string_view name) const;
     void                           set_flag(std::string name, std::string value);
@@ -63,6 +76,7 @@ private:
     lua_State*                                         host_ = nullptr;
     std::unordered_map<std::string, std::string>       flags_;
     ConsoleSink                                        console_sink_;
+    std::vector<std::string>                           teleport_queue_;
     int                                                shared_globals_ref_ = kNoRef;
     int                                                identity_counter_ = kIdentityReplicated;
 };

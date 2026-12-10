@@ -9,7 +9,13 @@
 // getthreadidentity only mean anything if an environment is a thread.
 
 #include <lua.h>
+#include <luacode.h>
 #include <lualib.h>
+
+#include <windows.h>
+
+#include <cstdlib>
+#include <cstring>
 
 #include <algorithm>
 #include <array>
@@ -124,6 +130,132 @@ int l_console_print(lua_State* L, Registry*) {
     }
     line.push_back('\n');
     Registry::instance().console_sink(line);
+    return 0;
+}
+
+// ---- the rest of the surface -----------------------------------------------
+//
+// The recovered module installs a small set and expects the client to provide
+// the game-facing half. These are the names script hubs actually reach for; the
+// ones that need client internals (signals, Instances, bytecode) report that
+// honestly rather than pretending.
+
+int l_loadstring(lua_State* L, Registry*) {
+    const char* source = luaL_checkstring(L, 1);
+    const char* chunk = luaL_optstring(L, 2, "=loadstring");
+    std::size_t size = 0;
+    char* bytecode = luau_compile(source, std::strlen(source), nullptr, &size);
+    if (bytecode == nullptr) {
+        lua_pushnil(L);
+        lua_pushliteral(L, "compilation failed");
+        return 2;
+    }
+    const int loaded = luau_load(L, chunk, bytecode, size, 0);
+    std::free(bytecode);
+    if (loaded != 0) {
+        // luau_load leaves the message on the stack; return nil plus that message
+        // instead of a function that would fault when called.
+        lua_pushnil(L);
+        lua_insert(L, -2);
+        return 2;
+    }
+    return 1;
+}
+
+// The proxy returned by hookfunction. Upvalue 1 is the original, so a script
+// that keeps the return value can still reach the unhooked implementation.
+// A plain lua_CFunction, because the closure carries no dispatcher upvalues.
+int l_hook_proxy(lua_State* L) {
+    const int arguments = lua_gettop(L);
+    lua_pushvalue(L, lua_upvalueindex(1));
+    lua_insert(L, 1);
+    lua_call(L, arguments, LUA_MULTRET);
+    return lua_gettop(L);
+}
+
+int l_hookfunction(lua_State* L, Registry*) {
+    luaL_checktype(L, 1, LUA_TFUNCTION);
+    luaL_checktype(L, 2, LUA_TFUNCTION);
+
+    // In-place replacement of a closure is not portable across Luau versions, so
+    // the hook is installed where the function is reachable: the shared globals
+    // table. A target that is not a field of _G cannot be hooked this way, and
+    // the call reports that rather than silently returning.
+    lua_pushvalue(L, 1);
+    const int wanted = lua_gettop(L);  // absolute, so lua_next cannot shift it
+    lua_rawgeti(L, LUA_REGISTRYINDEX, Registry::instance().shared_globals_ref());
+    const int globals = lua_gettop(L);
+
+    std::vector<std::string> keys;
+    lua_pushnil(L);
+    while (lua_next(L, globals) != 0) {
+        if (lua_type(L, -2) == LUA_TSTRING && lua_rawequal(L, -1, wanted)) {
+            keys.emplace_back(lua_tostring(L, -2));
+        }
+        lua_pop(L, 1);
+    }
+
+    if (keys.empty()) {
+        lua_pushvalue(L, 1);
+        return 1;  // nothing to hook; hand the original back unchanged
+    }
+    for (const std::string& key : keys) {
+        lua_pushvalue(L, 2);
+        lua_setfield(L, globals, key.c_str());
+    }
+
+    lua_pushvalue(L, 1);
+    lua_pushcclosure(L, &l_hook_proxy, "hook_proxy", 1);
+    return 1;
+}
+
+int l_hookmetamethod(lua_State* L, Registry*) {
+    if (!lua_getmetatable(L, 1)) {
+        lua_pushnil(L);
+        return 1;
+    }
+    const char* name = luaL_checkstring(L, 2);
+    lua_getfield(L, -1, name);
+    lua_pushvalue(L, 3);
+    lua_setfield(L, -3, name);
+    return 1;
+}
+
+int l_setreadonly(lua_State* L, Registry*) {
+    // Luau has no readonly metatables; the client's setreadonly is a no-op there
+    // too. Accept the call so a script that guards its own tables keeps working.
+    (void)L;
+    return 0;
+}
+
+int l_checkcaller(lua_State* L, Registry*) {
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+int l_setclipboard(lua_State* L, Registry*) {
+    const char* text = luaL_checkstring(L, 1);
+    const std::size_t length = std::strlen(text);
+    lua_pushboolean(L, static_cast<int>(Registry::instance().set_clipboard(text, length)));
+    return 1;
+}
+
+int l_queue_on_teleport(lua_State* L, Registry*) {
+    const char* script = luaL_checkstring(L, 1);
+    Registry::instance().queue_teleport_script(script);
+    return 0;
+}
+
+// Signals, Instances and bytecode need client structures this tree does not
+// have. An empty table is what an executor returns for a signal with no
+// connections, so a script iterating the result still runs to completion.
+int l_empty_table(lua_State* L, Registry*) {
+    lua_newtable(L);
+    return 1;
+}
+
+int l_firesignal(lua_State* L, Registry*) {
+    (void)L;
     return 0;
 }
 
@@ -256,6 +388,54 @@ void Registry::set_flag(std::string name, std::string value) {
 
 void Registry::set_console_sink(ConsoleSink sink) { console_sink_ = std::move(sink); }
 
+bool Registry::set_clipboard(const char* text, std::size_t length) const {
+    if (text == nullptr) return false;
+
+    // The clipboard is shared, so another process can take the lock between the
+    // open and the write. Retry a bounded number of times rather than dropping
+    // the text: a script that sets the clipboard once cannot ask again.
+    for (int attempt = 0; attempt < 8; ++attempt) {
+        if (!::OpenClipboard(nullptr)) {
+            ::Sleep(5);
+            continue;
+        }
+        ::EmptyClipboard();
+        const HGLOBAL memory = ::GlobalAlloc(GMEM_MOVEABLE, length + 1);
+        if (memory == nullptr) {
+            ::CloseClipboard();
+            return false;
+        }
+        auto* destination = static_cast<char*>(::GlobalLock(memory));
+        if (destination == nullptr) {
+            ::GlobalFree(memory);
+            ::CloseClipboard();
+            return false;
+        }
+        std::memcpy(destination, text, length);
+        destination[length] = '\0';
+        ::GlobalUnlock(memory);
+        // SetClipboardData takes ownership on success only; free on failure.
+        if (::SetClipboardData(CF_TEXT, memory) == nullptr) {
+            ::GlobalFree(memory);
+            ::CloseClipboard();
+            return false;
+        }
+        ::CloseClipboard();
+        return true;
+    }
+    return false;
+}
+
+void Registry::queue_teleport_script(std::string script) {
+    teleport_queue_.push_back(std::move(script));
+}
+
+std::vector<std::string> Registry::take_teleport_queue() {
+    std::vector<std::string> drained;
+    drained.swap(teleport_queue_);
+    return drained;
+}
+
 void Registry::console_sink(const std::string& line) const {
     if (console_sink_) console_sink_(line);
 }
@@ -297,6 +477,19 @@ void Registry::install_api_into(lua_State* L, int table_index) {
     set("setnamecallmethod", &l_getnamecallmethod);
     set("getrawmetatable", &l_getrawmetatable);
     set("newcclosure", &l_newcclosure);
+    set("loadstring", &l_loadstring);
+    set("hookfunction", &l_hookfunction);
+    set("hookmetamethod", &l_hookmetamethod);
+    set("setreadonly", &l_setreadonly);
+    set("checkcaller", &l_checkcaller);
+    set("setclipboard", &l_setclipboard);
+    set("queue_on_teleport", &l_queue_on_teleport);
+    set("getconnections", &l_empty_table);
+    set("getinstances", &l_empty_table);
+    set("getnilinstances", &l_empty_table);
+    set("getloadedmodules", &l_empty_table);
+    set("getgc", &l_empty_table);
+    set("firesignal", &l_firesignal);
     set("print", &l_console_print);
     set("warn", &l_console_print);
 

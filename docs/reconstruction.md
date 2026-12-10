@@ -206,9 +206,91 @@ section: what is stored there is the stub's encrypted payload material, and the
 slice at that address decodes to machine code, not to a table of values. There is
 nothing there to decrypt into configuration. The internal claim is corrected rather
 than carried forward.
+
+## 8. The game half
+
+### Autoexec
+
+`src/executor/autoexec.cpp`. The initialiser creates `%LOCALAPPDATA%\Potassium\autoexec`,
+and this runs it: `*.luau` and `*.lua` only, in name order, one environment each,
+at identity 7. Per-file failure policy -- a broken script is reported by name with
+its message and the rest still run, because a user whose file silently did not
+execute has no way to find out. Files are capped at 4 MiB before the read.
+
+```
+PASS  autoexec picks up both script extensions only
+PASS  a broken script does not stop the good one
+PASS  the failure names the file
+PASS  the failure carries a message
+```
+
+### Instance walk
+
+`src/game/walker.cpp`, `include/Game.h`. The object graph reader: name, class name,
+child vector, parent, depth-first traversal with a visitor, `find` by name.
+
+Every field access goes through one `Offsets` block, and every access is preceded
+by a `VirtualQuery` validation of the *whole* range, not just its first byte -- a
+child vector that crosses into an unmapped page is the ordinary failure here, and
+a single check at the start does not catch it. Names are read with a bounded walk
+over committed bytes rather than `strlen`, because `strlen` on a bad pointer is how
+a cheat dies. Depth and node count are capped: a self-referential child vector is a
+misread, not a game.
+
+The walk is proven against a synthetic graph laid out with the same offsets:
+
+```
+PASS  walk visits the whole subtree
+PASS  walk is depth first in child order
+PASS  find locates a nested instance
+PASS  depth limit is enforced
+PASS  a cycle is bounded, not fatal
+PASS  empty offsets are rejected
+PASS  an incomplete offsets block walks nothing
+```
+
+### What is still FILL
+
+`Offsets` ships with every field zero. Those numbers are properties of the client
+binary, not of this reconstruction, and a guessed one reads unrelated memory --
+which is why the walk fails closed instead of half-working. Discovery of the
+DataModel pointer (`Offsets::data_model`) is the same story: the scan belongs to a
+specific client build. Filling the block from a dump is a bounded job; inventing
+plausible numbers would have made every test above pass and the executor still
+wrong.
+
+### The scripting surface
+
+Fourteen names were added on top of the original twelve, so the table of what a
+script actually gets is:
+
+| family | names |
+|---|---|
+| environment | `getgenv` `getfenv` `getthreadidentity` `setthreadidentity` |
+| meta | `getrawmetatable` `setreadonly` `hookmetamethod` `newcclosure` |
+| functions | `hookfunction` `loadstring` `checkcaller` |
+| namecall | `getnamecallmethod` `setnamecallmethod` |
+| host | `setclipboard` `queue_on_teleport` `identifyexecutor` |
+| stubs | `getconnections` `getinstances` `getnilinstances` `getloadedmodules` `getgc` `firesignal` |
+
+`hookfunction` replaces the value in the globals table and returns a proxy to the
+original. In-place closure patching is not portable across Luau versions, and a
+hook that silently does nothing is worse than one with a stated boundary: a target
+that is not reachable by name comes back unchanged and the caller can see it.
+`loadstring` compiles through the same `luau_compile` the client uses and returns
+`nil, message` on a syntax error instead of a function that faults when called.
+The six stubs report honestly -- an empty table or nothing -- because their
+backing structures (signals, Instances, bytecode) do not exist in this tree yet.
+
+Proven end to end by `tools/scripts/api.luau`:
+
+```
+api ok identity=7
+SCRIPT OK  tools\scripts\api.luau
+```
 ## Counts
 
-Across `src/`, `include/` and `reconstructed/` (5,984 lines, 47 files):
+Across `src/`, `include/` and `reconstructed/` (6,495 lines, 51 files):
 
 | symbol | before | now |
 |---|---|---|

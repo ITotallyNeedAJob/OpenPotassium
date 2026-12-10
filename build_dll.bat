@@ -66,17 +66,17 @@ cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD /DCURL_STATICLIB %INC% /c src\n
 echo COMMS=%ERRORLEVEL%
 
 cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD %INC% /c ^
-  src\executor\registry.cpp src\executor\guard.cpp ^
+  src\executor\registry.cpp src\executor\autoexec.cpp src\executor\guard.cpp src\game\walker.cpp ^
   src\win\platform.cpp src\win\input.cpp src\win\hwid.cpp src\win\bootstrap.cpp ^
   src\render\drawing.cpp src\render\frame.cpp src\render\atlas.cpp src\render\hook.cpp src\crypto\session.cpp src\net\socket.cpp ^
   /Fo:%OUT%\ >> build\dll.log 2>&1
 echo UNITS=%ERRORLEVEL%
 
-rem Luau: VM plus Common is everything the reconstructed units reference. The
-rem AST, Compiler and Bytecode trees are not linked -- registry.cpp reaches the
-rem VM through lua.h only. Add them here if that ever changes.
+rem Luau: VM plus Common for execution, AST and Compiler for loadstring.
+rem registry.cpp calls luau_compile, which lives in the Compiler tree and
+rem parses through Ast -- linking VM alone leaves it unresolved.
 cl /nologo /std:c++20 /O2 /MD /EHsc /c %INC% /Fo:%LUAU_OUT%\ ^
-  %LUAU%\VM\src\*.cpp %LUAU%\Common\src\*.cpp >> build\dll.log 2>&1
+  %LUAU%\VM\src\*.cpp %LUAU%\Common\src\*.cpp %LUAU%\Ast\src\*.cpp %LUAU%\Compiler\src\*.cpp %LUAU%\Bytecode\src\*.cpp %LUAU%\Config\src\*.cpp >> build\dll.log 2>&1
 echo LUAU=%ERRORLEVEL%
 
 del /q build\Potassium.dll 2>nul
