@@ -171,6 +171,7 @@ build_selftest.bat   :: nine units + harness, links, runs
 build_dll.bat        :: the eleven payload units + Luau, into build\Potassium.dll
 
 reconstructed\build_stub.bat  :: generates payloads.cpp, links the manual loader
+build_hooktest.bat            :: installs the Present hook on a real chain (scratch, outside the repo)
 build_frameselftest.bat       :: WARP renderer, reads pixels back (scratch, outside the repo)
 ```
 

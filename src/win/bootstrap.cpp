@@ -9,8 +9,14 @@
 
 #include "ThreadBootstrap.h"
 
+#include "Hook.h"
+#include "Renderer.h"
+
 #include <windows.h>
 #include <shlobj.h>
+#include <tlhelp32.h>
+
+#include <cwchar>
 
 #include <cstdlib>
 #include <string>
@@ -101,6 +107,50 @@ bool ModuleBoot::install_paths() {
     return true;
 }
 
+namespace {
+
+// The client module, by name, from this process. The payload is mapped into the
+// client, so the image is already loaded by the time this runs; the wait exists
+// because a manual map can complete before the loader has published every
+// module, and asking too early is the one way to get a false negative.
+HMODULE find_client_module(const wchar_t* image) {
+    HMODULE module = ::GetModuleHandleW(image);
+    if (module != nullptr) return module;
+
+    // Fall back to a scan: the loader publishes some images by base address
+    // before the name table is complete, and GetModuleHandleW only consults the
+    // name table.
+    const HANDLE snapshot = ::CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32,
+                                                       ::GetCurrentProcessId());
+    if (snapshot == INVALID_HANDLE_VALUE) return nullptr;
+
+    MODULEENTRY32W entry = {};
+    entry.dwSize = sizeof(entry);
+    HMODULE found = nullptr;
+    for (BOOL more = ::Module32FirstW(snapshot, &entry); more != FALSE;
+         more = ::Module32NextW(snapshot, &entry)) {
+        if (_wcsicmp(entry.szModule, image) == 0) {
+            found = entry.hModule;
+            break;
+        }
+    }
+    ::CloseHandle(snapshot);
+    return found;
+}
+
+}  // namespace
+
+void ModuleBoot::await_client() {
+    const ULONGLONG started = ::GetTickCount64();
+    for (;;) {
+        client_ = find_client_module(client_image_);
+        if (client_ != nullptr) break;
+        if (::GetTickCount64() - started >= kClientWaitMs) break;
+        ::Sleep(50);
+    }
+    client_wait_ms_ = static_cast<std::size_t>(::GetTickCount64() - started);
+}
+
 bool ModuleBoot::start_worker() {
     worker_ = ::CreateThread(nullptr, 0, &engine_thread, this, 0, nullptr);
     return worker_ != nullptr;
@@ -124,6 +174,19 @@ bool ModuleBoot::attach(HMODULE module, LPVOID reserved) {
     // lpReserved is non-null on every attach that is not an explicit LoadLibrary
     // call; the engine wants the worker either way.
     (void)reserved;
+
+    // The overlay has a renderer and no caller; the Present hook is the caller.
+    // A failure here is not fatal: the injection path and the executor work
+    // without a frame, and a machine with no usable adapter simply has none.
+    // Before anything engine-side: the client either is here or the payload has
+    // been mapped somewhere it cannot work. This is bounded, so it never hangs
+    // the attach path.
+    await_client();
+
+    static render::FrameRenderer overlay;
+    std::string hook_error;
+    render::PresentHook::instance().install(&overlay, hook_error);
+
     if (!start_worker()) {
         ::RemoveVectoredExceptionHandler(handler_);
         handler_ = nullptr;

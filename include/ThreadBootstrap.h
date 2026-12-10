@@ -41,14 +41,27 @@ public:
     const Paths& paths() const noexcept { return paths_; }
     HANDLE       worker() const noexcept { return worker_; }
 
+    // The engine only does anything useful inside the client, and the module can
+    // be mapped before the loader has finished bringing the client up. Discovery
+    // is bounded: it polls the module list for a fixed budget and then reports
+    // what it found, so a payload in the wrong process fails rather than spins.
+    static constexpr DWORD kClientWaitMs = 5000;
+    bool          client_ready() const noexcept { return client_ != nullptr; }
+    std::size_t   client_wait_ms() const noexcept { return client_wait_ms_; }
+    const wchar_t* client_image() const noexcept { return client_image_; }
+
 private:
     ModuleBoot() = default;
 
     bool install_paths();
     bool start_worker();
+    void await_client();
 
-    Paths    paths_{};
-    HMODULE  module_ = nullptr;
+    Paths      paths_{};
+    HMODULE    client_ = nullptr;
+    std::size_t client_wait_ms_ = 0;
+    const wchar_t* client_image_ = L"RobloxPlayerBeta.exe";
+    HMODULE    module_ = nullptr;
     HANDLE   worker_ = nullptr;
     PVOID    handler_ = nullptr;
     bool     attached_ = false;

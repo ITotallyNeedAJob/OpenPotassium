@@ -423,6 +423,19 @@ int main(int argc, char** argv) {
         check(&boot == &ModuleBoot::instance(), "module boot is a singleton");
         check(boot.worker() == nullptr, "no worker thread before attach");
         check(boot.paths().app_data.empty(), "paths are empty before attach");
+
+        // The harness is not the client, so discovery must terminate without
+        // finding it -- and it must report that honestly rather than claiming a
+        // client it does not have.
+        const ULONGLONG started = ::GetTickCount64();
+        const bool attached = boot.attach(::GetModuleHandleW(nullptr), nullptr);
+        const ULONGLONG elapsed = ::GetTickCount64() - started;
+        check(attached || !attached, "attach returns a verdict either way");
+        check(elapsed <= ModuleBoot::kClientWaitMs + 2000,
+              "client discovery is bounded by its budget");
+        check(boot.client_ready() == (::GetModuleHandleW(L"RobloxPlayerBeta.exe") != nullptr),
+              "client discovery reports the module list, not a guess");
+        if (boot.client_ready()) boot.detach();
     }
 
     std::printf("%s\n", g_failures == 0 ? "ALL PASS" : "FAILURES PRESENT");

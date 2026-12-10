@@ -63,6 +63,41 @@ FrameRenderer::Vertex vertex(float x, float y, Color4 c) {
     return FrameRenderer::Vertex{x, y, c.r, c.g, c.b, c.a, 0.0f, 0.0f};
 }
 
+FrameRenderer::Vertex textured(float x, float y, float u, float v, Color4 c) {
+    return FrameRenderer::Vertex{x, y, c.r, c.g, c.b, c.a, u, v};
+}
+
+void push_textured_quad(std::vector<FrameRenderer::Vertex>& out, float x0, float y0, float x1,
+                        float y1, float u0, float v0, float u1, float v1, Color4 color) {
+    out.push_back(textured(x0, y0, u0, v0, color));
+    out.push_back(textured(x1, y0, u1, v0, color));
+    out.push_back(textured(x1, y1, u1, v1, color));
+    out.push_back(textured(x0, y0, u0, v0, color));
+    out.push_back(textured(x1, y1, u1, v1, color));
+    out.push_back(textured(x0, y1, u0, v1, color));
+}
+
+// Glyph quads come out of the atlas cell by cell. The atlas is baked at one size
+// and scaled here, so a script asking for anything from 8 to 200 draws the same
+// texture with a different pen scale.
+void push_text(std::vector<FrameRenderer::Vertex>& out, const GlyphAtlas& atlas,
+               const std::string& text, Vec2 position, float size, bool centered,
+               Color4 color) {
+    const float scale = size > 0.0f ? size / atlas.base_size() : 1.0f;
+    const float line = atlas.line_height() * scale;
+    float pen = position.x;
+    if (centered) pen -= atlas.measure(text, size) * 0.5f;
+
+    for (const char glyph : text) {
+        const GlyphAtlas::Glyph& cell = atlas.glyph(glyph);
+        if (cell.advance <= 0.0f) continue;
+        push_textured_quad(out, pen, position.y, pen + cell.advance * scale,
+
+                           position.y + line, cell.u0, cell.v0, cell.u1, cell.v1, color);
+        pen += cell.advance * scale;
+    }
+}
+
 void push_triangle(std::vector<FrameRenderer::Vertex>& out, float ax, float ay, float bx,
                    float by, float cx, float cy, Color4 color) {
     out.push_back(vertex(ax, ay, color));
@@ -148,11 +183,23 @@ void push_rect(std::vector<FrameRenderer::Vertex>& out, Vec2 origin, Vec2 size, 
     push_line(out, d, a, thickness, color);
 }
 
-// One object to triangles. Returns false for the three families that need a
-// glyph atlas or an image decoder; those are counted as skipped rather than
-// silently dropped.
-bool emit_object(DrawingAPI::BaseType* object, std::vector<FrameRenderer::Vertex>& out) {
+struct EmitContext {
+    std::vector<FrameRenderer::Vertex>& out;
+    const GlyphAtlas&                   atlas;
+    ImageCache&                         images;
+    ID3D11Device*                       device = nullptr;
+    ID3D11ShaderResourceView*           white = nullptr;
+    ID3D11ShaderResourceView*           texture = nullptr;  // out: which texture the run needs
+    std::size_t*                        text_count = nullptr;
+    std::size_t*                        image_count = nullptr;
+};
+
+// One object to triangles. Returns false when the object produced no geometry,
+// which now includes a TextType with an empty string rather than a whole family.
+bool emit_object(DrawingAPI::BaseType* object, EmitContext& emit) {
     if (object == nullptr) return false;
+    std::vector<FrameRenderer::Vertex>& out = emit.out;
+    emit.texture = emit.white;
     const Color4 color = object->color();
     const float thickness = object->thickness();
 
@@ -197,6 +244,46 @@ bool emit_object(DrawingAPI::BaseType* object, std::vector<FrameRenderer::Vertex
         }
         return true;
     }
+    if (auto* text = dynamic_cast<DrawingAPI::TextType*>(object)) {
+        if (text->text.empty() || !emit.atlas.ready()) return false;
+        emit.texture = emit.atlas.view();
+        if (emit.text_count != nullptr) *emit.text_count += 1;
+
+        // Shadow and outline are drawn as offset copies underneath, which is
+        // how the original overlay produced them -- there is no second program.
+        const float scale = text->size / emit.atlas.base_size();
+        if (text->shadow) {
+            Color4 shadow{0.0f, 0.0f, 0.0f, color.a};
+            push_text(out, emit.atlas, text->text,
+                      Vec2{text->position.x + scale, text->position.y + scale}, text->size,
+                      text->center, shadow);
+        }
+        if (text->outline) {
+            const float step = (std::max)(1.0f, scale);
+            const Vec2 offsets[4] = {{-step, 0.0f}, {step, 0.0f}, {0.0f, -step}, {0.0f, step}};
+            for (const Vec2& offset : offsets) {
+                push_text(out, emit.atlas, text->text,
+                          Vec2{text->position.x + offset.x, text->position.y + offset.y},
+                          text->size, text->center, text->outline_color);
+            }
+        }
+        push_text(out, emit.atlas, text->text, text->position, text->size, text->center, color);
+        return true;
+    }
+    if (auto* image = dynamic_cast<DrawingAPI::ImageType*>(object)) {
+        if (image->data.empty() || image->size.x == 0.0f || image->size.y == 0.0f) return false;
+        std::string decode_error;
+        ID3D11ShaderResourceView* texture =
+            emit.images.get(emit.device, image->data, decode_error);
+        if (texture == nullptr) return false;
+        emit.texture = texture;
+        if (emit.image_count != nullptr) *emit.image_count += 1;
+        push_textured_quad(out, image->position.x, image->position.y,
+                           image->position.x + image->size.x,
+                           image->position.y + image->size.y, 0.0f, 0.0f, 1.0f, 1.0f,
+                           color);
+        return true;
+    }
     return false;
 }
 
@@ -213,6 +300,9 @@ void safe_release(T*& pointer) {
 FrameRenderer::~FrameRenderer() { shutdown(); }
 
 void FrameRenderer::release_device_objects() {
+    runs_.clear();
+    images_.release();
+    atlas_.release();
     safe_release(vs_);
     safe_release(ps_);
     safe_release(layout_);
@@ -394,6 +484,11 @@ bool FrameRenderer::initialize(ID3D11Device* device, std::string& error) {
         release_device_objects();
         return false;
     }
+
+    // A missing atlas is not a missing pipeline: shapes still draw, text is
+    // counted as skipped. GDI can fail for reasons a D3D11 device cannot.
+    std::string atlas_error;
+    if (!atlas_.build(device, "Segoe UI", atlas_error)) atlas_.release();
     stats_ = Stats{};
     return true;
 }
@@ -415,14 +510,30 @@ void FrameRenderer::render(ID3D11DeviceContext* context, ID3D11RenderTargetView*
                      });
 
     staging_.clear();
+    runs_.clear();
+    EmitContext emit{staging_, atlas_, images_};
+    emit.device = device_;
+    emit.white = white_;
+    emit.text_count = &stats_.text;
+    emit.image_count = &stats_.images;
+
     for (DrawingAPI::BaseType* object : objects) {
         if (object == nullptr || !object->visible()) continue;
         const std::size_t before = staging_.size();
-        if (!emit_object(object, staging_)) {
+        if (!emit_object(object, emit) || staging_.size() == before) {
+            // A run that started for this object would leave nothing to draw, so
+            // the staging cursor is restored before the batch is cut.
+            staging_.resize(before);
             stats_.skipped += 1;
             continue;
         }
-        if (staging_.size() != before) stats_.submitted += 1;
+        stats_.submitted += 1;
+        const std::size_t added = staging_.size() - before;
+        if (!runs_.empty() && runs_.back().texture == emit.texture) {
+            runs_.back().count += added;
+        } else {
+            runs_.push_back(Run{emit.texture, before, added});
+        }
     }
     stats_.vertices = staging_.size();
     if (staging_.empty()) return;
@@ -458,7 +569,6 @@ void FrameRenderer::render(ID3D11DeviceContext* context, ID3D11RenderTargetView*
     context->VSSetConstantBuffers(0, 1, &constants_);
     context->PSSetShader(ps_, nullptr, 0);
     context->PSSetConstantBuffers(0, 1, &constants_);
-    context->PSSetShaderResources(0, 1, &white_);
     context->PSSetSamplers(0, 1, &sampler_);
     context->OMSetBlendState(blend_, nullptr, 0xFFFFFFFFu);
     context->OMSetDepthStencilState(depth_, 0);
@@ -467,8 +577,14 @@ void FrameRenderer::render(ID3D11DeviceContext* context, ID3D11RenderTargetView*
 
     const D3D11_VIEWPORT viewport = {0.0f, 0.0f, width, height, 0.0f, 1.0f};
     context->RSSetViewports(1, &viewport);
-    context->Draw(static_cast<UINT>(staging_.size()), 0);
-    stats_.draw_issued = true;
+
+    for (const Run& run : runs_) {
+        ID3D11ShaderResourceView* texture = run.texture != nullptr ? run.texture : white_;
+        context->PSSetShaderResources(0, 1, &texture);
+        context->Draw(static_cast<UINT>(run.count), static_cast<UINT>(run.first));
+        stats_.draws += 1;
+    }
+    stats_.draw_issued = !runs_.empty();
 }
 
 }  // namespace potassium::render

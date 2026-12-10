@@ -1,5 +1,5 @@
 @echo off
-rem Builds build\Potassium.dll from the eleven payload units plus Luau.
+rem Builds build\Potassium.dll from the thirteen payload units plus Luau.
 rem
 rem Self-contained: it compiles Luau into its own object directory, so it does
 rem not depend on a previous build_selftest.bat run. The previous version did,
@@ -68,7 +68,7 @@ echo COMMS=%ERRORLEVEL%
 cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD %INC% /c ^
   src\executor\registry.cpp src\executor\guard.cpp ^
   src\win\platform.cpp src\win\input.cpp src\win\hwid.cpp src\win\bootstrap.cpp ^
-  src\render\drawing.cpp src\render\frame.cpp src\crypto\session.cpp src\net\socket.cpp ^
+  src\render\drawing.cpp src\render\frame.cpp src\render\atlas.cpp src\render\hook.cpp src\crypto\session.cpp src\net\socket.cpp ^
   /Fo:%OUT%\ >> build\dll.log 2>&1
 echo UNITS=%ERRORLEVEL%
 
@@ -86,7 +86,7 @@ link /nologo /DLL /OUT:build\Potassium.dll /IMPLIB:build\Potassium.lib ^
   third_party\ixwebsocket\build-win\ixwebsocket.lib ^
   user32.lib shell32.lib advapi32.lib ole32.lib psapi.lib ws2_32.lib ^
   crypt32.lib bcrypt.lib secur32.lib iphlpapi.lib normaliz.lib wldap32.lib ^
-  d3d11.lib d3dcompiler.lib dxgi.lib dxguid.lib >> build\dll.log 2>&1
+  d3d11.lib d3dcompiler.lib dxgi.lib dxguid.lib windowscodecs.lib gdi32.lib >> build\dll.log 2>&1
 echo DLL=%ERRORLEVEL%
 
 if exist build\Potassium.dll (

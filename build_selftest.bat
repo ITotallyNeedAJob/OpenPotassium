@@ -43,5 +43,5 @@ echo BYTECODE=%ERRORLEVEL%
 cl /nologo /std:c++20 /O2 /MD /EHsc /c %INC% /Fo:build\selftest\ %LUAU%\Common\src\StringUtils.cpp %LUAU%\Common\src\TimeTrace.cpp >> build\compiler.log 2>&1
 echo COMMON=%ERRORLEVEL%
 
-cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD %INC% src\executor\registry.cpp src\executor\guard.cpp src\win\platform.cpp src\win\input.cpp src\win\hwid.cpp src\win\bootstrap.cpp src\win\attach.cpp src\render\drawing.cpp src\crypto\session.cpp tools\selftest\main.cpp /Fo:build\selftest\ /Fe:build\selftest.exe build\selftest\*.obj build\selftest\vm\*.obj user32.lib shell32.lib advapi32.lib ole32.lib d3d11.lib d3dcompiler.lib dxgi.lib dxguid.lib psapi.lib > build\link.log 2>&1
+cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD %INC% src\executor\registry.cpp src\executor\guard.cpp src\win\platform.cpp src\win\input.cpp src\win\hwid.cpp src\win\bootstrap.cpp src\win\attach.cpp src\render\drawing.cpp src\render\frame.cpp src\render\atlas.cpp src\render\hook.cpp src\crypto\session.cpp tools\selftest\main.cpp /Fo:build\selftest\ /Fe:build\selftest.exe build\selftest\*.obj build\selftest\vm\*.obj user32.lib shell32.lib advapi32.lib ole32.lib d3d11.lib d3dcompiler.lib dxgi.lib dxguid.lib windowscodecs.lib gdi32.lib psapi.lib > build\link.log 2>&1
 echo LINK=%ERRORLEVEL%

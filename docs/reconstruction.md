@@ -132,9 +132,83 @@ Common trees but not the VM, Ast or Compiler trees, so `lua_close`, `lua_newthre
 and `luau_compile` were undefined at link time and the harness had not been built in
 a while. `build_dll.bat` now also compiles `src\render\frame.cpp`.
 
+
+## 5. The Present hook
+
+`src/render/hook.cpp`. The renderer had no caller: nothing in the recovered tree
+ever installed a swap-chain hook, so a frame could only be produced by a harness.
+
+The hook patches the shared `IDXGISwapChain` vtable (slot 8) rather than writing a
+detour over `Present`'s prologue. One `VirtualProtect` + one pointer write covers
+every chain in the process, needs no instruction length decoding, and is trivial to
+restore -- a jump-trampoline detour needs the first instruction copied and the
+relative displacement fixed up, which is where most hand-rolled hooks break on a
+Windows update. A throwaway 8x8 chain on a hidden window supplies the vtable
+address; it is filtered out by pointer so it can never render into itself.
+
+The first real `Present` lazily initializes the renderer against the client's own
+device, resolves the current back-buffer index (`IDXGISwapChain3` when available,
+index 0 otherwise), and caches one render-target view per index.
+
+Proof -- `tools/selftest/hook_selftest.cpp`, real swap chain, real window:
+
+```
+install=1
+present 0: hresult=0x00000000
+present 1: hresult=0x00000000
+frames=2 objects=1 submitted=1 draws=1 vertices=6
+RESULT=PASS
+```
+
+## 6. Text and images
+
+`src/render/atlas.cpp`, `include/Text.h`. The glyph atlas and the image decoder
+were not in the recovered image -- no texture creation for either exists anywhere in
+it -- so both are rebuilt on system components rather than reimplemented:
+
+* `GlyphAtlas` bakes ASCII 32-126 with GDI into one 768x288 atlas at 32 px, turns
+  luminance into alpha, and uploads a `B8G8R8A8` immutable texture. Advances come
+  from `GetTextExtentPoint32A`, so kerning is the font's, not a guess.
+* `ImageCache` decodes PNG/JPEG/BMP through WIC into `32bppPBGRA`, uploads per
+  image, and keeps 64 with least-recently-used eviction so a script that generates
+  an image per frame cannot grow it without bound.
+* `FrameRenderer::render` now cuts the vertex stream into runs, one per texture
+  change, and issues one `Draw` per run. Three passes (shapes, text, images) would
+  have broken the z index; a run is only cut where the texture actually changes.
+
+`TextType` supports `center`, `shadow` and `outline` by offset copies, which is how
+the original overlay produced them -- there is no second program for it.
+
+Proof, same harness, second frame on the same target:
+
+```
+text: lit=213 objects=1 image=1 draws=2 pixel=0,0,255
+RESULT=PASS
+```
+
+213 lit pixels for "HI" at 40 px, and the decoded 2x2 blue BMP landing at 0,0,255.
+
+## 7. Client discovery
+
+`ModuleBoot::await_client()` polls the module list for the client image, bounded at
+5 s, and records how long it took. It is called from `attach()` before the worker
+starts, so an engine that wakes up in the wrong process fails instead of running
+against nothing. `GetModuleHandleW` is tried first; the toolhelp scan covers the
+window where a manually mapped image is published by base address before the name
+table is complete.
+
+## Correction: the table at 0x14157B038
+
+Earlier notes called this a 160-byte encrypted data table with a consumer at
+`0x140388000`. That is wrong on both counts. The bytes live in `.U[`
+(`0x1408B9000`-`0x1416B7000`), which is the packer's ciphertext pool, not a data
+section: what is stored there is the stub's encrypted payload material, and the
+slice at that address decodes to machine code, not to a table of values. There is
+nothing there to decrypt into configuration. The internal claim is corrected rather
+than carried forward.
 ## Counts
 
-Across `src/`, `include/` and `reconstructed/` (5,205 lines, 43 files):
+Across `src/`, `include/` and `reconstructed/` (5,984 lines, 47 files):
 
 | symbol | before | now |
 |---|---|---|
@@ -146,8 +220,9 @@ Across `src/`, `include/` and `reconstructed/` (5,205 lines, 43 files):
 | `VirtualAllocEx` | 0 | 6 |
 | `WriteProcessMemory` | 0 | 6 |
 | `NtCreateThreadEx` | 0 | 1 |
-| `RobloxPlayerBeta` | 0 | 1 |
+| `RobloxPlayerBeta` | 0 | 3 |
+| `Present` (hook, not a string) | 0 | 1 install site |
 | `DrawIndexed` | 0 | 0 |
 
 `DrawIndexed` stays at zero on purpose: there is no index buffer in the recovered
-draw path, so the renderer submits an unindexed triangle list.
+draw path, so the renderer submits unindexed triangle lists.
