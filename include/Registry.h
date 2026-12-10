@@ -55,6 +55,11 @@ public:
     // exercised without a client attached.
     bool set_clipboard(const char* text, std::size_t length) const;
 
+    // Installs the instance layer once the client's DataModel has been resolved.
+    // Safe to call before a state exists: the api is stored and used when the
+    // globals are next installed.
+    void attach_instances(std::unique_ptr<game::InstanceApi> api);
+
     void queue_teleport_script(std::string script);
     [[nodiscard]] const std::vector<std::string>& teleport_queue() const noexcept {
         return teleport_queue_;

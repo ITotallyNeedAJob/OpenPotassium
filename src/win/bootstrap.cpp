@@ -20,9 +20,12 @@
 
 #include <cstdlib>
 #include <filesystem>
+#include <memory>
 #include <string>
 
 #include "Autoexec.h"
+#include "Game.h"
+#include "GameApi.h"
 #include "Registry.h"
 
 namespace potassium {
@@ -186,6 +189,18 @@ bool ModuleBoot::attach(HMODULE module, LPVOID reserved) {
     // been mapped somewhere it cannot work. This is bounded, so it never hangs
     // the attach path.
     await_client();
+
+    // The instance layer: resolve the live DataModel from the client image before
+    // any script runs, so autoexec sees a `game` that works. A mismatch between the
+    // published offsets and the client on disk resolves to nothing, and the api
+    // stays unready rather than reading through a wrong offset.
+    if (const void* client = client_image()) {
+        const game::Offsets offsets;
+        if (const void* data_model = game::resolve_data_model(client, offsets)) {
+            executor::Registry::instance().attach_instances(
+                std::make_unique<game::InstanceApi>(game::Walker(offsets), data_model));
+        }
+    }
 
     static render::FrameRenderer overlay;
     std::string hook_error;

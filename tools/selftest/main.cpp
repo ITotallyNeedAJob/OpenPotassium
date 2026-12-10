@@ -445,147 +445,156 @@ int main(int argc, char** argv) {
 
     // ---- instance walk ------------------------------------------------------
     //
-    // A synthetic graph laid out with the same offsets the client uses. The
-    // point is that the walk logic -- bounds, depth, cycle safety, name reads --
-    // is proven independent of whether the offsets are filled.
+    // The graph is laid out exactly as a client Instance is: an MSVC std::string
+    // at 0x00, the class descriptor pointer at 0x18 pointing at another struct
+    // whose own 0x08 holds the class name, parent at 0x60, child vector at 0x70.
+    // Building it any other way would test the test instead of the reader.
     {
         using namespace potassium::game;
-        struct FakeInstance {
-            std::uint8_t  head[0x20];
-            const char*   name;
-            std::uint8_t  gap[0x18];
-            const void**  children_begin;
-            const void**  children_end;
+
+        struct Node {
+            std::vector<std::uint8_t> bytes = std::vector<std::uint8_t>(0x100, 0);
+            std::vector<std::uint8_t> descriptor = std::vector<std::uint8_t>(0x40, 0);
+            std::vector<const void*> kids;
+
+            // The name field is a reference: 0x00 holds a pointer to the string, and
+            // the string object itself is stored beside the node.
+            std::vector<std::uint8_t> name_storage = std::vector<std::uint8_t>(0x40, 0);
+            void set_name(const std::string& text) {
+                new (name_storage.data()) std::string(text);
+                write_ptr(0x00, name_storage.data());
+            }
+            void set_class(const std::string& text) {
+                new (descriptor.data() + 0x08) std::string(text);
+                write_ptr(0x18, descriptor.data());
+            }
+            void set_parent(void* parent) { write_ptr(0x60, parent); }
+            void set_children(const std::vector<const void*>& list) {
+                kids = list;
+                write_ptr(0x70, kids.empty() ? nullptr : const_cast<const void**>(kids.data()));
+                write_ptr(0x78, kids.empty() ? nullptr
+                                             : const_cast<const void**>(kids.data() + kids.size()));
+            }
+            void write_ptr(std::uint32_t offset, void* value) {
+                std::memcpy(bytes.data() + offset, &value, sizeof(value));
+            }
+            void* get() { return bytes.data(); }
         };
-        static_assert(offsetof(FakeInstance, name) == 0x20, "name offset");
-        static_assert(offsetof(FakeInstance, children_begin) == 0x40, "children offset");
 
-        FakeInstance workspace = {};
-        workspace.name = "Workspace";
-        FakeInstance baseplate = {};
-        baseplate.name = "Baseplate";
-        FakeInstance part = {};
-        part.name = "Part";
+        Node data, workspace, part;
+        data.set_name("Game");
+        data.set_class("DataModel");
+        workspace.set_name("Workspace");
+        workspace.set_class("Workspace");
+        workspace.set_parent(data.get());
+        part.set_name("Part");
+        part.set_class("Part");
+        part.set_parent(workspace.get());
+        data.set_children({workspace.get()});
+        workspace.set_children({part.get()});
 
-        const void* workspace_kids[] = {&baseplate};
-        const void* baseplate_kids[] = {&part};
-        workspace.children_begin = workspace_kids;
-        workspace.children_end = workspace_kids + 1;
-        baseplate.children_begin = baseplate_kids;
-        baseplate.children_end = baseplate_kids + 1;
-
-        Offsets offsets;
-        offsets.name = 0x20;
-        offsets.children_begin = 0x40;
-        offsets.children_end = 0x48;
-
+        Offsets offsets;  // the published client dump, not test values
         Walker walker(offsets);
-        check(walker.valid(), "walker validates a complete offsets block");
+        check(walker.valid(), "walker accepts the published offsets");
 
         std::string label;
-        check(walker.name(&workspace, label) && label == "Workspace", "walker reads a name");
+        check(walker.name(workspace.get(), label) && label == "Workspace",
+              "walker reads an inline std::string name");
+        check(walker.class_name(part.get(), label) && label == "Part",
+              "walker reads the class name through its descriptor");
+        check(walker.parent(part.get()) == workspace.get(), "walker reads the parent");
 
-        std::vector<const void*> kids;
-        check(walker.children(&workspace, kids) && kids.size() == 1,
-              "walker reads the child vector");
+        // A long name lives on the heap, which takes the other branch of the
+        // std::string read. Both paths are exercised or neither is trusted.
+        Node long_name;
+        const std::string long_text(120, 'x');
+        long_name.set_name(long_text);
+        long_name.set_class("Model");
+        check(walker.name(long_name.get(), label) && label == long_text,
+              "walker reads a heap-allocated name");
 
-        std::vector<std::string> visited_names;
-        const std::size_t count = walker.walk(&workspace, [&](const void*, const std::string& text,
-                                                                std::size_t) {
-            visited_names.push_back(text);
-            return true;
-        });
+        std::vector<std::string> seen;
+        const std::size_t count = walker.walk(data.get(),
+                                              [&](const void*, const std::string& text, std::size_t) {
+                                                  seen.push_back(text);
+                                                  return true;
+                                              });
         check(count == 3, "walk visits the whole subtree");
-        check(visited_names.size() == 3 && visited_names[0] == "Workspace" &&
-                  visited_names[1] == "Baseplate" && visited_names[2] == "Part",
+        check(seen.size() == 3 && seen[0] == "Game" && seen[1] == "Workspace" &&
+                  seen[2] == "Part",
               "walk is depth first in child order");
-        check(walker.find(&workspace, "Part") == &part, "find locates a nested instance");
+        check(walker.find(data.get(), "Part") == part.get(), "find locates a nested instance");
 
-        // Depth ceiling: a three-deep graph walked with max_depth 1 must stop.
         Limits shallow;
         shallow.max_depth = 1;
         Walker limited(offsets, shallow);
-        check(limited.walk(&workspace, [](const void*, const std::string&, std::size_t) { return true; }) == 2,
+        check(limited.walk(data.get(), [](const void*, const std::string&, std::size_t) { return true; }) == 2,
               "depth limit is enforced");
 
-        // A cycle: Baseplate's child is Workspace again.
-        const void* cyclic[] = {&workspace};
-        baseplate.children_begin = cyclic;
-        baseplate.children_end = cyclic + 1;
-        // 'small' is a windows.h macro; the local cannot be called that.
+        workspace.set_children({data.get()});  // a cycle
         Limits tiny;
         tiny.max_nodes = 32;
         tiny.max_depth = 64;
         Walker bounded(offsets, tiny);
-        const std::size_t seen = bounded.walk(&workspace,
-                                              [](const void*, const std::string&, std::size_t) { return true; });
-        check(seen > 0 && seen <= tiny.max_nodes, "a cycle is bounded, not fatal");
+        const std::size_t bounded_count =
+            bounded.walk(data.get(), [](const void*, const std::string&, std::size_t) { return true; });
+        check(bounded_count > 0 && bounded_count <= tiny.max_nodes, "a cycle is bounded, not fatal");
+        workspace.set_children({part.get()});
 
-        // Offsets that are not filled must not walk at all.
-        Walker empty(Offsets{});
-        check(!empty.valid(), "empty offsets are rejected");
-        check(empty.walk(&workspace, [](const void*, const std::string&, std::size_t) { return true; }) == 0,
+        Offsets empty;
+        empty.children_begin = 0;
+        empty.children_end = 0;
+        Walker blind(empty);
+        check(!blind.valid(), "empty offsets are rejected");
+        check(blind.walk(data.get(), [](const void*, const std::string&, std::size_t) { return true; }) == 0,
               "an incomplete offsets block walks nothing");
-    }
 
-    // ---- instance api -------------------------------------------------------
-    //
-    // Same synthetic graph, now through the layer the recovered script calls.
-    {
-        using namespace potassium::game;
-        struct FakeInstance {
-            std::uint8_t  head[0x20];
-            const char*   name;
-            const char*   class_name;
-            std::uint8_t  gap[0x10];
-            const void**  children_begin;
-            const void**  children_end;
-            const void*   parent;
-        };
-        static_assert(offsetof(FakeInstance, children_begin) == 0x40, "children offset");
+        // ---- instance api over the same graph --------------------------------
+        InstanceApi api(walker, data.get());
+        check(api.ready(), "instance api is ready with the published offsets");
+        check(api.find_service("Workspace") == workspace.get(), "FindService walks the data model");
+        check(api.is_a(part.get(), "Part"), "IsA matches the class name");
+        check(!api.is_a(part.get(), "Workspace"), "IsA rejects a different class");
+        check(api.get_children(workspace.get()).size() == 1, "GetChildren returns the children");
+        check(api.get_descendants(data.get()).size() == 2, "GetDescendants returns the subtree");
+        check(api.is_descendant_of(part.get(), data.get()), "IsDescendantOf walks parents");
+        check(!api.is_descendant_of(data.get(), part.get()), "IsDescendantOf is directional");
+        check(api.name_of(part.get()) == "Part", "name reads through the api");
+        check(api.parent_of(part.get()) == workspace.get(), "parent reads through the api");
 
-        FakeInstance data = {};
-        data.name = "Game";
-        data.class_name = "DataModel";
-        FakeInstance workspace = {};
-        workspace.name = "Workspace";
-        workspace.class_name = "Workspace";
-        workspace.parent = &data;
-        FakeInstance part = {};
-        part.name = "Part";
-        part.class_name = "Part";
-        part.parent = &workspace;
+        Offsets unready_offsets;
+        unready_offsets.children_begin = 0;
+        unready_offsets.children_end = 0;
+        InstanceApi unready(Walker(unready_offsets), nullptr);
+        check(!unready.ready(), "instance api is not ready without a data model");
+        check(unready.find_service("Workspace") == nullptr, "an unready api finds no services");
+        check(unready.get_children(nullptr).empty(), "an unready api returns nothing");
 
-        const void* data_kids[] = {&workspace};
-        const void* workspace_kids[] = {&part};
-        data.children_begin = data_kids;
-        data.children_end = data_kids + 1;
-        workspace.children_begin = workspace_kids;
-        workspace.children_end = workspace_kids + 1;
+        // ---- data model resolution -------------------------------------------
+        //
+        // FakeDataModel is a static pointer in the client image, and the real one
+        // is a field inside it. Small numbers here so the test does not need an
+        // 160 MB client: the chain is what is under test, not the address.
+        {
+            std::vector<std::uint8_t> client(0x100, 0);
+            std::vector<std::uint8_t> fake(0x100, 0);
+            void* fake_pointer = fake.data();
+            std::memcpy(client.data() + 0x10, &fake_pointer, sizeof(fake_pointer));
+            void* real_pointer = data.get();
+            std::memcpy(fake.data() + 0x20, &real_pointer, sizeof(real_pointer));
 
-        Offsets offsets;
-        offsets.name = 0x20;
-        offsets.class_name = 0x28;
-        offsets.children_begin = 0x40;
-        offsets.children_end = 0x48;
-        offsets.parent = 0x50;
+            Offsets chained;
+            chained.fake_data_model = 0x10;
+            chained.real_data_model = 0x20;
+            check(resolve_data_model(client.data(), chained) == data.get(),
+                  "the data model resolves through the fake pointer");
 
-        InstanceApi instance_api(Walker(offsets), &data);
-        check(instance_api.ready(), "instance api is ready with a complete offsets block");
-        check(instance_api.find_service("Workspace") == &workspace, "FindService walks the data model");
-        check(instance_api.is_a(&part, "Part"), "IsA matches the class name");
-        check(!instance_api.is_a(&part, "Workspace"), "IsA rejects a different class");
-        check(instance_api.get_children(&workspace).size() == 1, "GetChildren returns the children");
-        check(instance_api.get_descendants(&data).size() == 2, "GetDescendants returns the subtree");
-        check(instance_api.is_descendant_of(&part, &data), "IsDescendantOf walks parents");
-        check(!instance_api.is_descendant_of(&data, &part), "IsDescendantOf is directional");
-        check(instance_api.name_of(&part) == "Part", "name reads through the api");
-        check(instance_api.parent_of(&part) == &workspace, "parent reads through the api");
-
-        InstanceApi blind(Walker(Offsets{}), nullptr);
-        check(!blind.ready(), "instance api is not ready with empty offsets");
-        check(blind.find_service("Workspace") == nullptr, "an unready api finds no services");
-        check(blind.get_children(nullptr).empty(), "an unready api returns nothing");
+            std::vector<std::uint8_t> blank(0x100, 0);
+            check(resolve_data_model(blank.data(), chained) == nullptr,
+                  "an unset fake pointer resolves to nothing, not a fault");
+            check(resolve_data_model(nullptr, chained) == nullptr,
+                  "a null module base resolves to nothing");
+        }
     }
 
     // ---- autoexec -----------------------------------------------------------

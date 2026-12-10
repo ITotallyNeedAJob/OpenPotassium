@@ -458,6 +458,19 @@ void Registry::bind_shared_globals(lua_State* L) {
     lua_rawseti(L, LUA_REGISTRYINDEX, LUA_GLOBALSINDEX);
 }
 
+void Registry::attach_instances(std::unique_ptr<game::InstanceApi> api) {
+    instance_api_ = std::move(api);
+
+    // Too early: there is no state to write into yet, and bind_shared_globals will
+    // pick the api up when the state is created.
+    lua_State* state = host();
+    if (state == nullptr || shared_globals_ref_ == kNoRef) return;
+
+    lua_rawgeti(state, LUA_REGISTRYINDEX, shared_globals_ref_);
+    game::install_instance_api(state, instance_api_.get(), -1);
+    lua_pop(state, 1);
+}
+
 // Writes the API into the table on top of the stack.
 void Registry::install_api_into(lua_State* L, int table_index) {
     const int top = lua_gettop(L);

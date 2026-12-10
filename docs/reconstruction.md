@@ -340,6 +340,35 @@ PASS  IsDescendantOf is directional
 PASS  instance api is not ready with empty offsets
 PASS  an unready api returns nothing
 ```
+
+### The offsets are not FILL any more
+
+The instance fields come from the published Windows dump for the exact client
+build, not from a guess: **version-70bb79661b974de9 / 0.750.0.7502041**, tier
+verified (`https://www.rbxoffsets.com/api/v1/windows/offsets/latest`).
+
+```
+Instance::Name              0x00    reference to the string (descriptor sits at 0x18)
+Instance::Parent            0x60
+Instance::ChildrenStart     0x70    vector begin; end at +0x08 inside it
+Instance::ClassDescriptor   0x18    pointer
+ClassDescriptor::ClassName  0x08    MSVC std::string
+FakeDataModel::Pointer      0x9B1EF88   RVA, then RealDataModel 0x1F8
+```
+
+Three details the numbers forced, which the earlier reconstruction had wrong:
+
+1. **Names are not a plain pointer, and not an inline std::string.** A 32-byte
+   `std::string` at 0x00 would run into the descriptor pointer at 0x18, so the
+   field is a reference to the string object. `StringKind::RefString` reads it.
+2. **Children are one vector, not two pointers.** `ChildrenEnd` is `+0x08` inside
+   the vector that starts at 0x70; taken as an absolute field it reads garbage.
+3. **A leaf has a null begin.** That is not a read failure and must not be
+   reported as one, or every object without children looks corrupt.
+
+The DataModel resolves at attach time, before autoexec runs, so the first user
+script already sees a working `game`. A build mismatch resolves to nothing and the
+api stays unready -- it does not read through a wrong offset and present nonsense.
 ## Counts
 
 Across `src/`, `include/` and `reconstructed/` (6,495 lines, 51 files):

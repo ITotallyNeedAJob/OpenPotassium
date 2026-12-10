@@ -2,13 +2,15 @@
 
 #include <windows.h>
 
+#include <cstring>
+
 namespace potassium::game {
 namespace {
 
 template <typename T>
-bool load(const void* instance, std::uint32_t offset, T& out) {
-    if (instance == nullptr) return false;
-    const auto* address = static_cast<const std::uint8_t*>(instance) + offset;
+bool load(const void* base, std::uint32_t offset, T& out) {
+    if (base == nullptr) return false;
+    const auto* address = static_cast<const std::uint8_t*>(base) + offset;
     if (!readable(address, sizeof(T))) return false;
     out = *reinterpret_cast<const T*>(address);
     return true;
@@ -27,8 +29,7 @@ bool readable(const void* address, std::size_t bytes) {
         if (info.State != MEM_COMMIT) return false;
         if ((info.Protect & (PAGE_NOACCESS | PAGE_GUARD)) != 0) return false;
 
-        // Distance to the end of this region, so a range that crosses a page
-        // boundary is validated on both sides rather than only at its start.
+        // A range that crosses a page boundary must be validated on both sides.
         const auto* region_end = static_cast<const std::uint8_t*>(info.BaseAddress) + info.RegionSize;
         const std::size_t span = static_cast<std::size_t>(region_end - cursor);
         if (span >= remaining) return true;
@@ -38,32 +39,52 @@ bool readable(const void* address, std::size_t bytes) {
     return true;
 }
 
-Walker::Walker(Offsets offsets, Limits limits) : offsets_(offsets), limits_(limits) {}
+const void* resolve_data_model(const void* client_base, const Offsets& offsets) {
+    if (client_base == nullptr || offsets.fake_data_model == 0) return nullptr;
 
-bool Walker::name(const void* instance, std::string& out) const {
-    const char* text = nullptr;
-    if (!load(instance, offsets_.name, text)) return false;
-    if (text == nullptr) return false;
+    const void* fake = nullptr;
+    if (!load(client_base, offsets.fake_data_model, fake) || fake == nullptr) return nullptr;
 
-    // strlen on an untrusted pointer is the classic way to fault a cheat; the
-    // length is bounded by walking the committed bytes that actually exist.
-    const std::size_t span = limits_.max_name;
-    if (!readable(text, 1)) return false;
-    std::size_t length = 0;
-    while (length < span) {
-        if (!readable(text + length, 1)) return false;
-        if (text[length] == '\0') break;
-        ++length;
-    }
-    out.assign(text, length);
-    return true;
+    const void* real = nullptr;
+    if (!load(fake, offsets.real_data_model, real) || real == nullptr) return nullptr;
+    return real;
 }
 
-bool Walker::class_name(const void* instance, std::string& out) const {
-    if (offsets_.class_name == 0) return false;
+Walker::Walker(Offsets offsets, Limits limits) : offsets_(offsets), limits_(limits) {}
+
+bool Walker::read_string(std::uint32_t offset, StringKind kind, const void* base, std::string& out) const {
+    if (base == nullptr) return false;
+    const auto* field = static_cast<const std::uint8_t*>(base) + offset;
+
+    if (kind == StringKind::RefString) {
+        const void* target = nullptr;
+        if (!load(base, offset, target) || target == nullptr) return false;
+        return read_string(0, StringKind::StdString, target, out);
+    }
+
     const char* text = nullptr;
-    if (!load(instance, offsets_.class_name, text)) return false;
-    if (text == nullptr || !readable(text, 1)) return false;
+    if (kind == StringKind::Pointer) {
+        if (!load(base, offset, text) || text == nullptr) return false;
+    } else {
+        // std::string: { union { char buffer[16]; char* heap; }; size_t size; size_t capacity; }
+        std::uint64_t size = 0;
+        std::uint64_t capacity = 0;
+        if (!readable(field, 32)) return false;
+        std::memcpy(&size, field + 16, sizeof(size));
+        std::memcpy(&capacity, field + 24, sizeof(capacity));
+        if (size > limits_.max_name) return false;
+        if (capacity >= 16) {
+            std::memcpy(&text, field, sizeof(text));
+            if (text == nullptr) return false;
+        } else {
+            text = reinterpret_cast<const char*>(field);
+        }
+        if (!readable(text, static_cast<std::size_t>(size) + 1)) return false;
+        out.assign(text, static_cast<std::size_t>(size));
+        return true;
+    }
+
+    if (!readable(text, 1)) return false;
     std::size_t length = 0;
     while (length < limits_.max_name) {
         if (!readable(text + length, 1)) return false;
@@ -72,6 +93,16 @@ bool Walker::class_name(const void* instance, std::string& out) const {
     }
     out.assign(text, length);
     return true;
+}
+
+bool Walker::name(const void* instance, std::string& out) const {
+    return read_string(offsets_.name, offsets_.name_kind, instance, out);
+}
+
+bool Walker::class_name(const void* instance, std::string& out) const {
+    const void* descriptor = nullptr;
+    if (!load(instance, offsets_.class_descriptor, descriptor) || descriptor == nullptr) return false;
+    return read_string(offsets_.class_name, offsets_.class_name_kind, descriptor, out);
 }
 
 bool Walker::children(const void* instance, std::vector<const void*>& out) const {
@@ -88,7 +119,6 @@ bool Walker::children(const void* instance, std::vector<const void*>& out) const
 
     const std::size_t bytes = static_cast<std::size_t>(last - first);
     const std::size_t count = bytes / sizeof(void*);
-    // A vector that claims millions of children is a misread, not a game.
     if (count > limits_.max_children) return false;
     if (!readable(first, count * sizeof(void*))) return false;
 
@@ -134,7 +164,6 @@ std::size_t Walker::walk(
 
         std::vector<const void*> kids;
         if (!children(frame.node, kids)) continue;
-        // Reverse so the traversal visits children in stored order.
         for (auto it = kids.rbegin(); it != kids.rend(); ++it) {
             stack.push_back({*it, frame.depth + 1});
         }
