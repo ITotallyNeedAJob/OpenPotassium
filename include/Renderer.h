@@ -49,4 +49,68 @@ private:
     unsigned int                                                next_id_ = 0;
 };
 
+// Submits the registry to a device. The caller owns the device, the context and
+// the render targets -- the overlay path gets them from the Present hook, an
+// offline harness from D3D11CreateDevice -- so this owns only what the geometry
+// needs: programs, input layout, vertex buffer, constant buffer, sampler, and the
+// 1x1 white texture that stands in for a missing image.
+class FrameRenderer {
+public:
+    struct Vertex {
+        float x, y;        // POSITION, pixels before projection
+        float r, g, b, a;  // COLOR
+        float u, v;        // TEXCOORD0
+    };
+
+    FrameRenderer() = default;
+    FrameRenderer(const FrameRenderer&) = delete;
+    FrameRenderer& operator=(const FrameRenderer&) = delete;
+    ~FrameRenderer();
+
+    // Compiles the object programs, builds the input layout from the vertex
+    // shader signature, and allocates the device-side buffers. Safe to call
+    // again with a different device: the previous set is released first.
+    bool initialize(ID3D11Device* device, std::string& error);
+    void shutdown();
+
+    // Walks ObjectRegistry::snapshot(), emits geometry, uploads it, and issues
+    // the draw. `target` may be null when the caller has already bound its own
+    // render target. Width and height are the current backbuffer size.
+    void render(ID3D11DeviceContext* context, ID3D11RenderTargetView* target,
+                float width, float height);
+
+    struct Stats {
+        std::size_t objects = 0;    // visible objects the registry reported
+        std::size_t submitted = 0;  // objects that produced triangles
+        std::size_t skipped = 0;    // text and images, which need an atlas
+        std::size_t vertices = 0;
+        bool        draw_issued = false;  // the draw call was actually submitted
+    };
+    [[nodiscard]] const Stats& stats() const noexcept { return stats_; }
+    [[nodiscard]] bool ready() const noexcept { return pipeline_ok_; }
+    // The geometry as it was staged for the last frame, for harnesses.
+    [[nodiscard]] const std::vector<Vertex>& last_vertices() const noexcept { return staging_; }
+
+private:
+    bool build_pipeline(ID3D11Device* device, std::string& error);
+    bool ensure_capacity(ID3D11Device* device, std::size_t vertices);
+    void release_device_objects();
+
+    ID3D11VertexShader*       vs_ = nullptr;
+    ID3D11PixelShader*        ps_ = nullptr;
+    ID3D11InputLayout*        layout_ = nullptr;
+    ID3D11Buffer*             vertex_buffer_ = nullptr;
+    ID3D11Buffer*             constants_ = nullptr;
+    ID3D11ShaderResourceView* white_ = nullptr;
+    ID3D11SamplerState*       sampler_ = nullptr;
+    ID3D11BlendState*         blend_ = nullptr;
+    ID3D11RasterizerState*    raster_ = nullptr;
+    ID3D11DepthStencilState*  depth_ = nullptr;
+    ID3D11Device*             device_ = nullptr;
+    std::size_t               capacity_ = 0;
+    std::vector<Vertex>       staging_;
+    Stats                     stats_{};
+    bool                      pipeline_ok_ = false;
+};
+
 }  // namespace potassium::render

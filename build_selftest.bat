@@ -26,6 +26,16 @@ set LUAU=third_party\luau
 set INC=/Iinclude /Ithird_party\include /I%LUAU%\VM\include /I%LUAU%\Common\include /I%LUAU%\Ast\include /I%LUAU%\Compiler\include /I%LUAU%\Bytecode\include /I%LUAU%\Config\include
 
 if not exist build\selftest mkdir build\selftest
+if not exist build\selftest\vm mkdir build\selftest\vm
+
+rem The executor units call into the Luau VM (lua_close, lua_newthread, the
+rem whole lua_* surface), so the VM objects have to be on the link line. They
+rem go in their own directory: StringUtils is in both trees and one flat object
+rem directory produces LNK2005 against a file that appears once in the source.
+rem Ast and Compiler come along too: luau_compile lives in Compiler, and the
+rem bytecode builder references FFlag values that Ast defines.
+cl /nologo /std:c++20 /O2 /MD /EHsc /c %INC% /Fo:build\selftest\vm\ %LUAU%\VM\src\*.cpp %LUAU%\Ast\src\*.cpp %LUAU%\Compiler\src\*.cpp >> build\compiler.log 2>&1
+echo VM=%ERRORLEVEL%
 
 cl /nologo /std:c++20 /O2 /MD /EHsc /c %INC% /Fo:build\selftest\ %LUAU%\Bytecode\src\BytecodeBuilder.cpp %LUAU%\Bytecode\src\BytecodeDump.cpp %LUAU%\Bytecode\src\Sccp.cpp >> build\compiler.log 2>&1
 echo BYTECODE=%ERRORLEVEL%
@@ -33,5 +43,5 @@ echo BYTECODE=%ERRORLEVEL%
 cl /nologo /std:c++20 /O2 /MD /EHsc /c %INC% /Fo:build\selftest\ %LUAU%\Common\src\StringUtils.cpp %LUAU%\Common\src\TimeTrace.cpp >> build\compiler.log 2>&1
 echo COMMON=%ERRORLEVEL%
 
-cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD %INC% src\executor\registry.cpp src\executor\guard.cpp src\win\platform.cpp src\win\input.cpp src\win\hwid.cpp src\win\bootstrap.cpp src\win\attach.cpp src\render\drawing.cpp src\crypto\session.cpp tools\selftest\main.cpp /Fo:build\selftest\ /Fe:build\selftest.exe build\selftest\*.obj user32.lib shell32.lib advapi32.lib ole32.lib d3d11.lib d3dcompiler.lib dxgi.lib dxguid.lib psapi.lib > build\link.log 2>&1
+cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD %INC% src\executor\registry.cpp src\executor\guard.cpp src\win\platform.cpp src\win\input.cpp src\win\hwid.cpp src\win\bootstrap.cpp src\win\attach.cpp src\render\drawing.cpp src\crypto\session.cpp tools\selftest\main.cpp /Fo:build\selftest\ /Fe:build\selftest.exe build\selftest\*.obj build\selftest\vm\*.obj user32.lib shell32.lib advapi32.lib ole32.lib d3d11.lib d3dcompiler.lib dxgi.lib dxguid.lib psapi.lib > build\link.log 2>&1
 echo LINK=%ERRORLEVEL%

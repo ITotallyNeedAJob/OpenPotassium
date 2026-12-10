@@ -76,6 +76,8 @@ public:
     virtual void SetZIndex(int index) = 0;
 
     [[nodiscard]] bool visible() const noexcept { return visible_; }
+    [[nodiscard]] Color4 color() const noexcept { return color_; }
+    [[nodiscard]] int zindex() const noexcept { return zindex_; }
     [[nodiscard]] float thickness() const noexcept { return thickness_; }
     void set_thickness(float t) noexcept { thickness_ = t; }
 

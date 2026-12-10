@@ -33,8 +33,11 @@
 namespace potassium::render {
 namespace {
 
-constexpr char kVertexEntry[] = "main";
-constexpr char kPixelEntry[] = "main";
+// The entry names are the ones the source below actually defines. They were
+// "main" here once, which is why the object path compiled a shader it could
+// never create a pipeline from: every D3DCompile in it failed with X3501.
+constexpr char kVertexEntry[] = "vs_main";
+constexpr char kPixelEntry[] = "ps_main";
 
 std::string compile_error(ID3DBlob* errors) {
     if (errors == nullptr || errors->GetBufferSize() == 0) return {};
@@ -70,7 +73,7 @@ bool compile_immediate_shaders(ShaderPair& pair, std::string& error) {
 
     const UINT flags = D3DCOMPILE_ENABLE_STRICTNESS | D3DCOMPILE_OPTIMIZATION_LEVEL3;
 
-    if (FAILED(::D3DCompile(kSource, sizeof(kSource) - 1, "immediate", nullptr, nullptr, "vs_main",
+    if (FAILED(::D3DCompile(kSource, sizeof(kSource) - 1, "immediate", nullptr, nullptr, kVertexEntry,
                             "vs_4_0", flags, 0, &vs_blob, &errors))) {
         error = "vertex shader compilation failed: " + compile_error(errors);
         return false;
@@ -79,7 +82,7 @@ bool compile_immediate_shaders(ShaderPair& pair, std::string& error) {
         errors->Release();
         errors = nullptr;
     }
-    if (FAILED(::D3DCompile(kSource, sizeof(kSource) - 1, "immediate", nullptr, nullptr, "ps_main",
+    if (FAILED(::D3DCompile(kSource, sizeof(kSource) - 1, "immediate", nullptr, nullptr, kPixelEntry,
                             "ps_4_0", flags, 0, &ps_blob, &errors))) {
         error = "pixel shader compilation failed: " + compile_error(errors);
         return false;

@@ -69,8 +69,42 @@ bool run(lua_State* L, const char* source, std::string& error) {
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
     using potassium::executor::Registry;
+
+    // --script <file> runs one Luau file through the same environment the
+    // module hands a script: compiler, bytecode loader, the executor API and
+    // the console sink. The default path is the assertion suite.
+    if (argc == 3 && std::string_view(argv[1]) == "--script") {
+        std::FILE* file = std::fopen(argv[2], "rb");
+        if (file == nullptr) {
+            std::printf("SCRIPT FAIL  cannot open %s\n", argv[2]);
+            return 2;
+        }
+        std::string source;
+        char buffer[4096];
+        for (std::size_t got = std::fread(buffer, 1, sizeof buffer, file); got != 0;
+             got = std::fread(buffer, 1, sizeof buffer, file)) {
+            source.append(buffer, got);
+        }
+        std::fclose(file);
+
+        Registry& registry = Registry::instance();
+        registry.set_console_sink([](const std::string& line) {
+            std::printf("  [console] %s", line.c_str());
+        });
+        lua_State* state = registry.create("script", potassium::executor::kIdentityCoreScript)->state;
+        if (state == nullptr) {
+            std::printf("SCRIPT FAIL  no environment\n");
+            return 1;
+        }
+        std::string error;
+        const bool ok = run(state, source.c_str(), error);
+        registry.destroy(state);
+        std::printf("%s  %s\n", ok ? "SCRIPT OK" : "SCRIPT FAIL", argv[2]);
+        if (!ok) std::printf("  error: %s\n", error.c_str());
+        return ok ? 0 : 1;
+    }
 
     Registry& registry = Registry::instance();
     registry.set_console_sink([](const std::string& line) { std::printf("  [console] %s", line.c_str()); });

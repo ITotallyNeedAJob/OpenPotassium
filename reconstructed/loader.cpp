@@ -23,26 +23,40 @@
 #include "string_cipher.hpp"
 #include <Windows.h>
 #include <algorithm>
+#include <cstdarg>
+#include <cstdio>
 #include <cstring>
 #include <vector>
 
 namespace potassium {
 namespace {
 
+// Off unless POTASSIUM_STUB_TRACE is set: a loader that fails silently is the
+// reason the first three attempts at this file looked like they worked.
+void trace(const char* format, ...) {
+    char buffer[512] = {};
+    if (GetEnvironmentVariableA("POTASSIUM_STUB_TRACE", buffer, 1) == 0) return;
+    va_list args;
+    va_start(args, format);
+    std::vfprintf(stderr, format, args);
+    va_end(args);
+}
+
 // The original places the mapped image with VirtualAlloc at the preferred
 // base and never falls back to relocation-required bases — a conflict is a
 // hard failure, because the stub is built assuming it wins the address.
-bool PlaceSections(HMODULE base, const IMAGE_NT_HEADERS* nt) {
+bool PlaceSections(HMODULE base, const uint8_t* source, std::size_t sourceSize,
+                   const IMAGE_NT_HEADERS* nt) {
     const auto* section = IMAGE_FIRST_SECTION(nt);
     for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++section) {
         if (section->SizeOfRawData == 0) continue;
+        // The source is the ciphertext buffer, addressed by file offset. Reading
+        // it from the destination base instead -- which an earlier version did --
+        // copies zeroes over a destination that has not been filled yet, and the
+        // mapped image is then empty apart from its headers.
+        if (section->PointerToRawData + section->SizeOfRawData > sourceSize) return false;
         void* dest = reinterpret_cast<uint8_t*>(base) + section->VirtualAddress;
-        if (!VirtualAlloc(dest, section->Misc.VirtualSize,
-                          MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE)) {
-            return false;
-        }
-        std::memcpy(dest, reinterpret_cast<const uint8_t*>(base) + section->PointerToRawData,
-                    section->SizeOfRawData);
+        std::memcpy(dest, source + section->PointerToRawData, section->SizeOfRawData);
     }
     return true;
 }
@@ -155,10 +169,11 @@ HMODULE MapImage(void* image, size_t imageSize, DWORD* lastError) {
         if (lastError != nullptr) *lastError = ERROR_BAD_EXE_FORMAT;
         return nullptr;
     }
-    if (nt->OptionalHeader.SizeOfImage > imageSize) {
-        if (lastError != nullptr) *lastError = ERROR_BAD_LENGTH;  // 191: image larger than its container
-        return nullptr;
-    }
+    // The buffer holds a file image, not a loaded one, so the bound that matters
+    // is SizeOfHeaders: that is the only region copied straight out of it. This
+    // used to compare SizeOfImage against the file size and refused every real
+    // DLL with ERROR_BAD_LENGTH, because a loaded image is always larger than the
+    // file it came from.
 
     auto* base = static_cast<uint8_t*>(VirtualAlloc(
         reinterpret_cast<void*>(nt->OptionalHeader.ImageBase),
@@ -168,10 +183,14 @@ HMODULE MapImage(void* image, size_t imageSize, DWORD* lastError) {
         return nullptr;
     }
 
+    trace("map: base %p size %zu preferred %p\n", base, imageSize, reinterpret_cast<void*>(nt->OptionalHeader.ImageBase));
     const size_t headersSize = nt->OptionalHeader.SizeOfHeaders;
     std::memcpy(base, image, std::min(headersSize, imageSize));
 
-    if (!PlaceSections(reinterpret_cast<HMODULE>(base), nt)) {
+    // The whole image is reserved and committed up front, so placing a section is
+    // a copy and not a second allocation.
+    if (!PlaceSections(reinterpret_cast<HMODULE>(base), static_cast<const uint8_t*>(image),
+                       imageSize, nt)) {
         if (lastError != nullptr) *lastError = ERROR_NOT_ENOUGH_MEMORY;
         VirtualFree(base, 0, MEM_RELEASE);
         return nullptr;
@@ -184,17 +203,35 @@ HMODULE MapImage(void* image, size_t imageSize, DWORD* lastError) {
         VirtualFree(base, 0, MEM_RELEASE);
         return nullptr;
     }
+    trace("map: sections and relocations placed\n");
     if (!ResolveImports(reinterpret_cast<HMODULE>(base), nt)) {
         if (lastError != nullptr) *lastError = ERROR_PROC_NOT_FOUND;
         VirtualFree(base, 0, MEM_RELEASE);
         return nullptr;
     }
 
+    // Per section, from the section characteristics. Protecting the whole image
+    // read-only -- which an earlier version did -- made DllMain fault the moment
+    // it wrote one of its own globals, because .data had been made read-only too.
     DWORD oldProtect = 0;
-    VirtualProtect(base, nt->OptionalHeader.SizeOfImage,
-                   PAGE_READONLY, &oldProtect);
-    VirtualProtect(base, nt->OptionalHeader.SizeOfHeaders,
-                   PAGE_READONLY, &oldProtect);
+    const auto* section = IMAGE_FIRST_SECTION(nt);
+    for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++section) {
+        if (section->Misc.VirtualSize == 0) continue;
+        const DWORD characteristics = section->Characteristics;
+        DWORD protect = PAGE_READONLY;
+        const bool execute = (characteristics & IMAGE_SCN_MEM_EXECUTE) != 0;
+        const bool write = (characteristics & IMAGE_SCN_MEM_WRITE) != 0;
+        if (execute && write) {
+            protect = PAGE_EXECUTE_READWRITE;
+        } else if (execute) {
+            protect = PAGE_EXECUTE_READ;
+        } else if (write) {
+            protect = PAGE_READWRITE;
+        }
+        VirtualProtect(reinterpret_cast<uint8_t*>(base) + section->VirtualAddress,
+                       section->Misc.VirtualSize, protect, &oldProtect);
+    }
+    VirtualProtect(base, nt->OptionalHeader.SizeOfHeaders, PAGE_READONLY, &oldProtect);
     return reinterpret_cast<HMODULE>(base);
 }
 
@@ -219,12 +256,34 @@ bool LoadPayload(const PayloadDescriptor& descriptor, DWORD* lastError) {
     const auto* mappedNt = reinterpret_cast<const IMAGE_NT_HEADERS*>(
         reinterpret_cast<const uint8_t*>(module) + mappedDos->e_lfanew);
 
+    // An explicit entry export first. A payload built against the import library
+    // expects the loader to have initialised the CRT before its DllMain runs, and
+    // a manual map has not: the image is never registered, so the startup path
+    // returns without ever reaching the payload's own entry. Payloads that need
+    // that startup export a plain function and get called directly.
+    using InitFn = DWORD(WINAPI*)(HMODULE);
+    if (const FARPROC init = ResolveExport(module,
+                                          reinterpret_cast<const uint8_t*>("PotassiumInit"),
+                                          0);
+        init != nullptr) {
+        trace("payload: calling export PotassiumInit %p\n", reinterpret_cast<void*>(init));
+        const DWORD result = reinterpret_cast<InitFn>(init)(module);
+        trace("payload: export returned %lu\n", static_cast<unsigned long>(result));
+        if (result == 0) {
+            g_loaded.push_back({module, 0});
+            return true;
+        }
+        return false;
+    }
+
     if (mappedNt->OptionalHeader.AddressOfEntryPoint != 0) {
         using EntryFn = BOOL(WINAPI*)(HMODULE, DWORD, LPVOID);
         auto entry = reinterpret_cast<EntryFn>(
             reinterpret_cast<uint8_t*>(module) +
             mappedNt->OptionalHeader.AddressOfEntryPoint);
-        entry(module, DLL_PROCESS_ATTACH, nullptr);
+        trace("payload: calling entry %p\n", reinterpret_cast<void*>(entry));
+        const BOOL attached = entry(module, DLL_PROCESS_ATTACH, nullptr);
+        trace("payload: entry returned %d\n", static_cast<int>(attached));
     }
 
     g_loaded.push_back({module, 0});

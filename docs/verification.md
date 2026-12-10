@@ -168,7 +168,10 @@ build_deps.bat       :: curl + ixwebsocket, static
 build_units.bat      :: eleven units, /W4 /permissive-, one at a time
 build_lib.bat        :: the eight payload units, into build\potassium_core.lib
 build_selftest.bat   :: nine units + harness, links, runs
-build_dll.bat        :: the ten payload units + Luau, into build\Potassium.dll
+build_dll.bat        :: the eleven payload units + Luau, into build\Potassium.dll
+
+reconstructed\build_stub.bat  :: generates payloads.cpp, links the manual loader
+build_frameselftest.bat       :: WARP renderer, reads pixels back (scratch, outside the repo)
 ```
 
 `build_dll.bat` is self-contained: it compiles Luau into `build\luau` and does not
