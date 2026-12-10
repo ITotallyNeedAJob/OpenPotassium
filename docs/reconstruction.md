@@ -369,6 +369,38 @@ Three details the numbers forced, which the earlier reconstruction had wrong:
 The DataModel resolves at attach time, before autoexec runs, so the first user
 script already sees a working `game`. A build mismatch resolves to nothing and the
 api stays unready -- it does not read through a wrong offset and present nonsense.
+
+### Which globals are real now
+
+| global | status |
+|---|---|
+| `getinstances` | real -- walks the live DataModel through the resolved graph |
+| `getloadedmodules` | real -- toolhelp snapshot, name/base/size per module |
+| `getnilinstances` | empty, and correctly so: unparented objects live in the
+  DataModel's weak table, which walking from the root cannot reach |
+| `getconnections` | empty -- no signal table |
+| `getgc` | empty -- no object enumeration across the Luau heap |
+| `firesignal` | no-op -- same missing signal table |
+
+### The payload's native half: measured, not mapped
+
+`bin\Potassium.dll` does not give up its C++ cheaply, and the reasons are
+specific rather than vague:
+
+```
+imports       none (0 DLLs, 0 functions) -- everything resolved at runtime
+TLS           present, callbacks run before entry
+strings       no plaintext 'getgenv'/'Instance'/'DataModel' under any of the 255
+              single-byte XOR keys; the only key that hits (0xF4) hits inside the
+              recovered Lua region
+functions     14,377 in the IDB, all unnamed
+```
+
+So the module is a static-Luau build that resolves its own imports and builds its
+strings at runtime. Static identification has to go through code shape -- carving
+the Luau VM out by signature and reading what is left -- or through a live client
+so the resolved pointers are visible. Neither fits in one pass, and claiming a
+mapping without one would be the same lie as a guessed offset.
 ## Counts
 
 Across `src/`, `include/` and `reconstructed/` (6,495 lines, 51 files):

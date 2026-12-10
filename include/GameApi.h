@@ -58,4 +58,8 @@ private:
 // stops resolving.
 void install_instance_api(lua_State* L, InstanceApi* api, int table_index);
 
+// Pushes an array of instances onto the stack with the instance metatable,
+// so getinstances() returns objects the script can call methods on.
+void push_instance_table(lua_State* L, const std::vector<const void*>& instances);
+
 }  // namespace potassium::game

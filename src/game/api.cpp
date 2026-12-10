@@ -208,6 +208,10 @@ const void* InstanceApi::find_service(const std::string& name) const {
     return nullptr;
 }
 
+void push_instance_table(lua_State* L, const std::vector<const void*>& instances) {
+    push_instance_list(L, instances);
+}
+
 void install_instance_api(lua_State* L, InstanceApi* api, int table_index) {
     const int top = lua_gettop(L);
     const int table = lua_absindex(L, table_index);

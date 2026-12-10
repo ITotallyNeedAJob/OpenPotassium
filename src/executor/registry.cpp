@@ -16,6 +16,8 @@
 
 #include <windows.h>
 
+#include <tlhelp32.h>
+
 #include <cstdlib>
 #include <cstring>
 
@@ -248,9 +250,9 @@ int l_queue_on_teleport(lua_State* L, Registry*) {
     return 0;
 }
 
-// Signals, Instances and bytecode need client structures this tree does not
-// have. An empty table is what an executor returns for a signal with no
-// connections, so a script iterating the result still runs to completion.
+// Signals and bytecode need client structures this tree does not have. An empty
+// table is what an executor returns for a signal with no connections, so a script
+// iterating the result still runs to completion instead of erroring.
 int l_empty_table(lua_State* L, Registry*) {
     lua_newtable(L);
     return 1;
@@ -259,6 +261,61 @@ int l_empty_table(lua_State* L, Registry*) {
 int l_firesignal(lua_State* L, Registry*) {
     (void)L;
     return 0;
+}
+
+// Every instance under the DataModel, from the live graph. Empty until the client
+// is attached, which is also what a script sees in a game with no objects.
+int l_getinstances(lua_State* L, Registry* registry) {
+    game::InstanceApi* api = registry != nullptr ? registry->instances() : nullptr;
+    if (api == nullptr || !api->ready()) {
+        lua_newtable(L);
+        return 1;
+    }
+    game::push_instance_table(L, api->get_descendants(api->root()));
+    return 1;
+}
+
+// getnilinstances needs the client's list of unparented objects, which lives in
+// the DataModel's weak table rather than in the graph. Walking from the root
+// cannot reach them by definition, so this stays empty until that table is read.
+int l_getnilinstances(lua_State* L, Registry*) {
+    lua_newtable(L);
+    return 1;
+}
+
+// The modules loaded in this process. Real, and cheap: a toolhelp snapshot is
+// what every module dumper uses.
+int l_getloadedmodules(lua_State* L, Registry*) {
+    lua_newtable(L);
+
+    const HANDLE snapshot = ::CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32,
+                                                       ::GetCurrentProcessId());
+    if (snapshot == INVALID_HANDLE_VALUE) return 1;
+
+    MODULEENTRY32W entry = {};
+    entry.dwSize = sizeof(entry);
+
+    int index = 1;
+    if (::Module32FirstW(snapshot, &entry)) {
+        do {
+            char name[MAX_MODULE_NAME32 + 1] = {};
+            ::WideCharToMultiByte(CP_UTF8, 0, entry.szModule, -1, name, sizeof(name) - 1, nullptr,
+                                  nullptr);
+
+            lua_createtable(L, 0, 3);
+            lua_pushstring(L, name);
+            lua_setfield(L, -2, "name");
+            lua_pushstring(L, name);
+            lua_setfield(L, -2, "Name");
+            lua_pushinteger(L, static_cast<lua_Integer>(reinterpret_cast<std::uintptr_t>(entry.modBaseAddr)));
+            lua_setfield(L, -2, "base");
+            lua_pushinteger(L, static_cast<lua_Integer>(entry.modBaseSize));
+            lua_setfield(L, -2, "size");
+            lua_rawseti(L, -2, index++);
+        } while (::Module32NextW(snapshot, &entry));
+    }
+    ::CloseHandle(snapshot);
+    return 1;
 }
 
 }  // namespace
@@ -500,9 +557,9 @@ void Registry::install_api_into(lua_State* L, int table_index) {
     set("setclipboard", &l_setclipboard);
     set("queue_on_teleport", &l_queue_on_teleport);
     set("getconnections", &l_empty_table);
-    set("getinstances", &l_empty_table);
-    set("getnilinstances", &l_empty_table);
-    set("getloadedmodules", &l_empty_table);
+    set("getinstances", &l_getinstances);
+    set("getnilinstances", &l_getnilinstances);
+    set("getloadedmodules", &l_getloadedmodules);
     set("getgc", &l_empty_table);
     set("firesignal", &l_firesignal);
     set("print", &l_console_print);

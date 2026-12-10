@@ -59,6 +59,7 @@ public:
     // Safe to call before a state exists: the api is stored and used when the
     // globals are next installed.
     void attach_instances(std::unique_ptr<game::InstanceApi> api);
+    [[nodiscard]] game::InstanceApi* instances() const noexcept { return instance_api_.get(); }
 
     void queue_teleport_script(std::string script);
     [[nodiscard]] const std::vector<std::string>& teleport_queue() const noexcept {
