@@ -10,6 +10,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include "GameApi.h"
+
 struct lua_State;
 
 namespace potassium::executor {
@@ -77,6 +79,9 @@ private:
     std::unordered_map<std::string, std::string>       flags_;
     ConsoleSink                                        console_sink_;
     std::vector<std::string>                           teleport_queue_;
+    // Installed unready and replaced once the client offsets are known; a script
+    // always sees a `game` table, ready or not.
+    std::unique_ptr<game::InstanceApi>                 instance_api_;
     int                                                shared_globals_ref_ = kNoRef;
     int                                                identity_counter_ = kIdentityReplicated;
 };

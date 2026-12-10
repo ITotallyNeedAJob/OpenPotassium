@@ -66,7 +66,7 @@ cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD /DCURL_STATICLIB %INC% /c src\n
 echo COMMS=%ERRORLEVEL%
 
 cl /nologo /std:c++20 /W4 /permissive- /EHsc /MD %INC% /c ^
-  src\executor\registry.cpp src\executor\autoexec.cpp src\executor\guard.cpp src\game\walker.cpp ^
+  src\executor\registry.cpp src\executor\autoexec.cpp src\executor\guard.cpp src\game\walker.cpp src\game\api.cpp ^
   src\win\platform.cpp src\win\input.cpp src\win\hwid.cpp src\win\bootstrap.cpp ^
   src\render\drawing.cpp src\render\frame.cpp src\render\atlas.cpp src\render\hook.cpp src\crypto\session.cpp src\net\socket.cpp ^
   /Fo:%OUT%\ >> build\dll.log 2>&1

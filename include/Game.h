@@ -55,6 +55,7 @@ public:
 
     [[nodiscard]] bool valid() const noexcept { return offsets_.complete(); }
     [[nodiscard]] const Offsets& offsets() const noexcept { return offsets_; }
+    [[nodiscard]] const Limits& limits() const noexcept { return limits_; }
 
     bool name(const void* instance, std::string& out) const;
     bool class_name(const void* instance, std::string& out) const;

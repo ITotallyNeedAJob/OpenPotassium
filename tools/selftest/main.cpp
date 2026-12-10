@@ -18,6 +18,7 @@
 #include "Attach.h"
 #include "Autoexec.h"
 #include "Game.h"
+#include "GameApi.h"
 #include "Guard.h"
 #include "Hardware.h"
 #include "Input.h"
@@ -525,6 +526,66 @@ int main(int argc, char** argv) {
         check(!empty.valid(), "empty offsets are rejected");
         check(empty.walk(&workspace, [](const void*, const std::string&, std::size_t) { return true; }) == 0,
               "an incomplete offsets block walks nothing");
+    }
+
+    // ---- instance api -------------------------------------------------------
+    //
+    // Same synthetic graph, now through the layer the recovered script calls.
+    {
+        using namespace potassium::game;
+        struct FakeInstance {
+            std::uint8_t  head[0x20];
+            const char*   name;
+            const char*   class_name;
+            std::uint8_t  gap[0x10];
+            const void**  children_begin;
+            const void**  children_end;
+            const void*   parent;
+        };
+        static_assert(offsetof(FakeInstance, children_begin) == 0x40, "children offset");
+
+        FakeInstance data = {};
+        data.name = "Game";
+        data.class_name = "DataModel";
+        FakeInstance workspace = {};
+        workspace.name = "Workspace";
+        workspace.class_name = "Workspace";
+        workspace.parent = &data;
+        FakeInstance part = {};
+        part.name = "Part";
+        part.class_name = "Part";
+        part.parent = &workspace;
+
+        const void* data_kids[] = {&workspace};
+        const void* workspace_kids[] = {&part};
+        data.children_begin = data_kids;
+        data.children_end = data_kids + 1;
+        workspace.children_begin = workspace_kids;
+        workspace.children_end = workspace_kids + 1;
+
+        Offsets offsets;
+        offsets.name = 0x20;
+        offsets.class_name = 0x28;
+        offsets.children_begin = 0x40;
+        offsets.children_end = 0x48;
+        offsets.parent = 0x50;
+
+        InstanceApi instance_api(Walker(offsets), &data);
+        check(instance_api.ready(), "instance api is ready with a complete offsets block");
+        check(instance_api.find_service("Workspace") == &workspace, "FindService walks the data model");
+        check(instance_api.is_a(&part, "Part"), "IsA matches the class name");
+        check(!instance_api.is_a(&part, "Workspace"), "IsA rejects a different class");
+        check(instance_api.get_children(&workspace).size() == 1, "GetChildren returns the children");
+        check(instance_api.get_descendants(&data).size() == 2, "GetDescendants returns the subtree");
+        check(instance_api.is_descendant_of(&part, &data), "IsDescendantOf walks parents");
+        check(!instance_api.is_descendant_of(&data, &part), "IsDescendantOf is directional");
+        check(instance_api.name_of(&part) == "Part", "name reads through the api");
+        check(instance_api.parent_of(&part) == &workspace, "parent reads through the api");
+
+        InstanceApi blind(Walker(Offsets{}), nullptr);
+        check(!blind.ready(), "instance api is not ready with empty offsets");
+        check(blind.find_service("Workspace") == nullptr, "an unready api finds no services");
+        check(blind.get_children(nullptr).empty(), "an unready api returns nothing");
     }
 
     // ---- autoexec -----------------------------------------------------------

@@ -10,6 +10,8 @@
 
 #include <lua.h>
 #include <luacode.h>
+
+#include "GameApi.h"
 #include <lualib.h>
 
 #include <windows.h>
@@ -492,6 +494,14 @@ void Registry::install_api_into(lua_State* L, int table_index) {
     set("firesignal", &l_firesignal);
     set("print", &l_console_print);
     set("warn", &l_console_print);
+
+    // `game` exists from the first script. Until the client offsets are filled it
+    // is an empty table rather than nil: the recovered app indexes it immediately
+    // (game.GetChildren, game.IsA) and a nil would be an error instead of a no-op.
+    if (!instance_api_) {
+        instance_api_ = std::make_unique<game::InstanceApi>(game::Walker(game::Offsets{}), nullptr);
+    }
+    game::install_instance_api(L, instance_api_.get(), table);
 
     lua_settop(L, top);
 }

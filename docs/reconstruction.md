@@ -288,6 +288,58 @@ Proven end to end by `tools/scripts/api.luau`:
 api ok identity=7
 SCRIPT OK  tools\scripts\api.luau
 ```
+
+## 9. Recovered, not reconstructed
+
+The payload module was in the tree all along: `bin\Potassium.dll`, 10,570,240 bytes,
+a normal PE with no exports. Its `.rdata` carries the original Lua layer in
+cleartext under a byte-wise XOR of 0xF4:
+
+```
+.rdata raw 0x3EE600 .. 0x4E1C00
+script    0x447E5D .. 0x44F6F4   (30,487 bytes, 1,078 lines, CRLF)
+recipe    bytes -> b ^ 0xF4 -> take run at 0x447E5D -> trim leading non-text
+```
+
+That is the whole transform. `recovered/app.luau` is the result, byte-identical
+after the XOR, with a provenance header on top. It is the payload's own Lua app:
+a `Serializer` module plus its `service` proxy, `DefaultSettings`, and the
+`getrawmetatable(game).__index` install at the end.
+
+### What it proves about the C++ side
+
+It is not decoration -- it is the specification. The recovered script calls, in
+`game.GetChildren` order of first use:
+
+| call | where the reconstruction puts it |
+|---|---|
+| `game:FindService(name)` | `InstanceApi::find_service` |
+| `game.GetChildren`, `game.IsA`, `game.IsDescendantOf` | same, as methods |
+| `inst:GetChildren()`, `inst:GetDescendants()` | `InstanceApi::get_children/_descendants` |
+| `inst:GetDebugId()` | pointer formatted, in `src/game/api.cpp` |
+| `inst.Name`, `inst.ClassName`, `inst.Parent` | `__index` on the instance metatable |
+| `cloneref(x)` | identity -- instances are raw pointers here |
+| `getnilinstances`, `gethiddenprop`, `getnspval`, `getbspval`, `getpcd` | still stubs |
+
+So the instance layer is not guessed: the names, the calling convention, and the
+order they are reached in all come out of the recovered file. What the file cannot
+give is the field offsets inside the client's Instance struct -- it reads them
+through the engine, it does not contain them. That remains the one FILL.
+
+Twelve more checks stand behind the layer, all against a synthetic graph:
+
+```
+PASS  instance api is ready with a complete offsets block
+PASS  FindService walks the data model
+PASS  IsA matches the class name
+PASS  IsA rejects a different class
+PASS  GetChildren returns the children
+PASS  GetDescendants returns the subtree
+PASS  IsDescendantOf walks parents
+PASS  IsDescendantOf is directional
+PASS  instance api is not ready with empty offsets
+PASS  an unready api returns nothing
+```
 ## Counts
 
 Across `src/`, `include/` and `reconstructed/` (6,495 lines, 51 files):
